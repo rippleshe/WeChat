@@ -1,373 +1,218 @@
 @use "../../styles/tokens" as *;
 
-.studio-page {
-  height: 100vh;
-  overflow: hidden;
-  background-color: $color-paper;
+.setup-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, $color-sky-top 0%, $color-sky-mid 42%, $color-paper 42%);
   display: flex;
   flex-direction: column;
 }
 
-.live-canvas {
-  flex: 1;
-  min-height: 0;
-  padding: 10rpx 36rpx 24rpx;
-  display: flex;
-  flex-direction: column;
-  gap: 18rpx;
-}
-
-.tpl-switcher {
-  display: flex;
-  justify-content: center;
-  gap: 32rpx;
-}
-
-.ts-item {
-  font-size: $text-t4;
-  color: $color-ink-muted;
-  padding: 8rpx 4rpx;
-  border-bottom: 2px solid transparent;
-
-  &.is-active {
-    color: $color-ink-primary;
-    font-weight: 500;
-    border-bottom-color: $color-crimson;
-  }
-}
-
-.showcase-center {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.big-courtyard {
-  width: 420rpx;
-  height: 100%;
-  max-height: 620rpx;
-  border-radius: $radius-md;
-  overflow: hidden;
-  border: 1px solid $color-border;
-  box-shadow: 0 18rpx 40rpx rgba(55, 60, 56, 0.12);
-}
-
-.big-object {
-  width: 540rpx;
-  border-radius: $radius-md;
-  border: 1px solid $color-border;
-  box-shadow: 0 18rpx 40rpx rgba(55, 60, 56, 0.12);
-  overflow: hidden;
-
-  &.is-capsule {
-    padding: 20rpx;
-  }
-
-  &.is-envelope {
-    position: relative;
-    padding: 44rpx 28rpx 52rpx;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  &.is-folio {
-    position: relative;
-    height: 520rpx;
-    padding: 36rpx 36rpx 36rpx 68rpx;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
-
-.obj-inner {
-  border: 1px solid rgba(218, 164, 90, 0.65);
-  border-radius: $radius-xs;
-  padding: 52rpx 32rpx;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 20rpx;
-}
-
-.obj-plaque {
-  font-size: $text-t5;
-  letter-spacing: 4rpx;
-  opacity: 0.78;
-}
-
-.obj-title {
-  font-size: 36rpx;
-  font-weight: 500;
-  letter-spacing: 3rpx;
-}
-
-.obj-wax {
-  width: 84rpx;
-  height: 84rpx;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2rpx solid rgba(252, 250, 242, 0.4);
-  margin: 6rpx 0;
-}
-
-.obj-wax-char {
-  font-size: 32rpx;
-  color: $color-paper;
-  font-weight: 500;
-}
-
-.obj-sub {
-  font-size: 20rpx;
-  opacity: 0.72;
-}
-
-.env-gold-liner {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 112rpx;
-  background: linear-gradient(180deg, rgba(218, 164, 90, 0.68) 0%, rgba(218, 164, 90, 0.14) 100%);
-  border-bottom: 1px solid rgba(218, 164, 90, 0.55);
-}
-
-.env-inner-card {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  background-color: $color-paper;
-  border: 1px solid $color-border;
-  border-radius: $radius-xs;
-  padding: 56rpx 28rpx 68rpx;
+.preview-zone {
+  padding: 16rpx 0 28rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 14rpx;
 }
 
-.env-plaque {
+.preview-frame {
+  width: 340rpx;
+  height: 416rpx;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  border: 3rpx solid rgba(245, 194, 91, 0.7);
+  box-shadow: 0 18rpx 40rpx rgba(18, 5, 8, 0.44);
+}
+
+.preview-caption {
   font-size: $text-t5;
-  color: $color-crimson;
-  letter-spacing: 4rpx;
+  color: $color-gold-soft;
 }
 
-.env-title {
-  font-size: 34rpx;
-  font-weight: 500;
-  color: $color-ink-primary;
-  letter-spacing: 3rpx;
-}
-
-.env-wax {
-  position: relative;
-  z-index: 3;
-  margin-top: -40rpx;
-  width: 78rpx;
-  height: 78rpx;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2rpx solid rgba(252, 250, 242, 0.45);
-}
-
-.folio-spine {
-  position: absolute;
-  left: 34rpx;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background-color: $color-gold;
-}
-
-.folio-content {
+.setup-drawer {
+  flex: 1;
+  background-color: $color-paper;
+  border-top-left-radius: $radius-sheet;
+  border-top-right-radius: $radius-sheet;
+  padding: 28rpx 36rpx 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 18rpx;
+  gap: 24rpx;
 }
 
-.folio-stamp {
-  width: 108rpx;
-  height: 176rpx;
-}
-
-/* 底部紧凑画室托盘（替代 9 行填报表！） */
-.studio-tray {
-  background-color: #FFFDF8;
-  border-top: 1px solid $color-border;
-  padding: 20rpx 36rpx 0;
+.mode-switch {
   display: flex;
-  flex-direction: column;
-  gap: 22rpx;
+  gap: 10rpx;
+  padding: 8rpx;
+  border-radius: $radius-md;
+  background-color: $color-subtle;
 }
 
-.tray-tabs {
-  display: flex;
-  border-bottom: 1px solid $color-divider;
-}
-
-.tray-tab {
+.mode-pill {
   flex: 1;
   text-align: center;
-  padding: 12rpx 8rpx 16rpx;
-  font-size: $text-t4;
-  color: $color-ink-muted;
-  border-bottom: 2px solid transparent;
+  padding: 14rpx 10rpx;
+  border-radius: 14rpx;
+  font-size: $text-t5;
+  color: $color-ink-secondary;
 
   &.is-active {
-    color: $color-ink-primary;
-    font-weight: 500;
-    border-bottom-color: $color-crimson;
+    background-color: $color-surface;
+    color: $color-crimson;
+    font-weight: 600;
   }
 }
 
-.tray-panel {
-  min-height: 210rpx;
+.field-block {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  gap: 12rpx;
 }
 
-.style-row {
-  display: flex;
-  gap: 18rpx;
-  justify-content: center;
+.field-label {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  font-weight: 500;
 }
 
-.style-item {
-  flex: 1;
-  max-width: 220rpx;
+.skin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.skin-card {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 10rpx;
-  padding: 10rpx;
-  border-radius: $radius-sm;
-  border: 1px solid $color-border;
-  background-color: $color-paper;
+  gap: 16rpx;
+  padding: 12rpx;
+  border-radius: $radius-md;
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 
   &.is-active {
     border-color: $color-crimson;
-    background-color: $color-gold-wash;
+    background-color: #FFF9EF;
+    box-shadow: 0 6rpx 16rpx rgba(180, 45, 38, 0.12);
   }
 }
 
-.style-img {
-  width: 100%;
-  height: 146rpx;
-  border-radius: $radius-xs;
+.skin-thumb {
+  width: 88rpx;
+  height: 112rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
 }
 
-.style-swatch {
-  width: 100%;
-  height: 124rpx;
-  border-radius: $radius-xs;
+.skin-meta {
+  flex: 1;
+  min-width: 0;
   display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  padding: 12rpx;
+  flex-direction: column;
+  gap: 6rpx;
 }
 
-.sw-dot {
-  width: 24rpx;
-  height: 24rpx;
-  border-radius: 50%;
-}
-
-.style-label {
-  font-size: $text-t5;
+.skin-name {
+  font-size: $text-t4;
   color: $color-ink-primary;
+  font-weight: 500;
+}
+
+.skin-sub {
+  font-size: 22rpx;
+  color: $color-ink-muted;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.skin-card.is-active .skin-name {
+  color: $color-crimson;
+  font-weight: 600;
 }
 
 .plaque-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12rpx;
 }
 
 .plaque-chip {
   text-align: center;
-  padding: 16rpx 8rpx;
-  border-radius: $radius-xs;
-  background-color: $color-paper;
-  border: 1px solid $color-border;
-  font-size: $text-t4;
+  padding: 14rpx 6rpx;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+  border: 1.5rpx solid $color-border;
+  font-family: $font-sans;
+  font-size: $text-t5;
+  font-weight: 500;
   color: $color-ink-primary;
+  letter-spacing: 1rpx;
 
   &.is-active {
     background-color: $color-crimson;
     border-color: $color-crimson;
-    color: $color-paper;
+    color: #FFFDF8;
+    font-weight: 500;
   }
 }
 
-.tray-panel.is-custom {
-  gap: 16rpx;
+.detail-card {
+  background-color: $color-surface;
+  border-radius: $radius-md;
+  border: 1.5rpx solid $color-border;
+  padding: 0 24rpx;
 }
 
-.custom-line {
+.detail-row {
+  min-height: 86rpx;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 20rpx;
-  padding: 14rpx 0;
-  border-bottom: 1px solid $color-divider;
+  align-items: center;
+  gap: 16rpx;
+
+  &.is-compact {
+    min-height: 82rpx;
+  }
 }
 
-.cl-k {
+.detail-divider {
+  height: 1rpx;
+  background-color: $color-divider;
+}
+
+.detail-label {
   font-size: $text-t4;
-  color: $color-ink-muted;
+  color: $color-ink-primary;
+  font-weight: 500;
   flex-shrink: 0;
 }
 
-.cl-input {
+.detail-input {
   flex: 1;
   text-align: right;
   font-size: $text-t4;
-  color: $color-ink-primary;
-}
-
-.cl-pills {
-  display: flex;
-  gap: 12rpx;
-}
-
-.cl-pill {
-  padding: 6rpx 18rpx;
-  border-radius: $radius-xs;
-  border: 1px solid $color-border;
-  font-size: $text-t5;
   color: $color-ink-secondary;
-
-  &.is-on {
-    background-color: $color-ink-primary;
-    border-color: $color-ink-primary;
-    color: $color-paper;
-  }
+  height: 64rpx;
 }
 
-.cl-val {
+.detail-value {
   font-size: $text-t5;
   color: $color-crimson;
+  font-weight: 500;
 }
 
-.tray-actions {
+.action-bar {
   display: flex;
-  gap: 16rpx;
+  gap: 18rpx;
+  padding-top: 8rpx;
 }
 
 .rand-btn {
-  width: 184rpx;
-  flex-shrink: 0;
+  width: 210rpx;
 }
 
 .confirm-btn {

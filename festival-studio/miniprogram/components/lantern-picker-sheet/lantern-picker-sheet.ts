@@ -11,9 +11,6 @@ Component({
   properties: {
     visible: { type: Boolean, value: false },
     ownerTitle: { type: String, value: '小院' },
-    actionTitle: { type: String, value: '点一盏花灯' },
-    submitText: { type: String, value: '挂上并点亮这盏灯' },
-    customPrompts: { type: Array, value: [] },
     allowAnonymous: { type: Boolean, value: true },
     customDrawingPath: { type: String, value: '' },
   },
@@ -38,10 +35,8 @@ Component({
   observers: {
     visible(v: boolean) {
       if (v) {
-        const custom = this.data.customPrompts as string[];
         this.setData({
           submitting: false,
-          blessingPrompts: Array.isArray(custom) && custom.length > 0 ? custom : BLESSING_PROMPTS,
           idempotencyKey: `idem_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
         });
       }

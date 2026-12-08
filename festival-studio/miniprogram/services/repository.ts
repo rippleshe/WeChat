@@ -3,10 +3,8 @@ import type {
   SceneRecord,
   SceneViewResponse,
   StoredContribution,
-  TemplateType,
   UserPreferences,
   ViewerRole,
-  WorkSummary,
 } from '../types/domain';
 import { getSceneService } from './sceneService';
 
@@ -22,9 +20,6 @@ export interface CreateSceneInput {
   skinId: string;
   mode: SceneMode;
   revealAt: number;
-  themeId?: string;
-  templateType?: TemplateType;
-  styleVariant?: string;
   allowAnonymous?: boolean;
   withStarterDemo?: boolean;
 }
@@ -54,14 +49,12 @@ export interface ISceneRepository {
   getPreferences(): Promise<UserPreferences>;
   updatePreferences(patch: Partial<UserPreferences>): Promise<UserPreferences>;
   getMySceneId(): Promise<string | null>;
-  setMySceneId(sceneId: string): Promise<void>;
-  listMyWorks(): Promise<WorkSummary[]>;
   createScene(input: CreateSceneInput): Promise<SceneRecord>;
   getSceneView(sceneId: string, viewerRole: ViewerRole): Promise<SceneViewResponse>;
   validateInvite(sceneId: string, inviteToken: string): Promise<boolean>;
   updateSceneSettings(
     sceneId: string,
-    patch: Partial<Pick<SceneRecord, 'title' | 'plaque' | 'skinId' | 'styleVariant' | 'mode' | 'revealAt' | 'allowAnonymous'>>
+    patch: Partial<Pick<SceneRecord, 'title' | 'plaque' | 'skinId' | 'mode' | 'revealAt' | 'allowAnonymous'>>
   ): Promise<SceneRecord>;
   revokeInviteToken(sceneId: string): Promise<SceneRecord>;
   addContribution(input: AddContributionInput): Promise<ActionResult<StoredContribution>>;
@@ -94,14 +87,6 @@ class LocalMockRepository implements ISceneRepository {
     return getSceneService().getMySceneId();
   }
 
-  async setMySceneId(sceneId: string): Promise<void> {
-    getSceneService().setMySceneId(sceneId);
-  }
-
-  async listMyWorks(): Promise<WorkSummary[]> {
-    return getSceneService().listMyWorks();
-  }
-
   async createScene(input: CreateSceneInput): Promise<SceneRecord> {
     return getSceneService().createScene(input);
   }
@@ -116,7 +101,7 @@ class LocalMockRepository implements ISceneRepository {
 
   async updateSceneSettings(
     sceneId: string,
-    patch: Partial<Pick<SceneRecord, 'title' | 'plaque' | 'skinId' | 'styleVariant' | 'mode' | 'revealAt' | 'allowAnonymous'>>
+    patch: Partial<Pick<SceneRecord, 'title' | 'plaque' | 'skinId' | 'mode' | 'revealAt' | 'allowAnonymous'>>
   ): Promise<SceneRecord> {
     return getSceneService().updateSceneSettings(sceneId, patch);
   }
@@ -166,8 +151,6 @@ class CloudBaseRepository implements ISceneRepository {
   getPreferences() { return this.localFallback.getPreferences(); }
   updatePreferences(patch: Partial<UserPreferences>) { return this.localFallback.updatePreferences(patch); }
   getMySceneId() { return this.callGateway<string | null>('getMySceneId', {}); }
-  async setMySceneId(sceneId: string) { await this.localFallback.setMySceneId(sceneId); }
-  listMyWorks() { return this.callGateway<WorkSummary[]>('listMyWorks', {}); }
   createScene(input: CreateSceneInput) { return this.callGateway<SceneRecord>('createScene', { ...input }); }
   getSceneView(sceneId: string, viewerRole: ViewerRole) {
     return this.callGateway<SceneViewResponse>('getScene', { sceneId, viewerRole });
@@ -177,7 +160,7 @@ class CloudBaseRepository implements ISceneRepository {
   }
   updateSceneSettings(
     sceneId: string,
-    patch: Partial<Pick<SceneRecord, 'title' | 'plaque' | 'skinId' | 'styleVariant' | 'mode' | 'revealAt' | 'allowAnonymous'>>
+    patch: Partial<Pick<SceneRecord, 'title' | 'plaque' | 'skinId' | 'mode' | 'revealAt' | 'allowAnonymous'>>
   ) {
     return this.callGateway<SceneRecord>('updateSceneSettings', { sceneId, patch });
   }

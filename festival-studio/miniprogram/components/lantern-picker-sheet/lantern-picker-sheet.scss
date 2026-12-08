@@ -96,7 +96,11 @@
   flex-direction: column;
   align-items: center;
   gap: 6rpx;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.16s ease;
+
+  &:active {
+    opacity: 0.86;
+  }
 
   &.is-active {
     background: linear-gradient(180deg, #FFF8EA 0%, #FDEBD0 100%);
@@ -350,7 +354,7 @@
   border: 1.5rpx solid $color-border;
   font-size: $text-t5;
   color: $color-ink-secondary;
-  transition: background-color 0.14s ease;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
 
   &:active {
     background-color: $color-gold-wash;

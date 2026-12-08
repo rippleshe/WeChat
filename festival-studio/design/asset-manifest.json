@@ -289,20 +289,6 @@
       "export": "miniprogram/assets/icons/back_dark.png",
       "status": "ready",
       "bytes": 702
-    },
-    {
-      "id": "capsule",
-      "source": "design/source/icons/capsule.svg",
-      "export": "miniprogram/assets/icons/capsule.png",
-      "status": "ready",
-      "bytes": 1700
-    },
-    {
-      "id": "book",
-      "source": "design/source/icons/book.svg",
-      "export": "miniprogram/assets/icons/book.png",
-      "status": "ready",
-      "bytes": 1241
     }
   ]
 }

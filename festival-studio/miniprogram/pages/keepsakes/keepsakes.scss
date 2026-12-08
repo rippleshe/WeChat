@@ -6,7 +6,7 @@
 }
 
 .content {
-  padding: 20rpx 40rpx 48rpx;
+  padding: 20rpx 36rpx 40rpx;
   display: flex;
   flex-direction: column;
   gap: 28rpx;
@@ -14,21 +14,24 @@
 
 .seg-tabs {
   display: flex;
-  border-bottom: 1px solid $color-border;
+  gap: 10rpx;
+  padding: 8rpx;
+  border-radius: $radius-md;
+  background-color: $color-subtle;
 }
 
 .seg-tab {
   flex: 1;
   text-align: center;
-  padding: 18rpx 8rpx;
-  font-size: $text-t4;
-  color: $color-ink-muted;
-  border-bottom: 2px solid transparent;
+  padding: 14rpx 8rpx;
+  border-radius: 14rpx;
+  font-size: $text-t5;
+  color: $color-ink-secondary;
 
   &.is-active {
-    color: $color-ink-primary;
-    font-weight: 500;
-    border-bottom-color: $color-crimson;
+    background-color: $color-surface;
+    color: $color-crimson;
+    font-weight: 600;
   }
 }
 
@@ -40,9 +43,9 @@
 
 .empty-card {
   background-color: $color-surface;
-  border: 1px dashed $color-border;
-  border-radius: $radius-md;
-  padding: 60rpx 36rpx;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-xl;
+  padding: 56rpx 36rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -53,98 +56,30 @@
 .empty-title {
   font-family: $font-serif;
   font-size: $text-t3;
+  font-weight: 600;
   color: $color-ink-primary;
 }
 
 .empty-desc {
   font-size: $text-t4;
-  color: $color-ink-muted;
+  color: $color-ink-secondary;
   line-height: 1.65;
 }
 
 .empty-cta {
   margin-top: 12rpx;
-  width: 340rpx;
-}
-
-.work-item {
-  background-color: $color-surface;
-  border: 1px solid $color-border;
-  border-radius: $radius-sm;
-  padding: 26rpx;
-  display: flex;
-  flex-direction: column;
-  gap: 12rpx;
-
-  &:active {
-    background-color: $color-subtle;
-  }
-}
-
-.work-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.work-code {
-  font-size: 20rpx;
-  color: $color-crimson;
-  letter-spacing: 1.5rpx;
-}
-
-.work-status {
-  font-size: 20rpx;
-  color: $color-ink-muted;
-
-  &.is-open {
-    color: $color-pine;
-  }
-}
-
-.work-title {
-  font-family: $font-serif;
-  font-size: 34rpx;
-  color: $color-ink-primary;
-  letter-spacing: 2rpx;
-}
-
-.work-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 12rpx;
-  border-top: 1px solid $color-divider;
-}
-
-.work-sub {
-  font-size: $text-t5;
-  color: $color-ink-muted;
-}
-
-.work-count {
-  font-size: $text-t5;
-  color: $color-ink-secondary;
-}
-
-.bottom-actions {
-  display: flex;
-  gap: 16rpx;
-  padding-top: 10rpx;
-}
-
-.half-btn {
-  flex: 1;
+  width: 360rpx;
 }
 
 .letter-item {
   background-color: $color-surface;
-  border: 1px solid $color-border;
-  border-radius: $radius-sm;
-  padding: 24rpx;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-xl;
+  padding: 26rpx;
   display: flex;
   flex-direction: column;
-  gap: 14rpx;
+  gap: 16rpx;
+  box-shadow: $shadow-card;
 }
 
 .item-head {
@@ -154,11 +89,11 @@
 }
 
 .mini-lantern-box {
-  width: 80rpx;
-  height: 104rpx;
-  border-radius: $radius-xs;
-  background-color: $color-gold-wash;
-  border: 1px solid $color-border;
+  width: 84rpx;
+  height: 108rpx;
+  border-radius: $radius-md;
+  background: linear-gradient(180deg, #FDF4E2 0%, #F7E5C4 100%);
+  border: 1rpx solid rgba(208, 174, 122, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -166,8 +101,8 @@
 }
 
 .mini-lantern-img {
-  width: 58rpx;
-  height: 94rpx;
+  width: 60rpx;
+  height: 98rpx;
 }
 
 .item-meta {
@@ -180,6 +115,7 @@
 .item-sender {
   font-family: $font-serif;
   font-size: $text-t3;
+  font-weight: 600;
   color: $color-ink-primary;
 }
 
@@ -190,38 +126,39 @@
 
 .seal-pill {
   padding: 6rpx 14rpx;
-  border-radius: $radius-xs;
-  border: 1px solid $color-crimson;
+  border-radius: 10rpx;
+  border: 2rpx solid $color-crimson;
   color: $color-crimson;
   font-family: $font-serif;
-  font-size: 20rpx;
+  font-size: $text-t5;
+  font-weight: 600;
 }
 
 .item-excerpt {
   font-family: $font-serif;
   font-size: $text-t4;
+  line-height: 1.7;
   color: $color-ink-primary;
-  line-height: 1.75;
 }
 
 .item-locked-copy {
   font-size: $text-t5;
-  color: $color-ink-muted;
+  color: $color-ink-secondary;
 }
 
 .voucher-card {
-  background-color: $color-gold-wash;
-  border: 1px dashed $color-crimson;
-  border-radius: $radius-sm;
   padding: 24rpx;
+  border-radius: $radius-lg;
+  background-color: $color-gold-wash;
+  border: 2rpx dashed #D19645;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18rpx;
 
   &.is-redeemed {
-    background-color: #EEF3F0;
-    border-color: rgba(34, 62, 54, 0.45);
+    background-color: #EEF5F1;
+    border-color: rgba(41, 86, 65, 0.45);
   }
 }
 
@@ -234,29 +171,127 @@
 
 .v-from {
   font-size: $text-t5;
-  color: $color-ink-muted;
+  color: $color-crimson;
 }
 
 .v-title {
   font-family: $font-serif;
   font-size: $text-t3;
+  font-weight: 600;
   color: $color-ink-primary;
 }
 
-.tear-cta {
-  padding: 12rpx 26rpx;
-  border-radius: $radius-xs;
-  background-color: $color-pine;
-  color: $color-paper;
+.v-note {
   font-size: $text-t5;
+  color: $color-ink-secondary;
+}
+
+.tear-cta {
+  padding: 12rpx 22rpx;
+  border-radius: $radius-sm;
+  background-color: $color-pine;
+  color: $color-surface;
+  font-size: $text-t5;
+  font-weight: 600;
   flex-shrink: 0;
 }
 
 .done-stamp {
   padding: 8rpx 16rpx;
-  border-radius: $radius-xs;
-  border: 1px solid $color-pine;
+  border-radius: $radius-sm;
+  border: 2rpx solid $color-pine;
   color: $color-pine;
   font-size: $text-t5;
-  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.festival-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18rpx;
+}
+
+.fest-card {
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-xl;
+  padding: 26rpx 22rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+
+  &.is-active {
+    background-color: $color-sky-mid;
+    border-color: $color-gold;
+  }
+}
+
+.fest-season {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+}
+
+.fest-card.is-active .fest-season {
+  color: $color-gold-soft;
+}
+
+.fest-title {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 700;
+  color: $color-ink-primary;
+}
+
+.fest-card.is-active .fest-title {
+  color: $color-surface;
+}
+
+.fest-sub {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  line-height: 1.45;
+}
+
+.fest-card.is-active .fest-sub {
+  color: rgba(255, 251, 243, 0.8);
+}
+
+.fest-status {
+  margin-top: 8rpx;
+  font-size: $text-t5;
+  color: $color-crimson;
+  font-weight: 600;
+}
+
+.fest-card.is-active .fest-status {
+  color: $color-gold;
+}
+
+.group-promo-card {
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-xl;
+  padding: 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.promo-title {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 600;
+  color: $color-ink-primary;
+}
+
+.promo-desc {
+  font-size: $text-t4;
+  color: $color-ink-secondary;
+  line-height: 1.65;
+}
+
+.promo-btn {
+  margin-top: 8rpx;
+  width: 100%;
+  height: 84rpx;
 }

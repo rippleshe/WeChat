@@ -1,102 +1,62 @@
-<view class="studio-page">
-  <nav-bar title="{{templateName}}" theme="paper" showBack="{{true}}" fixed="{{true}}" placeholder="{{true}}" />
+<view class="setup-page">
+  <nav-bar title="布置我的灯院" theme="night" showBack="{{true}}" fixed="{{true}}" placeholder="{{true}}" />
 
-  <!-- 上半 60%：承接首页选中的实体物件，大画幅所见即所得预览（无多余四选菜单） -->
-  <view class="live-canvas">
-    <!-- 实时物件大预览 -->
-    <view class="showcase-center">
-      <!-- 01 月洞门实景画卷 -->
-      <view wx:if="{{templateType === 'ornament_stage' && currentVariant && currentVariant.image}}" class="big-courtyard">
-        <courtyard-stage
-          skinImage="{{currentVariant.image}}"
-          plaque="{{plaque}}"
-          warmOpacity="{{0.28}}"
-          contributions="{{[]}}"
-          pageIndex="{{0}}"
-          showEmptyHooks="{{true}}"
-          compact="{{true}}"
-          enableFireworks="{{true}}"
-        />
-      </view>
-
-      <!-- 02 时光胶囊大封存匣 -->
-      <view
-        wx:elif="{{templateType === 'time_capsule'}}"
-        class="big-object is-capsule"
-        style="background-color: {{currentVariant ? currentVariant.surfaceHex : '#DAC9A6'}}; color: {{currentVariant ? currentVariant.inkHex : '#373C38'}};"
-      >
-        <view class="obj-inner" style="border-color: {{currentVariant ? currentVariant.accentHex : '#AB372F'}};">
-          <text class="obj-plaque">{{plaque}}</text>
-          <text class="obj-title">{{title}}</text>
-          <view class="obj-wax" style="background-color: {{currentVariant ? currentVariant.accentHex : '#AB372F'}};">
-            <text class="obj-wax-char">封</text>
-          </view>
-          <text class="obj-sub">{{currentVariant ? currentVariant.label : ''}}</text>
-        </view>
-      </view>
-
-      <!-- 03 实体牛皮信封 + 古金内衬 -->
-      <view
-        wx:elif="{{templateType === 'greeting_card'}}"
-        class="big-object is-envelope"
-        style="background-color: {{currentVariant ? currentVariant.surfaceHex : '#DAC9A6'}};"
-      >
-        <view class="env-gold-liner"></view>
-        <view class="env-inner-card">
-          <text class="env-plaque">{{plaque}}</text>
-          <text class="env-title">{{title}}</text>
-        </view>
-        <view class="env-wax" style="background-color: {{currentVariant ? currentVariant.accentHex : '#AB372F'}};">
-          <text class="obj-wax-char">缄</text>
-        </view>
-      </view>
-
-      <!-- 04 宣纸线装共同纪念册 -->
-      <view
-        wx:else
-        class="big-object is-folio"
-        style="background-color: {{currentVariant ? currentVariant.surfaceHex : '#FCFAF2'}}; color: {{currentVariant ? currentVariant.inkHex : '#373C38'}};"
-      >
-        <view class="folio-spine"></view>
-        <view class="folio-content">
-          <text class="obj-plaque">{{plaque}}</text>
-          <text class="obj-title">{{title}}</text>
-          <image class="folio-stamp" src="/assets/lanterns/lantern_lion.png" mode="aspectFit" />
-          <text class="obj-sub">{{currentVariant ? currentVariant.label : ''}}</text>
-        </view>
-      </view>
+  <!-- 上半实时小院预览 -->
+  <view class="preview-zone">
+    <view class="preview-frame">
+      <courtyard-stage
+        skinImage="{{currentSkinImage}}"
+        plaque="{{plaque}}"
+        warmOpacity="{{0.28}}"
+        contributions="{{[]}}"
+        pageIndex="{{0}}"
+        showEmptyHooks="{{true}}"
+        compact="{{true}}"
+        enableFireworks="{{true}}"
+      />
     </view>
+    <text class="preview-caption">{{currentSkinLabel}}</text>
   </view>
 
-  <!-- 下半紧凑工作台抽屉：仅 3 个轻标签（样式 / 题记 / 定制），绝不平铺表单！ -->
-  <view class="studio-tray safe-bottom">
-    <view class="tray-tabs">
-      <view class="tray-tab {{activeTab === 'style' ? 'is-active' : ''}}" data-tab="style" bindtap="onSwitchTab">画卷样式</view>
-      <view class="tray-tab {{activeTab === 'plaque' ? 'is-active' : ''}}" data-tab="plaque" bindtap="onSwitchTab">题记横批</view>
-      <view class="tray-tab {{activeTab === 'custom' ? 'is-active' : ''}}" data-tab="custom" bindtap="onSwitchTab">名称与时刻</view>
+  <!-- 下半云锦宣纸定制抽屉 -->
+  <view class="setup-drawer safe-bottom">
+    <!-- 个人灯院 vs 小群共创切换 -->
+    <view class="mode-switch">
+      <view
+        class="mode-pill {{mode === 'personal' ? 'is-active' : ''}}"
+        data-mode="personal"
+        bindtap="onPickMode"
+      >个人灯院</view>
+      <view
+        class="mode-pill {{mode === 'group' ? 'is-active' : ''}}"
+        data-mode="group"
+        bindtap="onPickMode"
+      >小群共创</view>
     </view>
 
-    <!-- Tab 1: 视觉样式直接点选 -->
-    <view wx:if="{{activeTab === 'style'}}" class="tray-panel">
-      <view class="style-row">
+    <!-- 庭院画卷（视觉优先，高清实景双卷） -->
+    <view class="field-block">
+      <text class="field-label">庭院画卷</text>
+      <view class="skin-grid">
         <view
-          wx:for="{{variants}}"
+          wx:for="{{skins}}"
           wx:key="id"
-          class="style-item {{variantId === item.id ? 'is-active' : ''}}"
+          class="skin-card {{skinId === item.id ? 'is-active' : ''}}"
           data-id="{{item.id}}"
-          bindtap="onPickVariant"
+          bindtap="onPickSkin"
         >
-          <image wx:if="{{item.image}}" class="style-img" src="{{item.image}}" mode="aspectFill" />
-          <view wx:else class="style-swatch" style="background-color: {{item.surfaceHex}};">
-            <view class="sw-dot" style="background-color: {{item.accentHex}};"></view>
+          <image class="skin-thumb" src="{{item.image}}" mode="aspectFill" />
+          <view class="skin-meta">
+            <text class="skin-name">{{item.label}}</text>
+            <text class="skin-sub">{{item.subtitle}}</text>
           </view>
-          <text class="style-label">{{item.label}}</text>
         </view>
       </view>
     </view>
 
-    <!-- Tab 2: 诗意题记 1 秒点选 -->
-    <view wx:elif="{{activeTab === 'plaque'}}" class="tray-panel">
+    <!-- 门楣横批 -->
+    <view class="field-block">
+      <text class="field-label">门楣横批</text>
       <view class="plaque-grid">
         <view
           wx:for="{{plaques}}"
@@ -108,33 +68,45 @@
       </view>
     </view>
 
-    <!-- Tab 3: 可选精细定制（收纳于此，默认不打扰视觉挑选） -->
-    <view wx:else class="tray-panel is-custom">
-      <view class="custom-line">
-        <text class="cl-k">名称</text>
-        <input class="cl-input" maxlength="16" value="{{title}}" placeholder="输入作品名" bindinput="onTitleInput" />
+    <!-- 收纳成单张轻盈卡片：院名 + 拆签时刻 + 示范灯（告别填表感） -->
+    <view class="detail-card">
+      <view class="detail-row">
+        <text class="detail-label">院落名称</text>
+        <input
+          class="detail-input"
+          maxlength="14"
+          value="{{title}}"
+          placeholder="小茶的新春灯院"
+          bindinput="onTitleInput"
+        />
       </view>
-      <view class="custom-line">
-        <text class="cl-k">模式</text>
-        <view class="cl-pills">
-          <text class="cl-pill {{mode === 'personal' ? 'is-on' : ''}}" data-mode="personal" bindtap="onPickMode">个人</text>
-          <text class="cl-pill {{mode === 'group' ? 'is-on' : ''}}" data-mode="group" bindtap="onPickMode">多人共创</text>
-        </view>
-      </view>
-      <picker mode="selector" range="{{unlockLabels}}" value="{{unlockPresetIndex}}" bindchange="onPickUnlockTime">
-        <view class="custom-line">
-          <text class="cl-k">启封</text>
-          <text class="cl-val">{{unlockLabels[unlockPresetIndex]}} ›</text>
+
+      <view class="detail-divider"></view>
+
+      <picker
+        mode="selector"
+        range="{{unlockLabels}}"
+        value="{{unlockPresetIndex}}"
+        bindchange="onPickUnlockTime"
+      >
+        <view class="detail-row">
+          <text class="detail-label">拆灯签时刻</text>
+          <text class="detail-value">{{unlockLabels[unlockPresetIndex]}} ›</text>
         </view>
       </picker>
+
+      <view class="detail-divider"></view>
+
+      <view class="detail-row is-compact">
+        <text class="detail-label">附带 5 盏体验示范灯</text>
+        <switch checked="{{withStarterDemo}}" color="#B42D26" bindchange="onToggleSeed" />
+      </view>
     </view>
 
-    <view class="tray-actions">
-      <button class="btn-paper-outline rand-btn" bindtap="onRandomize">换个灵感</button>
-      <button
-        class="{{templateType === 'time_capsule' || templateType === 'co_memory_book' ? 'btn-pine-primary' : 'btn-festive-primary'}} confirm-btn"
-        bindtap="onConfirmCreate"
-      >{{ctaLabel}}</button>
+    <!-- 底部操作按钮 -->
+    <view class="action-bar">
+      <button class="btn-paper-outline rand-btn" bindtap="onRandomize">随机搭配</button>
+      <button class="btn-festive-primary confirm-btn" bindtap="onConfirmCreate">点亮第一盏灯</button>
     </view>
   </view>
 </view>

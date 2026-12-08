@@ -1,59 +1,32 @@
 <view class="keepsakes-page safe-bottom">
-  <nav-bar title="我的与收藏馆" theme="paper" showBack="{{true}}" fixed="{{true}}" placeholder="{{true}}" />
+  <nav-bar title="我的与小收藏" theme="paper" showBack="{{true}}" fixed="{{true}}" placeholder="{{true}}" />
 
   <view class="content">
-    <!-- 顶部极简 1px 分段导航 -->
+    <!-- 顶部三分段 Tab：收到的灯签 / 开春约定卡 / 跨节日手账 -->
     <view class="seg-tabs">
-      <view class="seg-tab {{activeTab === 'works' ? 'is-active' : ''}}" data-tab="works" bindtap="onSwitchTab">
-        作品 {{works.length}}
-      </view>
-      <view class="seg-tab {{activeTab === 'letters' ? 'is-active' : ''}}" data-tab="letters" bindtap="onSwitchTab">
-        信件 {{letters.length}}
-      </view>
-      <view class="seg-tab {{activeTab === 'vouchers' ? 'is-active' : ''}}" data-tab="vouchers" bindtap="onSwitchTab">
-        约定卡 {{vouchers.length}}
-      </view>
+      <view
+        class="seg-tab {{activeTab === 'letters' ? 'is-active' : ''}}"
+        data-tab="letters"
+        bindtap="onSwitchTab"
+      >灯签 {{letters.length}}</view>
+      <view
+        class="seg-tab {{activeTab === 'vouchers' ? 'is-active' : ''}}"
+        data-tab="vouchers"
+        bindtap="onSwitchTab"
+      >约定卡 {{vouchers.length}}</view>
+      <view
+        class="seg-tab {{activeTab === 'festivals' ? 'is-active' : ''}}"
+        data-tab="festivals"
+        bindtap="onSwitchTab"
+      >跨节手账</view>
     </view>
 
-    <!-- Tab 1: 我的作品（支持多模板多作品管理） -->
-    <view wx:if="{{activeTab === 'works'}}" class="section-list">
-      <view wx:if="{{works.length === 0}}" class="empty-card">
-        <text class="empty-title">还没有创建作品</text>
-        <text class="empty-desc">挑一种纸艺容器，寄出一封可珍藏的节日信笺。</text>
-        <button class="btn-festive-primary empty-cta" bindtap="onCreateNew">布置第一份作品</button>
-      </view>
-
-      <block wx:else>
-        <view
-          wx:for="{{works}}"
-          wx:key="id"
-          class="work-item"
-          data-id="{{item.id}}"
-          bindtap="onOpenWork"
-        >
-          <view class="work-top">
-            <text class="work-code">{{item.templateCode}} · {{item.templateName}}</text>
-            <text class="work-status {{item.isUnlocked ? 'is-open' : ''}}">{{item.statusText}}</text>
-          </view>
-          <text class="work-title">{{item.title}}</text>
-          <view class="work-foot">
-            <text class="work-sub">{{item.themeTitle}} · {{item.plaque}}</text>
-            <text class="work-count">{{item.countText}} ›</text>
-          </view>
-        </view>
-
-        <view class="bottom-actions">
-          <button class="btn-paper-outline half-btn" bindtap="onGoTheme">逛主题馆</button>
-          <button class="btn-festive-primary half-btn" bindtap="onCreateNew">新建作品</button>
-        </view>
-      </block>
-    </view>
-
-    <!-- Tab 2: 收到的祝福信件 -->
-    <view wx:elif="{{activeTab === 'letters'}}" class="section-list">
+    <!-- Tab 1: 收到的灯签列表 -->
+    <view wx:if="{{activeTab === 'letters'}}" class="section-list">
       <view wx:if="{{letters.length === 0}}" class="empty-card">
-        <text class="empty-title">还没有收到信件</text>
-        <text class="empty-desc">将作品分享给好友，第一份心意很快就会抵达。</text>
+        <text class="empty-title">还没有收到灯签</text>
+        <text class="empty-desc">布置一方小院并分享给好友，第一盏暖灯很快就会亮起。</text>
+        <button class="btn-festive-primary empty-cta" bindtap="onGoSpace">前往我的小院</button>
       </view>
 
       <view
@@ -71,20 +44,20 @@
             <text class="item-sender">{{item.senderDisplay}}</text>
             <text class="item-status">{{item.lanternLabel}}</text>
           </view>
-          <view class="seal-pill">{{item.isLocked ? '封缄' : '展读'}}</view>
+          <view class="seal-pill">{{item.isLocked ? '待拆' : '已拆'}}</view>
         </view>
 
         <text wx:if="{{!item.isLocked}}" class="item-excerpt">“{{item.message}}”</text>
-        <text wx:else class="item-locked-copy">{{unlockDateLabel}} 启封</text>
+        <text wx:else class="item-locked-copy">{{unlockDateLabel}} 揭晓</text>
       </view>
     </view>
 
-    <!-- Tab 3: 开春约定卡包 -->
-    <view wx:else class="section-list">
+    <!-- Tab 2: 开春小约定卡包（支持直接撕票核销） -->
+    <view wx:elif="{{activeTab === 'vouchers'}}" class="section-list">
       <view wx:if="{{vouchers.length === 0}}" class="empty-card">
         <text class="empty-title">卡包里还空空的</text>
         <text class="empty-desc">
-          {{isUnlocked ? '好友附赠的线下小约定卡都会珍藏在这里。' : '启封时刻到来后，约定卡将一并解封入册。'}}
+          {{isUnlocked ? '好友挂灯时夹入的「开春小约定卡」都会珍藏在这里。' : '拆灯签时刻到来后，好友附赠的约定卡将一并解封入册。'}}
         </text>
       </view>
 
@@ -102,8 +75,33 @@
           class="tear-cta"
           data-id="{{item.contributionId}}"
           bindtap="onTearVoucher"
-        >撕票</button>
+        >撕票核销</button>
         <view wx:else class="done-stamp">已兑现</view>
+      </view>
+    </view>
+
+    <!-- Tab 3: 跨节日作品柜（验证一院多节延展架构，零广告！） -->
+    <view wx:else class="section-list">
+      <view class="festival-grid">
+        <view
+          wx:for="{{festivals}}"
+          wx:key="themeId"
+          class="fest-card {{item.active ? 'is-active' : ''}}"
+          data-active="{{item.active}}"
+          data-title="{{item.title}}"
+          bindtap="onTapFestival"
+        >
+          <text class="fest-season">{{item.seasonTag}}</text>
+          <text class="fest-title">{{item.title}}</text>
+          <text class="fest-sub">{{item.subtitle}}</text>
+          <text class="fest-status">{{item.statusText}}</text>
+        </view>
+      </view>
+
+      <view class="group-promo-card">
+        <text class="promo-title">小群共创灯院</text>
+        <text class="promo-desc">和宿舍、闺蜜或家人共点一方庭院</text>
+        <button class="btn-paper-outline promo-btn" bindtap="onCreateGroupSpace">去布置</button>
       </view>
     </view>
   </view>
