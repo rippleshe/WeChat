@@ -29,6 +29,7 @@ Page({
     contributions: [] as PublicContributionView[],
     currentPage: 0,
     totalPages: 1,
+    pageIndices: [0] as number[],
     viewerRole: 'owner' as ViewerRole,
     visitorJustLit: false,
     prefs: {
@@ -113,6 +114,8 @@ Page({
         }
       }
 
+      const pageIndices = Array.from({ length: Math.max(1, view.totalPages) }, (_, i) => i);
+
       this.setData({
         sceneId: targetId,
         inviteRevoked: false,
@@ -121,6 +124,7 @@ Page({
         atmosphere: view.atmosphere,
         contributions: view.contributions,
         totalPages: view.totalPages,
+        pageIndices,
         currentPage: safePage,
         viewerRole: prefs.mockViewerRole,
         prefs,
@@ -256,6 +260,14 @@ Page({
   async onReportContribution(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
     await getRepository().reportContribution(this.data.sceneId, e.detail.id);
     wx.showToast({ title: '已记录举报，感谢维护小院净土', icon: 'none' });
+  },
+
+  onSwiperChange(e: WechatMiniprogram.SwiperChange) {
+    const idx = Number(e.detail.current) || 0;
+    if (idx !== this.data.currentPage) {
+      triggerHaptic('light');
+      this.setData({ currentPage: idx });
+    }
   },
 
   onPrevPage() {

@@ -18,21 +18,45 @@
   <!-- 共享灯院主舞台 -->
   <block wx:else>
     <view class="stage-wrap">
-      <courtyard-stage
-        skinImage="{{skinImage}}"
-        plaque="{{scene.plaque}}"
-        warmOpacity="{{atmosphere.warmOpacity}}"
-        contributions="{{contributions}}"
-        pageIndex="{{currentPage}}"
-        showEmptyHooks="{{true}}"
-        showSenderTag="{{true}}"
-        selectedId="{{activeRevealId}}"
-        justLitSlot="{{justLitSlot}}"
-        enableFireworks="{{prefs.enableFireworks}}"
-        reduceMotion="{{prefs.reduceMotion}}"
-        bind:selectlantern="onSelectLantern"
-        bind:selectempty="onSelectEmptySlot"
-      />
+      <!-- 无限多进院落原生左右滑动舞台（自动按需渲染邻近 3 进，百人挂灯依然 60fps） -->
+      <swiper
+        class="stage-swiper"
+        current="{{currentPage}}"
+        duration="{{320}}"
+        easing-function="easeOutCubic"
+        bindchange="onSwiperChange"
+      >
+        <swiper-item wx:for="{{pageIndices}}" wx:key="*this" class="stage-swiper-item">
+          <courtyard-stage
+            wx:if="{{item >= currentPage - 1 && item <= currentPage + 1}}"
+            skinImage="{{skinImage}}"
+            plaque="{{scene.plaque}}"
+            warmOpacity="{{atmosphere.warmOpacity}}"
+            contributions="{{contributions}}"
+            pageIndex="{{item}}"
+            showEmptyHooks="{{true}}"
+            showSenderTag="{{true}}"
+            selectedId="{{activeRevealId}}"
+            justLitSlot="{{item === currentPage ? justLitSlot : -1}}"
+            enableFireworks="{{prefs.enableFireworks}}"
+            reduceMotion="{{prefs.reduceMotion}}"
+            bind:selectlantern="onSelectLantern"
+            bind:selectempty="onSelectEmptySlot"
+          />
+        </swiper-item>
+      </swiper>
+
+      <!-- 多进院落左右轻触箭头提示（仅 >1 进时轻盈浮现，随时可滑可点） -->
+      <button
+        wx:if="{{totalPages > 1 && currentPage > 0}}"
+        class="swipe-arrow is-left"
+        bindtap="onPrevPage"
+      >‹</button>
+      <button
+        wx:if="{{totalPages > 1 && currentPage < totalPages - 1}}"
+        class="swipe-arrow is-right"
+        bindtap="onNextPage"
+      >›</button>
 
       <!-- 顶部单行极简院名与灯数胶囊（不遮挡月洞门与云纹） -->
       <view class="space-header" style="top: {{headTopPx}}px;">
@@ -40,6 +64,7 @@
           <text class="space-title">{{scene.title}}</text>
           <text wx:if="{{scene.mode === 'group'}}" class="group-tag">共创</text>
           <text class="count-dot">· {{atmosphere.count}} 盏</text>
+          <text wx:if="{{totalPages > 1}}" class="page-tag">{{currentPage + 1}}/{{totalPages}}进</text>
         </view>
       </view>
     </view>

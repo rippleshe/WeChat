@@ -390,19 +390,29 @@ export class LocalSceneService {
     const isAnon = scene.allowAnonymous ? params.isAnonymous : false;
     const senderName = isAnon ? '神秘点灯人' : (params.senderName.trim() || '一位好友');
 
-    // 防并发槽位冲突分配
+    // 防并发槽位冲突分配（无限多进院落，绝不限制参与人数）
     const active = state.contributions.filter(
       (c) => c.sceneId === params.sceneId && !c.deleted && c.moderationStatus === 'approved'
     );
-    const isOccupied = (p: number, s: number) =>
-      active.some((c) => c.pageIndex === p && c.slotIndex === s);
+    const occupied = new Set(active.map((c) => `${c.pageIndex}:${c.slotIndex}`));
+    const isOccupied = (p: number, s: number) => occupied.has(`${p}:${s}`);
 
-    let targetPage = params.preferredPageIndex ?? 0;
+    let targetPage = Math.max(0, params.preferredPageIndex ?? 0);
     let targetSlot = params.preferredSlotIndex ?? -1;
 
     if (targetSlot < 0 || targetSlot >= COURTYARD_SLOTS.length || isOccupied(targetPage, targetSlot)) {
       let found = false;
-      for (let p = 0; p < 10 && !found; p++) {
+      // 先尝试当前正在浏览的这一进院落
+      for (let s = 0; s < COURTYARD_SLOTS.length; s++) {
+        if (!isOccupied(targetPage, s)) {
+          targetSlot = s;
+          found = true;
+          break;
+        }
+      }
+      // 当前院满时，无限向后顺延开辟新的一进院落（无人数上限）
+      let p = 0;
+      while (!found) {
         for (let s = 0; s < COURTYARD_SLOTS.length; s++) {
           if (!isOccupied(p, s)) {
             targetPage = p;
@@ -411,6 +421,7 @@ export class LocalSceneService {
             break;
           }
         }
+        p += 1;
       }
     }
 

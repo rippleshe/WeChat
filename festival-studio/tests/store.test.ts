@@ -132,7 +132,36 @@ function runTests() {
   assert.equal(groupVisitorUnlocked.contributions[0].isLocked, false);
   assert.ok(groupVisitorUnlocked.contributions[0].message && groupVisitorUnlocked.contributions[0].message.length > 0);
 
-  console.log('ALL 10 SECURITY & INTERACTION CONTRACT TESTS PASSED!');
+  // 11. Unlimited scale test: 105 friends hang lanterns across 12+ courtyards with zero cap & zero slot collision
+  const crowdScene = svc.createScene({
+    title: '百人新春大院',
+    plaque: '万事胜意',
+    skinId: 'scene_plum_courtyard',
+    mode: 'group',
+    revealAt: DEFAULT_REVEAL_AT_MS,
+    withStarterDemo: false,
+  });
+  const usedSlots = new Set<string>();
+  for (let i = 0; i < 105; i++) {
+    const res = svc.addContribution({
+      sceneId: crowdScene.id,
+      lanternId: 'lantern_lion',
+      message: `第 ${i + 1} 位好友来送灯啦！`,
+      senderName: `好友${i + 1}`,
+      isAnonymous: false,
+      idempotencyKey: `idem_crowd_${i}`,
+    });
+    assert.equal(res.ok, true);
+    assert.ok(res.contribution);
+    const key = `${res.contribution!.pageIndex}:${res.contribution!.slotIndex}`;
+    assert.equal(usedSlots.has(key), false, `Duplicate slot allocated: ${key}`);
+    usedSlots.add(key);
+  }
+  const crowdView = svc.getSceneView(crowdScene.id, 'owner', DEFAULT_REVEAL_AT_MS - 1000);
+  assert.equal(crowdView.contributions.length, 105);
+  assert.equal(crowdView.totalPages, 12); // 105 / 9 = 11 full courtyards + 6 on 12th courtyard
+
+  console.log('ALL 11 SECURITY, UNLIMITED SCALE & INTERACTION CONTRACT TESTS PASSED!');
 }
 
 runTests();

@@ -20,6 +20,20 @@ async function checkTextSafety(openid, content) {
   return res && res.result && res.result.suggest === 'pass';
 }
 
+async function fetchAllContributions(sceneId) {
+  const BATCH = 100;
+  const col = db.collection('contributions');
+  const filter = { sceneId, deleted: false, moderationStatus: 'approved' };
+  const countRes = await col.where(filter).count();
+  const total = countRes.total || 0;
+  const all = [];
+  for (let skip = 0; skip < total; skip += BATCH) {
+    const res = await col.where(filter).orderBy('createdAt', 'asc').skip(skip).limit(BATCH).get();
+    all.push(...res.data);
+  }
+  return all;
+}
+
 exports.main = async (event) => {
   const { OPENID } = cloud.getWXContext();
   if (!OPENID) {
@@ -43,12 +57,9 @@ exports.main = async (event) => {
       const isUnlocked = Date.now() >= scene.revealAt;
       const canReadBody = isUnlocked && (isOwner || scene.mode === 'group');
 
-      const listRes = await db
-        .collection('contributions')
-        .where({ sceneId: event.sceneId, deleted: false, moderationStatus: 'approved' })
-        .get();
+      const listData = await fetchAllContributions(event.sceneId);
 
-      const contributions = listRes.data.map((c) => ({
+      const contributions = listData.map((c) => ({
         id: c._id,
         pageIndex: c.pageIndex,
         slotIndex: c.slotIndex,
