@@ -207,10 +207,60 @@ button.swipe-arrow,
   border-top-right-radius: 36rpx;
   border-top: 2rpx solid rgba(223, 199, 162, 0.72);
   box-shadow: 0 -10rpx 28rpx rgba(43, 30, 26, 0.1);
-  padding: 26rpx 36rpx 0;
+  padding: 24rpx 36rpx 0;
   display: flex;
   flex-direction: column;
-  gap: 16rpx;
+  gap: 18rpx;
+}
+
+.stage-tool-bar {
+  position: absolute;
+  left: 32rpx;
+  right: 32rpx;
+  bottom: 46rpx;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18rpx;
+}
+
+.stage-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  height: 76rpx;
+  padding: 0 32rpx;
+  border-radius: $radius-pill;
+  background-color: rgba(255, 253, 248, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1.5rpx solid rgba(188, 158, 118, 0.5);
+  box-shadow: 0 8rpx 22rpx rgba(51, 37, 32, 0.12);
+  transition: background-color 0.16s ease, opacity 0.16s ease;
+
+  &:active {
+    opacity: 0.86;
+    background-color: #FFF7E9;
+  }
+}
+
+.tool-icon {
+  width: 34rpx;
+  height: 34rpx;
+}
+
+.tool-label {
+  font-size: 26rpx;
+  color: $color-ink-primary;
+  font-weight: 500;
+}
+
+.dock-guide {
+  font-size: 25rpx;
+  color: $color-ink-secondary;
+  text-align: center;
+  line-height: 1.45;
 }
 
 .pager-strip {
@@ -259,39 +309,14 @@ button.pager-btn,
   gap: 16rpx;
 }
 
-button.icon-dock-btn,
-.icon-dock-btn {
-  width: 132rpx;
+button.self-hang-btn,
+.self-hang-btn {
+  width: 224rpx;
   flex-shrink: 0;
-  flex-direction: column;
-  gap: 4rpx;
-  border-radius: $radius-xl;
-}
-
-.dock-icon {
-  width: 34rpx;
-  height: 34rpx;
-}
-
-.dock-label {
-  font-size: $text-t5;
-  color: $color-ink-primary;
 }
 
 .dock-main {
   flex: 1;
-}
-
-.owner-foot {
-  display: flex;
-  justify-content: center;
-  padding-bottom: 6rpx;
-}
-
-.subtle-link {
-  font-size: $text-t5;
-  color: $color-ink-secondary;
-  padding: 6rpx 16rpx;
 }
 
 .visitor-cta {
@@ -311,17 +336,21 @@ button.icon-dock-btn,
 
 .return-text {
   flex: 1;
-  font-size: $text-t5;
+  font-size: 25rpx;
   color: $color-ink-primary;
   line-height: 1.45;
 }
 
+button.return-btn,
 .return-btn {
-  padding: 10rpx 22rpx;
-  border-radius: $radius-sm;
+  padding: 16rpx 26rpx;
+  border-radius: $radius-pill;
   background-color: $color-crimson;
   color: $color-gold-soft;
-  font-size: $text-t5;
+  font-size: 26rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+}
   font-weight: 600;
   flex-shrink: 0;
 }

@@ -67,9 +67,21 @@
           <text wx:if="{{totalPages > 1}}" class="page-tag">{{currentPage + 1}}/{{totalPages}}进</text>
         </view>
       </view>
+
+      <!-- 院主轻辅功能浮标：与首页保持一致的宽大宣纸浮标，不挤占底部大按钮 -->
+      <view wx:if="{{viewerRole === 'owner'}}" class="stage-tool-bar">
+        <view class="stage-tool-pill" bindtap="onOpenFortune">
+          <image class="tool-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
+          <text class="tool-label">抽新年签</text>
+        </view>
+        <view class="stage-tool-pill" bindtap="onOpenPoster">
+          <image class="tool-icon" src="/assets/icons/poster.png" mode="aspectFit" />
+          <text class="tool-label">生成海报</text>
+        </view>
+      </view>
     </view>
 
-    <!-- 底部宣纸操作坞：极致纯净，只在多幕时显示翻幕条 -->
+    <!-- 底部宣纸操作坞：一句话指路 + 两个宽大顺手按钮 -->
     <view class="space-dock safe-bottom">
       <view wx:if="{{totalPages > 1}}" class="pager-strip">
         <button class="pager-btn" bindtap="onPrevPage">‹</button>
@@ -77,33 +89,22 @@
         <button class="pager-btn" bindtap="onNextPage">›</button>
       </view>
 
-      <!-- 院主视角操作坞 -->
+      <text class="dock-guide">{{recentHint}}</text>
+
+      <!-- 院主视角操作坞：宽大双按钮，一眼看懂下一步 -->
       <block wx:if="{{viewerRole === 'owner'}}">
         <view class="dock-row">
-          <button class="btn-paper-outline icon-dock-btn" bindtap="onOpenFortune">
-            <image class="dock-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
-            <text class="dock-label">求签</text>
-          </button>
-
-          <button class="btn-festive-primary dock-main" open-type="share">邀请好友来点灯</button>
-
-          <button class="btn-paper-outline icon-dock-btn" bindtap="onOpenPoster">
-            <image class="dock-icon" src="/assets/icons/poster.png" mode="aspectFit" />
-            <text class="dock-label">海报</text>
-          </button>
-        </view>
-
-        <view class="owner-foot">
-          <button class="subtle-link" bindtap="onOpenComposer">自己也挂一盏</button>
+          <button class="btn-paper-outline self-hang-btn" bindtap="onOpenComposer">挂一盏灯</button>
+          <button class="btn-festive-primary dock-main" open-type="share">邀请好友来挂灯</button>
         </view>
       </block>
 
       <!-- 好友视角极简操作坞：一进门零干扰，聚焦点灯高光 -->
       <block wx:else>
-        <button class="btn-festive-primary visitor-cta" bindtap="onOpenComposer">为 TA 点亮一盏花灯</button>
+        <button class="btn-festive-primary visitor-cta" bindtap="onOpenComposer">为 TA 挂一盏花灯写祝福</button>
         <view wx:if="{{visitorJustLit}}" class="visitor-return-card">
-          <text class="return-text">心意已挂上枝头</text>
-          <button class="return-btn" bindtap="onGoSetup">布置我的小院</button>
+          <text class="return-text">祝福已挂上枝头，等除夕给 TA 拆开</text>
+          <button class="return-btn" bindtap="onGoSetup">我也要建一座</button>
         </view>
       </block>
     </view>

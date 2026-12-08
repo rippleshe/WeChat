@@ -7,23 +7,23 @@
       <button class="sheet-close" bindtap="onClose">关闭</button>
     </view>
 
-    <!-- 三分类 Tab：年味吉祥 / 好友趣味 / 亲手绘素灯 -->
+    <!-- 三分类 Tab：喜庆花灯 / 趣味花灯 / 手绘花灯 -->
     <view class="cat-tabs">
       <view
         class="cat-tab {{activeCategory === 'festive' ? 'is-active' : ''}}"
         data-cat="festive"
         bindtap="onSwitchCategory"
-      >年味吉祥 6</view>
+      >喜庆花灯</view>
       <view
         class="cat-tab {{activeCategory === 'vibe' ? 'is-active' : ''}}"
         data-cat="vibe"
         bindtap="onSwitchCategory"
-      >好友趣味 6</view>
+      >趣味花灯</view>
       <view
         class="cat-tab {{activeCategory === 'diy' ? 'is-active' : ''}}"
         data-cat="diy"
         bindtap="onSwitchCategory"
-      >亲手绘素灯</view>
+      >手绘花灯</view>
     </view>
 
     <scroll-view class="sheet-scroll" scroll-y enable-flex>
@@ -75,7 +75,7 @@
           class="letter-textarea"
           maxlength="120"
           value="{{message}}"
-          placeholder="写一句想对 TA 说的心里话…"
+          placeholder="写一句祝福或心里话（到拆信日 TA 才能看到哦）"
           placeholder-class="letter-placeholder"
           bindinput="onMessageInput"
         />

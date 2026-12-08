@@ -37,23 +37,33 @@
       <view class="float-pill-row">
         <view class="float-pill" bindtap="onCycleDemoSkin">
           <view class="pill-dot"></view>
-          <text class="pill-label">{{demoSkinLabel}}</text>
-          <text class="pill-sub">换卷</text>
+          <text class="pill-label">换个庭院</text>
         </view>
         <view class="float-pill" bindtap="onOpenFortune">
           <image class="fortune-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
-          <text class="pill-label">新年签</text>
+          <text class="pill-label">抽新年签</text>
         </view>
       </view>
     </view>
   </view>
 
-  <!-- 底部纯净宣纸主行动坞 -->
+  <!-- 底部纯净宣纸主行动坞：一句话看懂玩法 + 宽大顺手按钮 -->
   <view class="home-dock safe-bottom">
-    <button class="btn-festive-primary main-cta" bindtap="onPrimaryAction">
-      {{hasMyScene ? '进入我的新春灯院' : '布置我的新春灯院'}}
+    <view class="how-to-line">
+      <text class="how-step">① 建座小院</text>
+      <text class="how-dot">→</text>
+      <text class="how-step">② 好友挂灯写祝福</text>
+      <text class="how-dot">→</text>
+      <text class="how-step">③ 除夕拆开看</text>
+    </view>
+
+    <view wx:if="{{hasMyScene}}" class="home-cta-row">
+      <button class="btn-paper-outline recreate-btn" bindtap="onGoSetup">新建小院</button>
+      <button class="btn-festive-primary main-cta-flex" bindtap="onPrimaryAction">进入我的小院</button>
+    </view>
+    <button wx:else class="btn-festive-primary main-cta" bindtap="onPrimaryAction">
+      免费布置我的新春灯院
     </button>
-    <button wx:if="{{hasMyScene}}" class="recreate-link" bindtap="onGoSetup">重新布置</button>
   </view>
 
   <!-- 半栏实时布置抽屉：直接浮在全屏夜院下方，切画卷/横批实时联动，零跳转填表 -->

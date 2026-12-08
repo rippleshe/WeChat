@@ -160,11 +160,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12rpx 24rpx;
+  height: 70rpx;
+  padding: 0 28rpx;
   border-radius: $radius-pill;
   background-color: $color-surface;
   border: 1.5rpx solid $color-border;
-  font-size: $text-t5;
+  font-size: 26rpx;
   color: $color-ink-primary;
   letter-spacing: 1rpx;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
@@ -191,8 +192,8 @@
 .meta-pill {
   flex: 1;
   min-width: 0;
-  height: 74rpx;
-  padding: 0 22rpx;
+  height: 82rpx;
+  padding: 0 24rpx;
   border-radius: $radius-md;
   background-color: $color-surface;
   border: 1.5rpx solid $color-border;
@@ -206,7 +207,7 @@
 }
 
 .meta-key {
-  font-size: $text-t5;
+  font-size: 25rpx;
   color: $color-ink-muted;
   flex-shrink: 0;
 }
@@ -214,7 +215,7 @@
 .meta-val {
   flex: 1;
   min-width: 0;
-  font-size: $text-t5;
+  font-size: 26rpx;
   color: $color-ink-primary;
   font-weight: 500;
   white-space: nowrap;

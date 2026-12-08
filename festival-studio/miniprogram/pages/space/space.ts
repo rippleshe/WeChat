@@ -124,14 +124,20 @@ Page({
           ? (view.viewerRole || 'visitor')
           : prefs.mockViewerRole;
 
-      let recentHint = '院子刚支好，等第一位朋友来点灯。';
+      let recentHint =
+        effectiveRole === 'visitor'
+          ? '挑一盏花灯写句祝福挂上去，到拆信日 TA 就能看到'
+          : '小院建好啦！发给好友，邀大家来挂花灯写祝福';
       if (view.contributions.length > 0) {
-        const latest = view.contributions[view.contributions.length - 1];
         if (view.isUnlocked) {
-          recentHint = `灯签已解封，轻点枝头花灯可翻阅全部 ${view.contributions.length} 份心意。`;
+          recentHint =
+            effectiveRole === 'owner' || view.scene.mode === 'group'
+              ? `祝福已解封！点任意花灯，拆开全部 ${view.contributions.length} 份心里话`
+              : `已点亮 ${view.contributions.length} 盏花灯，你也来挂一盏吧`;
+        } else if (effectiveRole === 'owner') {
+          recentHint = `已收到 ${view.contributions.length} 盏祝福灯 · ${unlockLabel} 解封拆信`;
         } else {
-          const voucherTail = latest.hasVoucher ? '，还藏了一张小约定卡' : '';
-          recentHint = `最新一盏：${latest.senderDisplay}点亮了${latest.lanternLabel}${voucherTail}（${unlockLabel} 拆签）`;
+          recentHint = `已有 ${view.contributions.length} 位好友挂灯 · 写句祝福等除夕给 TA 拆开`;
         }
       }
 

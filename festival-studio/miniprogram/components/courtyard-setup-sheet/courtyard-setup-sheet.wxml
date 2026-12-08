@@ -9,12 +9,12 @@
           class="mode-pill {{mode === 'personal' ? 'is-active' : ''}}"
           data-mode="personal"
           bindtap="onPickMode"
-        >个人灯院</view>
+        >收祝福（个人）</view>
         <view
           class="mode-pill {{mode === 'group' ? 'is-active' : ''}}"
           data-mode="group"
           bindtap="onPickMode"
-        >小群共创</view>
+        >一起玩（群共创）</view>
       </view>
       <text class="sheet-close" bindtap="onClose">收起</text>
     </view>
@@ -68,17 +68,16 @@
         bindchange="onPickUnlockTime"
       >
         <view class="meta-pill">
-          <text class="meta-key">拆签</text>
+          <text class="meta-key">拆信</text>
           <text class="meta-val is-accent">{{shortUnlockLabel}}</text>
           <text class="meta-arrow">›</text>
         </view>
       </picker>
     </view>
 
-    <!-- 底部行动栏 -->
+    <!-- 底部宽大单一主行动钮：一步落成，零选择负担 -->
     <view class="sheet-actions">
-      <button class="btn-paper-outline rand-btn" bindtap="onRandomize">随机</button>
-      <button class="btn-festive-primary confirm-btn" bindtap="onConfirmCreate">点亮第一盏灯</button>
+      <button class="btn-festive-primary confirm-btn" bindtap="onConfirmCreate">建好小院，去邀好友</button>
     </view>
   </view>
 </view>

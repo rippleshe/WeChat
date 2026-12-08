@@ -1,15 +1,15 @@
 export function formatCountdownText(revealAt: number, nowMs: number = Date.now()): string {
   const diff = revealAt - nowMs;
   if (diff <= 0) {
-    return '灯签已解封 · 轻点灯笼读心里话';
+    return '除夕祝福已解封 · 点花灯读心里话';
   }
   const days = Math.floor(diff / (24 * 3600 * 1000));
   const hours = Math.floor((diff % (24 * 3600 * 1000)) / (3600 * 1000));
   if (days >= 1) {
-    return `距拆灯签还剩 ${days} 天 ${hours} 小时`;
+    return `除夕拆祝福倒计时 · 还剩 ${days} 天`;
   }
   const mins = Math.max(1, Math.floor((diff % (3600 * 1000)) / (60 * 1000)));
-  return `距拆灯签仅剩 ${hours} 小时 ${mins} 分`;
+  return `除夕拆祝福倒计时 · 仅剩 ${hours} 小时 ${mins} 分`;
 }
 
 export function formatUnlockDateLabel(revealAt: number): string {
