@@ -74,14 +74,14 @@
 
 .plaque-badge {
   position: absolute;
-  top: 24.5%;
+  top: 21.5%;
   left: 50%;
   transform: translateX(-50%);
-  padding: 10rpx 32rpx;
-  border-radius: 12rpx;
-  background: linear-gradient(180deg, #B52A22 0%, #8A1C17 100%);
-  border: 2.5rpx solid $color-gold;
-  box-shadow: 0 8rpx 20rpx rgba(28, 7, 9, 0.42);
+  padding: 8rpx 28rpx;
+  border-radius: 10rpx;
+  background: linear-gradient(180deg, rgba(181, 42, 34, 0.94) 0%, rgba(138, 28, 23, 0.94) 100%);
+  border: 2rpx solid $color-gold;
+  box-shadow: 0 6rpx 16rpx rgba(28, 7, 9, 0.36);
   z-index: 6;
 }
 
@@ -203,17 +203,16 @@
 }
 
 .lantern-tag {
-  margin-top: -10rpx;
-  padding: 4rpx 14rpx;
-  border-radius: 10rpx;
-  background-color: rgba(58, 18, 22, 0.86);
-  border: 1.5rpx solid rgba(245, 194, 91, 0.55);
-  max-width: 164rpx;
+  margin-top: -8rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 999rpx;
+  background-color: rgba(42, 14, 18, 0.56);
+  max-width: 132rpx;
 }
 
 .lantern-tag-text {
-  font-size: $text-t5;
-  color: $color-gold-soft;
+  font-size: 20rpx;
+  color: rgba(255, 245, 224, 0.92);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

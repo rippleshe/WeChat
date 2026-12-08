@@ -50,7 +50,7 @@
           />
           <view wx:if="{{item.contribution.hasVoucher}}" class="voucher-dot" aria-label="附带小约定卡">券</view>
         </view>
-        <view wx:if="{{!compact}}" class="lantern-tag">
+        <view wx:if="{{!compact && showTags}}" class="lantern-tag">
           <text class="lantern-tag-text">{{showSenderTag ? item.contribution.senderDisplay : item.contribution.lanternLabel}}</text>
         </view>
       </view>

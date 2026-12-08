@@ -34,31 +34,22 @@
         bind:selectempty="onSelectEmptySlot"
       />
 
-      <!-- 顶部院落标题与四档灯火盛景 -->
+      <!-- 顶部单行极简院名与灯数胶囊（不遮挡月洞门与云纹） -->
       <view class="space-header" style="top: {{headTopPx}}px;">
         <view class="title-line">
           <text class="space-title">{{scene.title}}</text>
-          <text wx:if="{{scene.mode === 'group'}}" class="group-tag">群共创</text>
-        </view>
-        <view class="atmosphere-pill">
-          <text class="atm-text">{{atmosphere.title}}，已亮 {{atmosphere.count}} 盏灯</text>
-          <view class="atm-track">
-            <view class="atm-fill" style="width: {{atmosphere.progressPercent}}%;"></view>
-          </view>
+          <text wx:if="{{scene.mode === 'group'}}" class="group-tag">共创</text>
+          <text class="count-dot">· {{atmosphere.count}} 盏</text>
         </view>
       </view>
     </view>
 
-    <!-- 底部宣纸操作坞：院主与好友严格区分，极致减法 -->
+    <!-- 底部宣纸操作坞：极致纯净，只在多幕时显示翻幕条 -->
     <view class="space-dock safe-bottom">
-      <!-- 来灯暖意线索 / 翻幕条 -->
-      <view class="status-strip">
-        <text class="status-copy">{{recentHint}}</text>
-        <view wx:if="{{totalPages > 1}}" class="pager">
-          <button class="pager-btn" bindtap="onPrevPage">‹</button>
-          <text class="pager-label">{{currentPage + 1}}/{{totalPages}}进</text>
-          <button class="pager-btn" bindtap="onNextPage">›</button>
-        </view>
+      <view wx:if="{{totalPages > 1}}" class="pager-strip">
+        <button class="pager-btn" bindtap="onPrevPage">‹</button>
+        <text class="pager-label">第 {{currentPage + 1}} / {{totalPages}} 进</text>
+        <button class="pager-btn" bindtap="onNextPage">›</button>
       </view>
 
       <!-- 院主视角操作坞 -->
@@ -78,7 +69,7 @@
         </view>
 
         <view class="owner-foot">
-          <button class="subtle-link" bindtap="onOpenComposer">亲手给院子挂一盏灯</button>
+          <button class="subtle-link" bindtap="onOpenComposer">自己也挂一盏</button>
         </view>
       </block>
 
@@ -86,8 +77,8 @@
       <block wx:else>
         <button class="btn-festive-primary visitor-cta" bindtap="onOpenComposer">为 TA 点亮一盏花灯</button>
         <view wx:if="{{visitorJustLit}}" class="visitor-return-card">
-          <text class="return-text">你的暖意已留在这方小院，你也想支起一方灯院吗？</text>
-          <button class="return-btn" bindtap="onGoSetup">布置我的</button>
+          <text class="return-text">心意已挂上枝头</text>
+          <button class="return-btn" bindtap="onGoSetup">布置我的小院</button>
         </view>
       </block>
     </view>

@@ -15,6 +15,7 @@ Component({
     pageIndex: { type: Number, value: 0 },
     showEmptyHooks: { type: Boolean, value: true },
     showSenderTag: { type: Boolean, value: true },
+    showTags: { type: Boolean, value: true },
     selectedId: { type: String, value: '' },
     justLitSlot: { type: Number, value: -1 },
     enableFireworks: { type: Boolean, value: true },

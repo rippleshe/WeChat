@@ -12,10 +12,8 @@
         />
       </view>
       <view class="head-meta">
-        <text class="sender-title">{{currentItem.senderDisplay}} · {{currentItem.lanternLabel}}</text>
-        <text class="unlock-sub">
-          {{currentItem.isLocked ? '灯签已火漆封缄，到点解封' : '岁夜灯签簿 · 已解封珍藏'}}
-        </text>
+        <text class="sender-title">{{currentItem.senderDisplay}}</text>
+        <text class="unlock-sub">{{currentItem.lanternLabel}}</text>
       </view>
       <view class="red-seal">{{currentItem.isLocked ? '封缄' : '吉印'}}</view>
     </view>
@@ -23,10 +21,8 @@
     <!-- 锁定态：严禁展示正文 -->
     <view wx:if="{{currentItem.isLocked}}" class="locked-panel">
       <image class="lock-icon" src="/assets/icons/lock.png" mode="aspectFit" />
-      <text class="locked-title">将于 {{unlockDateLabel}} 一同拆开</text>
-      <text class="locked-desc">
-        {{currentItem.hasVoucher ? '这盏灯里还悄悄夹了一张「开春小约定卡」，等约定时刻一起揭晓。' : '为守护仪式感，灯签正文在约定时刻前严格封存。'}}
-      </text>
+      <text class="locked-title">{{unlockDateLabel}} 揭晓</text>
+      <text wx:if="{{currentItem.hasVoucher}}" class="locked-desc">内附一张开春小约定卡</text>
     </view>
 
     <!-- 已解锁态：展开宣纸正文与撕票核销约定卡 -->

@@ -81,10 +81,16 @@
 
 .space-title {
   font-family: $font-serif;
-  font-size: $text-t2;
+  font-size: $text-t3;
   font-weight: 700;
   color: $color-gold-soft;
   letter-spacing: 2rpx;
+}
+
+.count-dot {
+  font-size: $text-t5;
+  color: rgba(255, 251, 243, 0.86);
+  font-weight: 500;
 }
 
 .group-tag {
@@ -140,15 +146,11 @@
   gap: 18rpx;
 }
 
-.status-strip {
+.pager-strip {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: 16rpx;
-  padding: 18rpx 24rpx;
-  border-radius: $radius-lg;
-  background-color: $color-surface;
-  border: 2rpx solid $color-border;
+  gap: 20rpx;
 }
 
 .status-copy {

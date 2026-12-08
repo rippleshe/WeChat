@@ -6,49 +6,47 @@
     </view>
   </nav-bar>
 
-  <!-- 全屏沉浸纸艺示范小院 -->
+  <!-- 全屏沉浸月洞门示范小院（零多余小字干扰，把画卷还给眼睛） -->
   <view class="hero-stage-wrap">
     <courtyard-stage
       skinImage="{{demoSkinImage}}"
       plaque="{{demoPlaque}}"
-      warmOpacity="{{0.46}}"
+      warmOpacity="{{0.42}}"
       contributions="{{demoLanterns}}"
       pageIndex="{{0}}"
       showEmptyHooks="{{false}}"
-      showSenderTag="{{false}}"
+      showTags="{{false}}"
       selectedId="{{selectedDemoId}}"
       enableFireworks="{{enableFireworks}}"
       reduceMotion="{{reduceMotion}}"
       bind:selectlantern="onTapDemoLantern"
     />
 
-    <!-- 顶部主标与除夕拆签倒计时 -->
+    <!-- 顶部极简单行倒计时胶囊 -->
     <view class="hero-overlay-head" style="top: {{headTopPx}}px;">
-      <text class="hero-title">点亮一方岁夜暖灯院</text>
       <view class="countdown-pill">
         <text class="countdown-text">{{countdownText}}</text>
       </view>
     </view>
 
-    <!-- 悬浮示范提示与新年求签巧思入口 -->
+    <!-- 仅在点击花灯时轻盈浮现寓意；右侧/底部只留 1 枚轻盈求签入口 -->
     <view class="stage-float-bar">
       <view wx:if="{{selectedDemoTip}}" class="demo-tip-card">
         <text class="demo-tip-text">{{selectedDemoTip}}</text>
       </view>
       <button class="fortune-float" bindtap="onOpenFortune">
         <image class="fortune-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
-        <text class="fortune-label">求支丁未上上签</text>
+        <text class="fortune-label">求支新年签</text>
       </button>
     </view>
   </view>
 
-  <!-- 底部温润宣纸操作坞 -->
+  <!-- 底部纯净宣纸主行动坞 -->
   <view class="home-dock safe-bottom">
-    <text class="steps-whisper">① 布置灯院与横批  ·  ② 好友挂灯留笺  ·  ③ 除夕夜一起拆签</text>
     <button class="btn-festive-primary main-cta" bindtap="onPrimaryAction">
       {{hasMyScene ? '进入我的新春灯院' : '布置我的新春灯院'}}
     </button>
-    <button wx:if="{{hasMyScene}}" class="recreate-link" bindtap="onGoSetup">重新布置一方新庭院</button>
+    <button wx:if="{{hasMyScene}}" class="recreate-link" bindtap="onGoSetup">重新布置</button>
   </view>
 
   <fortune-slip-modal visible="{{showFortune}}" bind:close="onCloseFortune" />

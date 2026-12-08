@@ -15,7 +15,7 @@
         enableFireworks="{{true}}"
       />
     </view>
-    <text class="preview-caption">{{currentSkinLabel}} · {{currentSkinSubtitle}}</text>
+    <text class="preview-caption">{{currentSkinLabel}}</text>
   </view>
 
   <!-- 下半云锦宣纸定制抽屉 -->
@@ -26,12 +26,12 @@
         class="mode-pill {{mode === 'personal' ? 'is-active' : ''}}"
         data-mode="personal"
         bindtap="onPickMode"
-      >个人灯院（收好友祝福）</view>
+      >个人灯院</view>
       <view
         class="mode-pill {{mode === 'group' ? 'is-active' : ''}}"
         data-mode="group"
         bindtap="onPickMode"
-      >小群共创（宿舍/闺蜜）</view>
+      >小群共创</view>
     </view>
 
     <!-- 院落名称 -->
@@ -41,14 +41,14 @@
         class="name-input"
         maxlength="14"
         value="{{title}}"
-        placeholder="例如：小茶的新春灯院"
+        placeholder="小茶的新春灯院"
         bindinput="onTitleInput"
       />
     </view>
 
-    <!-- 精选 4 套纸艺庭院（零黑屏全量预加载） -->
+    <!-- 庭院画卷 -->
     <view class="field-block">
-      <text class="field-label">精选 4 套纸艺庭院</text>
+      <text class="field-label">庭院画卷</text>
       <view class="skin-grid">
         <view
           wx:for="{{skins}}"
@@ -63,9 +63,9 @@
       </view>
     </view>
 
-    <!-- 门楣四字春联横批 -->
+    <!-- 门楣横批 -->
     <view class="field-block">
-      <text class="field-label">门楣四字横批（挂于飞檐正中）</text>
+      <text class="field-label">门楣横批</text>
       <view class="plaque-grid">
         <view
           wx:for="{{plaques}}"
@@ -90,11 +90,10 @@
       </view>
     </picker>
 
-    <!-- 是否预置 5 盏示范好友灯便于立刻体验 -->
+    <!-- 体验示范灯开关（精简至单行） -->
     <view class="seed-row">
       <view class="seed-left">
         <text class="seed-title">附带 5 盏体验示范灯</text>
-        <text class="seed-sub">开启后进院即可试看渐暖光影与拆签，正式分享前可随时清空</text>
       </view>
       <switch checked="{{withStarterDemo}}" color="#C8362B" bindchange="onToggleSeed" />
     </view>

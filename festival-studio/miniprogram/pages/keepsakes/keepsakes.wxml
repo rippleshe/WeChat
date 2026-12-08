@@ -41,14 +41,14 @@
             <image class="mini-lantern-img" src="{{item.lanternImage}}" mode="aspectFit" />
           </view>
           <view class="item-meta">
-            <text class="item-sender">{{item.senderDisplay}} · {{item.lanternLabel}}</text>
-            <text class="item-status">{{item.isLocked ? '火漆封缄 · 到点揭晓' : '已解封 · 点击重温'}}</text>
+            <text class="item-sender">{{item.senderDisplay}}</text>
+            <text class="item-status">{{item.lanternLabel}}</text>
           </view>
-          <view class="seal-pill">{{item.isLocked ? '待拆' : '吉印'}}</view>
+          <view class="seal-pill">{{item.isLocked ? '待拆' : '已拆'}}</view>
         </view>
 
         <text wx:if="{{!item.isLocked}}" class="item-excerpt">“{{item.message}}”</text>
-        <text wx:else class="item-locked-copy">约定于 {{unlockDateLabel}} 一同拆开这盏灯的心意。</text>
+        <text wx:else class="item-locked-copy">{{unlockDateLabel}} 揭晓</text>
       </view>
     </view>
 
@@ -67,9 +67,8 @@
         class="voucher-card {{item.status === 'redeemed' ? 'is-redeemed' : ''}}"
       >
         <view class="v-left">
-          <text class="v-from">来自 {{item.senderDisplay}} · 非金融心意券</text>
+          <text class="v-from">来自 {{item.senderDisplay}}</text>
           <text class="v-title">{{item.title}}</text>
-          <text class="v-note">{{item.status === 'redeemed' ? '已撕票兑现这份美好约定' : item.note}}</text>
         </view>
         <button
           wx:if="{{item.status === 'active'}}"
@@ -101,8 +100,8 @@
 
       <view class="group-promo-card">
         <text class="promo-title">小群共创灯院</text>
-        <text class="promo-desc">和宿舍、闺蜜或家人共同点亮同一方大庭院，除夕夜在群里一起拆开彼此写给全群的灯签。</text>
-        <button class="btn-paper-outline promo-btn" bindtap="onCreateGroupSpace">去布置小群共创院</button>
+        <text class="promo-desc">和宿舍、闺蜜或家人共点一方庭院</text>
+        <button class="btn-paper-outline promo-btn" bindtap="onCreateGroupSpace">去布置</button>
       </view>
     </view>
   </view>

@@ -25,7 +25,7 @@ Page({
     demoPlaque: '灯火可亲',
     demoLanterns: DEMO_LANTERNS,
     selectedDemoId: '',
-    selectedDemoTip: '轻点枝头花灯，看看每盏灯藏着的祝福寓意',
+    selectedDemoTip: '',
     countdownText: formatCountdownText(DEFAULT_REVEAL_AT_MS),
     showFortune: false,
     enableFireworks: true,

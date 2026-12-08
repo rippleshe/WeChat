@@ -4,12 +4,10 @@
   <view class="settings-body">
     <!-- 分组 1：院落与横批 -->
     <view wx:if="{{scene}}" class="group">
-      <text class="group-title">院落与横批</text>
+      <text class="group-title">院落</text>
       <view class="group-card">
         <view class="setting-row" bindtap="onEditTitle">
-          <view class="row-left">
-            <text class="row-label">院落名称</text>
-          </view>
+          <text class="row-label">院落名称</text>
           <text class="row-value">{{scene.title}} ›</text>
         </view>
 
@@ -17,9 +15,7 @@
 
         <picker mode="selector" range="{{plaques}}" value="{{plaqueIndex}}" bindchange="onChangePlaque">
           <view class="setting-row">
-            <view class="row-left">
-              <text class="row-label">门楣四字横批</text>
-            </view>
+            <text class="row-label">门楣横批</text>
             <text class="row-value is-accent">{{scene.plaque}} ›</text>
           </view>
         </picker>
@@ -28,9 +24,7 @@
 
         <picker mode="selector" range="{{skinLabels}}" value="{{skinIndex}}" bindchange="onChangeSkin">
           <view class="setting-row">
-            <view class="row-left">
-              <text class="row-label">纸艺庭院主题</text>
-            </view>
+            <text class="row-label">庭院画卷</text>
             <text class="row-value">{{skinLabels[skinIndex]}} ›</text>
           </view>
         </picker>
@@ -39,25 +33,19 @@
 
         <picker mode="selector" range="{{unlockLabels}}" value="{{unlockIndex}}" bindchange="onChangeUnlockTime">
           <view class="setting-row">
-            <view class="row-left">
-              <text class="row-label">拆灯签时刻</text>
-              <text class="row-sub">未到点前正文严格封存</text>
-            </view>
+            <text class="row-label">拆灯签时刻</text>
             <text class="row-value is-accent">{{unlockDateLabel}} ›</text>
           </view>
         </picker>
       </view>
     </view>
 
-    <!-- 分组 2：隐私与安全守护 -->
+    <!-- 分组 2：隐私守护 -->
     <view wx:if="{{scene}}" class="group">
-      <text class="group-title">隐私与安全守护</text>
+      <text class="group-title">隐私</text>
       <view class="group-card">
         <view class="setting-row">
-          <view class="row-left">
-            <text class="row-label">允许好友匿名点灯</text>
-            <text class="row-sub">关闭后访客仅支持实名署名</text>
-          </view>
+          <text class="row-label">允许好友匿名点灯</text>
           <switch checked="{{scene.allowAnonymous}}" color="#C8362B" bindchange="onToggleAllowAnon" />
         </view>
 
@@ -65,97 +53,75 @@
 
         <view class="setting-row" bindtap="onRevokeInvite">
           <view class="row-left">
-            <text class="row-label is-danger">重置并撤销旧分享链接</text>
-            <text class="row-sub">旧转发卡片立即失效，不影响已收灯签（已重置 {{scene.inviteRevokedCount}} 次）</text>
+            <text class="row-label is-danger">重置分享链接</text>
+            <text class="row-sub">旧链接立即失效，已收灯签不受影响</text>
           </view>
           <text class="row-value is-danger">重置 ›</text>
         </view>
       </view>
     </view>
 
-    <!-- 分组 3：氛围与动效偏好 -->
+    <!-- 分组 3：氛围偏好 -->
     <view class="group">
-      <text class="group-title">氛围与动效偏好</text>
+      <text class="group-title">氛围</text>
       <view class="group-card">
         <view class="setting-row">
-          <view class="row-left">
-            <text class="row-label">夜空金烟花与飘金雪</text>
-            <text class="row-sub">营造岁夜庭院柔和微光氛围</text>
-          </view>
+          <text class="row-label">夜空烟花与飘金雪</text>
           <switch checked="{{prefs.enableFireworks}}" color="#C8362B" bindchange="onToggleFireworks" />
         </view>
 
         <view class="row-divider"></view>
 
         <view class="setting-row">
-          <view class="row-left">
-            <text class="row-label">减弱纸灯摇曳动效</text>
-            <text class="row-sub">关闭持续动画，适合低端机与省电场景</text>
-          </view>
+          <text class="row-label">减弱动效</text>
           <switch checked="{{prefs.reduceMotion}}" color="#C8362B" bindchange="onToggleReduceMotion" />
         </view>
 
         <view class="row-divider"></view>
 
         <view class="setting-row">
-          <view class="row-left">
-            <text class="row-label">指尖触觉微震反馈</text>
-            <text class="row-sub">挂灯、撕票核销与摇签时提供细腻震动手感</text>
-          </view>
+          <text class="row-label">触觉微震反馈</text>
           <switch checked="{{prefs.enableHaptics}}" color="#C8362B" bindchange="onToggleHaptics" />
         </view>
 
         <view class="row-divider"></view>
 
         <view class="setting-row">
-          <view class="row-left">
-            <text class="row-label">轻柔节日音效</text>
-            <text class="row-sub">默认静音，不打扰深夜浏览</text>
-          </view>
+          <text class="row-label">轻柔音效</text>
           <switch checked="{{prefs.enableSound}}" color="#C8362B" bindchange="onToggleSound" />
         </view>
       </view>
     </view>
 
-    <!-- 分组 4：本地体验开关（显式标注 Mock，方便联调与完整试玩） -->
+    <!-- 分组 4：本地体验开关（Mock 模式） -->
     <view class="group">
-      <text class="group-title">本地试玩实验室（Mock 模式）</text>
+      <text class="group-title">体验实验室（Mock）</text>
       <view class="group-card">
         <view class="setting-row" bindtap="onToggleViewerRole">
-          <view class="row-left">
-            <text class="row-label">当前体验视角</text>
-            <text class="row-sub">快速验证好友挂灯与院主收灯双流程</text>
-          </view>
+          <text class="row-label">体验视角</text>
           <text class="row-value is-accent">{{prefs.mockViewerRole === 'owner' ? '院主视角' : '好友视角'}} ›</text>
         </view>
 
         <view class="row-divider"></view>
 
         <view class="setting-row">
-          <view class="row-left">
-            <text class="row-label">模拟已到除夕拆签时刻</text>
-            <text class="row-sub">开启后可立即试玩拆灯签与撕票核销</text>
-          </view>
+          <text class="row-label">模拟已到拆签时刻</text>
           <switch checked="{{prefs.mockForceUnlocked}}" color="#295641" bindchange="onToggleMockUnlock" />
         </view>
 
         <view class="row-divider"></view>
 
         <view class="setting-row" bindtap="onResetDemo">
-          <view class="row-left">
-            <text class="row-label is-danger">清空本地演示数据</text>
-            <text class="row-sub">恢复初始未建院状态重新体验</text>
-          </view>
+          <text class="row-label is-danger">清空本地演示数据</text>
           <text class="row-value is-danger">清空 ›</text>
         </view>
       </view>
     </view>
 
-    <!-- 页脚品牌徽章与纯净声明 -->
+    <!-- 极简品牌页脚 -->
     <view class="about-footer">
       <image class="brand-seal" src="/assets/brand/logo.png" mode="aspectFill" />
-      <text class="about-line">岁时暖灯 · 零第三方广告 · 非金融纯心意交互</text>
-      <text class="about-sub">正式接入微信云开发后，所有正文与媒体均经微信官方安全接口审核，仅在约定时刻向授权对象解封。</text>
+      <text class="about-line">岁时暖灯 · 零广告纯心意</text>
     </view>
   </view>
 </view>

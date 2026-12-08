@@ -18,7 +18,7 @@
         class="cat-tab {{activeCategory === 'vibe' ? 'is-active' : ''}}"
         data-cat="vibe"
         bindtap="onSwitchCategory"
-      >好友趣味 5</view>
+      >好友趣味 6</view>
       <view
         class="cat-tab {{activeCategory === 'diy' ? 'is-active' : ''}}"
         data-cat="diy"
@@ -48,15 +48,15 @@
           <image wx:if="{{customDrawingPath}}" class="diy-stroke" src="{{customDrawingPath}}" mode="aspectFit" />
         </view>
         <view class="diy-info">
-          <text class="diy-title">亲手在素灯面上画一笔</text>
-          <text class="diy-desc">可用朱砂、鎏金、松烟三色传统墨写个“福”字或画一只小动物，挂上枝头独一无二。</text>
+          <text class="diy-title">亲手画一盏素灯</text>
+          <text class="diy-desc">三色传统墨手绘，独一无二</text>
           <button class="diy-btn" bindtap="onRequestHandDraw">
-            {{customDrawingPath ? '重新绘制素灯' : '打开宣纸画板'}}
+            {{customDrawingPath ? '重新绘制' : '打开画板'}}
           </button>
         </view>
       </view>
 
-      <text class="blessing-caption">寓意：{{selectedLanternBlessing}}</text>
+      <text class="blessing-caption">{{selectedLanternBlessing}}</text>
 
       <!-- 宣纸短笺输入区 -->
       <view class="letter-box">
@@ -64,7 +64,7 @@
           class="letter-textarea"
           maxlength="120"
           value="{{message}}"
-          placeholder="写一句想对 TA 说的心里话，约定除夕夜 20:00 一起拆灯签…"
+          placeholder="写一句想对 TA 说的心里话…"
           placeholder-class="letter-placeholder"
           bindinput="onMessageInput"
         />
@@ -79,27 +79,26 @@
               placeholder="怎么称呼你"
               bindinput="onSenderInput"
             />
-            <text wx:else class="anon-hint">将以「神秘点灯人」署名</text>
+            <text wx:else class="anon-hint">神秘点灯人</text>
           </view>
-          <text class="char-count">{{message.length}} / 120</text>
+          <text class="char-count">{{message.length}}/120</text>
         </view>
       </view>
 
       <!-- 匿名开关（遵循院主设置） -->
       <view wx:if="{{allowAnonymous}}" class="option-row">
-        <text class="option-label">神秘人匿名送灯</text>
+        <text class="option-label">匿名送灯</text>
         <switch checked="{{isAnonymous}}" color="#C8362B" bindchange="onToggleAnonymous" />
       </view>
 
-      <!-- 差异化巧思：可选「开春小约定卡」（非金融手作心意券） -->
+      <!-- 可选开春小约定卡 -->
       <view class="voucher-box {{attachVoucher ? 'is-attached' : ''}}">
         <view class="voucher-top">
           <view class="voucher-head-left">
-            <text class="voucher-tag">非金融心意 · 可选附赠</text>
-            <text class="voucher-title">{{attachVoucher ? currentVoucherTitle : '顺手夹一张开春小约定卡？'}}</text>
+            <text class="voucher-title">{{attachVoucher ? currentVoucherTitle : '附赠一张开春小约定卡'}}</text>
           </view>
           <button class="voucher-toggle" bindtap="onToggleVoucher">
-            {{attachVoucher ? '取消' : '夹入'}}
+            {{attachVoucher ? '取消' : '附赠'}}
           </button>
         </view>
 
@@ -113,8 +112,6 @@
           >{{item.title}}</view>
         </view>
       </view>
-
-      <text class="privacy-note">内容经安全检测后挂上枝头，默认仅院主在约定拆签时刻可见。</text>
     </scroll-view>
 
     <view class="sheet-footer">
