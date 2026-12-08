@@ -10,6 +10,7 @@ import { triggerHaptic } from '../../utils/haptics';
 
 Page({
   data: {
+    isMockMode: true,
     scene: null as SceneRecord | null,
     prefs: {
       enableFireworks: true,
@@ -33,27 +34,36 @@ Page({
   },
 
   async syncState() {
-    const repo = getRepository();
-    const [prefs, myId] = await Promise.all([repo.getPreferences(), repo.getMySceneId()]);
-    if (!myId) {
-      this.setData({ scene: null, prefs });
-      return;
+    try {
+      const repo = getRepository();
+      const isMockMode = repo.mode === 'mock';
+      const [prefs, myId] = await Promise.all([repo.getPreferences(), repo.getMySceneId()]);
+      if (!myId) {
+        this.setData({ isMockMode, scene: null, prefs });
+        return;
+      }
+
+      const view = await repo.getSceneView(myId, 'owner');
+      const scene = view.scene;
+      const plaqueIndex = Math.max(0, PLAQUE_PRESETS.indexOf(scene.plaque));
+      const skinIndex = Math.max(0, COURTYARD_SKINS.findIndex((s) => s.id === scene.skinId));
+      const unlockIndex = Math.max(0, UNLOCK_TIME_PRESETS.findIndex((u) => u.timestamp === scene.revealAt));
+
+      this.setData({
+        isMockMode,
+        scene,
+        prefs,
+        plaqueIndex,
+        skinIndex,
+        unlockIndex,
+        unlockDateLabel: formatUnlockDateLabel(scene.revealAt),
+      });
+    } catch (err) {
+      wx.showToast({
+        title: err instanceof Error ? err.message : '加载设置失败，请稍后重试',
+        icon: 'none',
+      });
     }
-
-    const view = await repo.getSceneView(myId, 'owner');
-    const scene = view.scene;
-    const plaqueIndex = Math.max(0, PLAQUE_PRESETS.indexOf(scene.plaque));
-    const skinIndex = Math.max(0, COURTYARD_SKINS.findIndex((s) => s.id === scene.skinId));
-    const unlockIndex = Math.max(0, UNLOCK_TIME_PRESETS.findIndex((u) => u.timestamp === scene.revealAt));
-
-    this.setData({
-      scene,
-      prefs,
-      plaqueIndex,
-      skinIndex,
-      unlockIndex,
-      unlockDateLabel: formatUnlockDateLabel(scene.revealAt),
-    });
   },
 
   onEditTitle() {
@@ -69,9 +79,16 @@ Page({
         if (!res.confirm) return;
         const next = (res.content || '').trim();
         if (!next) return;
-        await getRepository().updateSceneSettings(scene.id, { title: next.slice(0, 14) });
-        await this.syncState();
-        wx.showToast({ title: '已更新院名', icon: 'success' });
+        try {
+          await getRepository().updateSceneSettings(scene.id, { title: next.slice(0, 14) });
+          await this.syncState();
+          wx.showToast({ title: '已更新院名', icon: 'success' });
+        } catch (err) {
+          wx.showToast({
+            title: err instanceof Error ? err.message : '更新院名失败',
+            icon: 'none',
+          });
+        }
       },
     });
   },
@@ -80,18 +97,26 @@ Page({
     const scene = this.data.scene;
     if (!scene) return;
     const idx = Number(e.detail.value) || 0;
-    await getRepository().updateSceneSettings(scene.id, { plaque: PLAQUE_PRESETS[idx] });
-    await this.syncState();
-    wx.showToast({ title: '门楣横批已换新', icon: 'success' });
+    try {
+      await getRepository().updateSceneSettings(scene.id, { plaque: PLAQUE_PRESETS[idx] });
+      await this.syncState();
+      wx.showToast({ title: '门楣横批已换新', icon: 'success' });
+    } catch (err) {
+      wx.showToast({ title: err instanceof Error ? err.message : '更新失败', icon: 'none' });
+    }
   },
 
   async onChangeSkin(e: WechatMiniprogram.PickerChange) {
     const scene = this.data.scene;
     if (!scene) return;
     const idx = Number(e.detail.value) || 0;
-    await getRepository().updateSceneSettings(scene.id, { skinId: COURTYARD_SKINS[idx].id });
-    await this.syncState();
-    wx.showToast({ title: '庭院主题已切换', icon: 'success' });
+    try {
+      await getRepository().updateSceneSettings(scene.id, { skinId: COURTYARD_SKINS[idx].id });
+      await this.syncState();
+      wx.showToast({ title: '庭院主题已切换', icon: 'success' });
+    } catch (err) {
+      wx.showToast({ title: err instanceof Error ? err.message : '切换失败', icon: 'none' });
+    }
   },
 
   async onChangeUnlockTime(e: WechatMiniprogram.PickerChange) {
@@ -99,16 +124,24 @@ Page({
     if (!scene) return;
     const idx = Number(e.detail.value) || 0;
     const preset = UNLOCK_TIME_PRESETS[idx] || UNLOCK_TIME_PRESETS[0];
-    await getRepository().updateSceneSettings(scene.id, { revealAt: preset.timestamp });
-    await this.syncState();
-    wx.showToast({ title: '拆签时刻已更新', icon: 'success' });
+    try {
+      await getRepository().updateSceneSettings(scene.id, { revealAt: preset.timestamp });
+      await this.syncState();
+      wx.showToast({ title: '拆签时刻已更新', icon: 'success' });
+    } catch (err) {
+      wx.showToast({ title: err instanceof Error ? err.message : '更新失败', icon: 'none' });
+    }
   },
 
   async onToggleAllowAnon(e: WechatMiniprogram.SwitchChange) {
     const scene = this.data.scene;
     if (!scene) return;
-    await getRepository().updateSceneSettings(scene.id, { allowAnonymous: Boolean(e.detail.value) });
-    await this.syncState();
+    try {
+      await getRepository().updateSceneSettings(scene.id, { allowAnonymous: Boolean(e.detail.value) });
+      await this.syncState();
+    } catch (err) {
+      wx.showToast({ title: err instanceof Error ? err.message : '更新失败', icon: 'none' });
+    }
   },
 
   onRevokeInvite() {
@@ -120,10 +153,14 @@ Page({
       confirmColor: '#C8362B',
       success: async (res) => {
         if (!res.confirm) return;
-        triggerHaptic('medium');
-        await getRepository().revokeInviteToken(scene.id);
-        await this.syncState();
-        wx.showToast({ title: '已生成新分享凭证', icon: 'success' });
+        try {
+          triggerHaptic('medium');
+          await getRepository().revokeInviteToken(scene.id);
+          await this.syncState();
+          wx.showToast({ title: '已生成新分享凭证', icon: 'success' });
+        } catch (err) {
+          wx.showToast({ title: err instanceof Error ? err.message : '重置失败，请稍后重试', icon: 'none' });
+        }
       },
     });
   },
@@ -140,11 +177,6 @@ Page({
 
   async onToggleHaptics(e: WechatMiniprogram.SwitchChange) {
     await getRepository().updatePreferences({ enableHaptics: Boolean(e.detail.value) });
-    await this.syncState();
-  },
-
-  async onToggleSound(e: WechatMiniprogram.SwitchChange) {
-    await getRepository().updatePreferences({ enableSound: Boolean(e.detail.value) });
     await this.syncState();
   },
 

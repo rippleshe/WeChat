@@ -1,0 +1,9 @@
+{
+  "name": "lanternGateway",
+  "version": "1.0.0",
+  "description": "一院暖灯微信云开发安全网关（身份鉴权、时间锁、内容安全、无限多进槽位分配、幂等与举报治理）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -83,18 +83,11 @@
           <text class="row-label">触觉微震反馈</text>
           <switch checked="{{prefs.enableHaptics}}" color="#C8362B" bindchange="onToggleHaptics" />
         </view>
-
-        <view class="row-divider"></view>
-
-        <view class="setting-row">
-          <text class="row-label">轻柔音效</text>
-          <switch checked="{{prefs.enableSound}}" color="#C8362B" bindchange="onToggleSound" />
-        </view>
       </view>
     </view>
 
-    <!-- 分组 4：本地体验开关（Mock 模式） -->
-    <view class="group">
+    <!-- 分组 4：本地体验开关（仅 Mock 预览模式可见，接入 CloudBase 正式版自动隐藏） -->
+    <view wx:if="{{isMockMode}}" class="group">
       <text class="group-title">体验实验室（Mock）</text>
       <view class="group-card">
         <view class="setting-row" bindtap="onToggleViewerRole">
@@ -121,7 +114,7 @@
     <!-- 极简品牌页脚 -->
     <view class="about-footer">
       <image class="brand-seal" src="/assets/brand/logo.png" mode="aspectFill" />
-      <text class="about-line">岁时暖灯 · 零广告纯心意</text>
+      <text class="about-line">一院暖灯 · 零广告纯心意</text>
     </view>
   </view>
 </view>

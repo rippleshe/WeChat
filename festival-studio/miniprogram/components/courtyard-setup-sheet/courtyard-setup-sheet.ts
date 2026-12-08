@@ -25,7 +25,7 @@ Component({
 
   data: {
     mode: 'personal' as SceneMode,
-    title: '小茶的新春灯院',
+    title: '我的新春灯院',
     skinId: COURTYARD_SKINS[0].id,
     skins: COURTYARD_SKINS,
     plaque: PLAQUE_PRESETS[0],
@@ -33,7 +33,6 @@ Component({
     unlockPresetIndex: 0,
     unlockLabels: UNLOCK_TIME_PRESETS.map((u) => u.label),
     shortUnlockLabel: SHORT_UNLOCK_LABELS[0],
-    withStarterDemo: true,
     submitting: false,
   },
 
@@ -43,7 +42,7 @@ Component({
         const mode = (this.properties.initialMode === 'group' ? 'group' : 'personal') as SceneMode;
         const skin = getSkinById(this.properties.initialSkinId || COURTYARD_SKINS[0].id);
         const plaque = this.properties.initialPlaque || PLAQUE_PRESETS[0];
-        const title = mode === 'group' ? '我们的宿舍共创灯院' : '小茶的新春灯院';
+        const title = mode === 'group' ? '我们的新春灯院' : '我的新春灯院';
         this.setData({
           mode,
           title,
@@ -76,7 +75,7 @@ Component({
     onPickMode(e: WechatMiniprogram.TouchEvent) {
       triggerHaptic('light');
       const mode = String(e.currentTarget.dataset.mode || 'personal') as SceneMode;
-      const defaultTitle = mode === 'group' ? '我们的宿舍共创灯院' : '小茶的新春灯院';
+      const defaultTitle = mode === 'group' ? '我们的新春灯院' : '我的新春灯院';
       this.setData({ mode, title: defaultTitle });
     },
 
@@ -99,7 +98,7 @@ Component({
       wx.showModal({
         title: '给小院起个名字',
         editable: true,
-        placeholderText: '例如：小茶的新春灯院',
+        placeholderText: '例如：我的新春灯院',
         content: this.data.title,
         confirmText: '定下',
         confirmColor: '#B42D26',
@@ -141,10 +140,16 @@ Component({
           mode: this.data.mode,
           revealAt: preset.timestamp,
           allowAnonymous: true,
-          withStarterDemo: this.data.withStarterDemo,
+          // 仅本地 Mock 演示附带示范灯；正式云开发生产环境从真实空院开始
+          withStarterDemo: repo.mode === 'mock',
         });
         wx.showToast({ title: '小院已落成', icon: 'success' });
         this.triggerEvent('created');
+      } catch (err) {
+        wx.showToast({
+          title: err instanceof Error ? err.message : '创建失败，请稍后重试',
+          icon: 'none',
+        });
       } finally {
         this.setData({ submitting: false });
       }

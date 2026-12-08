@@ -126,6 +126,7 @@ export interface AtmosphereInfo {
 
 export interface SceneViewResponse {
   scene: SceneRecord;
+  viewerRole?: ViewerRole;
   isUnlocked: boolean;
   atmosphere: AtmosphereInfo;
   totalPages: number;

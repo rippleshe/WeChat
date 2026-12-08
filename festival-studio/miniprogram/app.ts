@@ -1,3 +1,5 @@
+import { initCloudIfConfigured } from './services/repository';
+
 export interface NavMetrics {
   statusBarHeight: number;
   navBarHeight: number;
@@ -59,5 +61,6 @@ App<IAppOption>({
 
   onLaunch() {
     this.globalData.navMetrics = measureNavMetrics();
+    this.globalData.cloudReady = initCloudIfConfigured();
   },
 });

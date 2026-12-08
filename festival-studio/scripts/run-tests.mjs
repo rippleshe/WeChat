@@ -12,6 +12,7 @@ execSync(
 
 try {
   execSync(`node .tmp-test/tests/store.test.js`, { stdio: 'inherit' });
+  execSync(`node tests/gateway.test.mjs`, { stdio: 'inherit' });
 } finally {
   fs.rmSync(outDir, { recursive: true, force: true });
 }

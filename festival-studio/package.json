@@ -11,7 +11,8 @@
     "check:scss": "node scripts/check-scss.mjs",
     "test": "node scripts/run-tests.mjs",
     "audit:budget": "node scripts/audit-budget.mjs",
-    "verify": "pnpm run typecheck && pnpm run check:scss && pnpm run test && pnpm run audit:budget"
+    "audit:release": "node scripts/audit-release.mjs",
+    "verify": "pnpm run typecheck && pnpm run check:scss && pnpm run test && pnpm run audit:budget && pnpm run audit:release"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

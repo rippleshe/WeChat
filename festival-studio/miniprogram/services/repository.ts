@@ -9,10 +9,25 @@ import type {
 import { getSceneService } from './sceneService';
 
 /**
- * 开通正式微信小程序 AppID 与微信云开发后填入环境 ID（例如 'prod-xxxx'）
+ * 正式上线前：在微信开发者工具「云开发」开通环境并填入环境 ID（例如 'prod-xxxx'）
  * 保持空字符串时自动使用 LocalMockRepository（支持完整本地试玩与单测）
  */
 export const CLOUD_ENV_ID = '';
+
+export function isCloudEnabled(): boolean {
+  return Boolean(CLOUD_ENV_ID && typeof wx !== 'undefined' && wx.cloud);
+}
+
+let cloudInitialized = false;
+
+export function initCloudIfConfigured(): boolean {
+  if (!isCloudEnabled()) return false;
+  if (!cloudInitialized) {
+    wx.cloud.init({ env: CLOUD_ENV_ID, traceUser: true });
+    cloudInitialized = true;
+  }
+  return true;
+}
 
 export interface CreateSceneInput {
   title: string;
@@ -26,6 +41,7 @@ export interface CreateSceneInput {
 
 export interface AddContributionInput {
   sceneId: string;
+  inviteToken?: string;
   lanternId: string;
   message: string;
   senderName: string;
@@ -40,7 +56,16 @@ export interface AddContributionInput {
 export interface ActionResult<T = undefined> {
   ok: boolean;
   error?: string;
+  code?: string;
   data?: T;
+}
+
+export class GatewayError extends Error {
+  code?: string;
+  constructor(message: string, code?: string) {
+    super(message);
+    this.code = code;
+  }
 }
 
 /** 统一异步数据仓库契约：所有页面只依赖此接口，切换 CloudBase 零页面改动 */
@@ -50,7 +75,7 @@ export interface ISceneRepository {
   updatePreferences(patch: Partial<UserPreferences>): Promise<UserPreferences>;
   getMySceneId(): Promise<string | null>;
   createScene(input: CreateSceneInput): Promise<SceneRecord>;
-  getSceneView(sceneId: string, viewerRole: ViewerRole): Promise<SceneViewResponse>;
+  getSceneView(sceneId: string, viewerRole: ViewerRole, inviteToken?: string): Promise<SceneViewResponse>;
   validateInvite(sceneId: string, inviteToken: string): Promise<boolean>;
   updateSceneSettings(
     sceneId: string,
@@ -134,26 +159,38 @@ class LocalMockRepository implements ISceneRepository {
 
 class CloudBaseRepository implements ISceneRepository {
   readonly mode = 'cloudbase' as const;
-  private localFallback = new LocalMockRepository();
+  private localPrefs = new LocalMockRepository();
 
   private async callGateway<T>(action: string, payload: Record<string, unknown>): Promise<T> {
     const res = await wx.cloud.callFunction({
       name: 'lanternGateway',
       data: { action, ...payload },
     });
-    const result = res.result as { ok?: boolean; error?: string; data?: T } | undefined;
+    const result = res.result as { ok?: boolean; error?: string; code?: string; data?: T } | undefined;
     if (!result || result.ok === false) {
-      throw new Error((result && result.error) || '云端请求失败，请稍后重试');
+      throw new GatewayError((result && result.error) || '云端请求失败，请稍后重试', result && result.code);
     }
     return result.data as T;
   }
 
-  getPreferences() { return this.localFallback.getPreferences(); }
-  updatePreferences(patch: Partial<UserPreferences>) { return this.localFallback.updatePreferences(patch); }
+  private async uploadDrawingIfLocal(sceneId: string, localPath?: string): Promise<string | undefined> {
+    if (!localPath) return undefined;
+    if (localPath.startsWith('cloud://')) return localPath;
+    const ext = localPath.toLowerCase().endsWith('.jpg') ? 'jpg' : 'png';
+    const cloudPath = `drawings/${sceneId}/${Date.now()}_${Math.floor(Math.random() * 100000)}.${ext}`;
+    const uploaded = await wx.cloud.uploadFile({
+      cloudPath,
+      filePath: localPath,
+    });
+    return uploaded.fileID;
+  }
+
+  getPreferences() { return this.localPrefs.getPreferences(); }
+  updatePreferences(patch: Partial<UserPreferences>) { return this.localPrefs.updatePreferences(patch); }
   getMySceneId() { return this.callGateway<string | null>('getMySceneId', {}); }
   createScene(input: CreateSceneInput) { return this.callGateway<SceneRecord>('createScene', { ...input }); }
-  getSceneView(sceneId: string, viewerRole: ViewerRole) {
-    return this.callGateway<SceneViewResponse>('getScene', { sceneId, viewerRole });
+  getSceneView(sceneId: string, _viewerRole: ViewerRole, inviteToken?: string) {
+    return this.callGateway<SceneViewResponse>('getScene', { sceneId, inviteToken: inviteToken || '' });
   }
   validateInvite(sceneId: string, inviteToken: string) {
     return this.callGateway<boolean>('validateInvite', { sceneId, inviteToken });
@@ -169,10 +206,19 @@ class CloudBaseRepository implements ISceneRepository {
   }
   async addContribution(input: AddContributionInput): Promise<ActionResult<StoredContribution>> {
     try {
-      const data = await this.callGateway<StoredContribution>('addContribution', { ...input });
+      const uploadedPath = await this.uploadDrawingIfLocal(input.sceneId, input.customDrawingPath);
+      const data = await this.callGateway<StoredContribution>('addContribution', {
+        ...input,
+        customDrawingPath: uploadedPath,
+      });
       return { ok: true, data };
     } catch (err) {
-      return { ok: false, error: err instanceof Error ? err.message : '挂灯失败' };
+      const ge = err instanceof GatewayError ? err : null;
+      return {
+        ok: false,
+        code: ge ? ge.code : undefined,
+        error: err instanceof Error ? err.message : '挂灯失败，请检查网络后重试',
+      };
     }
   }
   async redeemVoucher(sceneId: string, contributionId: string): Promise<ActionResult> {
@@ -189,15 +235,14 @@ class CloudBaseRepository implements ISceneRepository {
   reportContribution(sceneId: string, contributionId: string) {
     return this.callGateway<boolean>('reportContribution', { sceneId, contributionId });
   }
-  resetDemoState() { return this.localFallback.resetDemoState(); }
+  resetDemoState() { return this.localPrefs.resetDemoState(); }
 }
 
 let repoSingleton: ISceneRepository | null = null;
 
 export function getRepository(): ISceneRepository {
   if (!repoSingleton) {
-    if (CLOUD_ENV_ID && typeof wx !== 'undefined' && wx.cloud) {
-      wx.cloud.init({ env: CLOUD_ENV_ID, traceUser: true });
+    if (initCloudIfConfigured()) {
       repoSingleton = new CloudBaseRepository();
     } else {
       repoSingleton = new LocalMockRepository();

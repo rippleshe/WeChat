@@ -114,6 +114,8 @@
     ownerTitle="{{scene ? scene.title : '小院'}}"
     allowAnonymous="{{scene ? scene.allowAnonymous : true}}"
     customDrawingPath="{{pendingDrawingPath}}"
+    submitting="{{composerSubmitting}}"
+    resetSeq="{{composerResetSeq}}"
     bind:close="onCloseComposer"
     bind:openhanddraw="onOpenHandDraw"
     bind:submit="onSubmitLantern"
@@ -121,6 +123,7 @@
 
   <hand-draw-modal
     visible="{{showHandDraw}}"
+    resetSeq="{{handDrawResetSeq}}"
     bind:close="onCloseHandDraw"
     bind:complete="onCompleteHandDraw"
   />

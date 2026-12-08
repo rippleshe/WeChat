@@ -14,6 +14,7 @@ const MAX_POINTS_PER_STROKE = 260;
 Component({
   properties: {
     visible: { type: Boolean, value: false },
+    resetSeq: { type: Number, value: 0 },
   },
 
   data: {
@@ -31,6 +32,15 @@ Component({
     visible(v: boolean) {
       if (v) {
         setTimeout(() => this.initCanvas(), 60);
+      }
+    },
+    resetSeq(seq: number) {
+      if (seq > 0) {
+        const self = this as unknown as Record<string, unknown>;
+        self._strokes = [];
+        self._activeStroke = null;
+        this.redrawAll();
+        this.setData({ strokeCount: 0 });
       }
     },
   },
@@ -59,7 +69,7 @@ Component({
           if (!item || !item.node) return;
           const canvas = item.node as WechatMiniprogram.Canvas;
           const ctx = canvas.getContext('2d');
-          const dpr = wx.getWindowInfo().pixelRatio || 2;
+          const dpr = (typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo().pixelRatio : 2) || 2;
           canvas.width = Math.round(item.width * dpr);
           canvas.height = Math.round(item.height * dpr);
           ctx.scale(dpr, dpr);

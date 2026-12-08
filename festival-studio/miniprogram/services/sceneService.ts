@@ -345,6 +345,7 @@ export class LocalSceneService {
 
     return {
       scene: { ...scene },
+      viewerRole,
       isUnlocked: timeReached,
       atmosphere: computeAtmosphere(active.length),
       totalPages,
@@ -460,8 +461,13 @@ export class LocalSceneService {
     return { ok: true, contribution: created };
   }
 
-  redeemVoucher(sceneId: string, contributionId: string): { ok: boolean; error?: string } {
+  redeemVoucher(sceneId: string, contributionId: string, nowMs: number = Date.now()): { ok: boolean; error?: string } {
     const state = this.loadState();
+    const scene = state.scenes[sceneId];
+    if (!scene) return { ok: false, error: '未找到对应灯院' };
+    if (nowMs < scene.revealAt && !state.preferences.mockForceUnlocked) {
+      return { ok: false, error: '尚未到拆灯签时刻，暂不可核销' };
+    }
     const target = state.contributions.find(
       (c) => c.sceneId === sceneId && c.id === contributionId && !c.deleted
     );

@@ -2,16 +2,31 @@ import { COURTYARD_SLOTS } from '../../themes/lantern-2027';
 import type { PublicContributionView } from '../../types/domain';
 import { triggerHaptic } from '../../utils/haptics';
 
-function loadCanvasImage(canvas: WechatMiniprogram.Canvas, src: string): Promise<WechatMiniprogram.Image | null> {
+async function resolveImageSrc(src: string): Promise<string> {
+  if (!src) return '';
+  if (src.startsWith('cloud://') && typeof wx !== 'undefined' && wx.cloud) {
+    try {
+      const res = await wx.cloud.getTempFileURL({ fileList: [src] });
+      const first = res && res.fileList && res.fileList[0];
+      return (first && first.tempFileURL) || '';
+    } catch {
+      return '';
+    }
+  }
+  return src;
+}
+
+async function loadCanvasImage(canvas: WechatMiniprogram.Canvas, src: string): Promise<WechatMiniprogram.Image | null> {
+  const resolved = await resolveImageSrc(src);
   return new Promise((resolve) => {
-    if (!src) {
+    if (!resolved) {
       resolve(null);
       return;
     }
     const img = canvas.createImage();
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
-    img.src = src;
+    img.src = resolved;
   });
 }
 
@@ -79,12 +94,14 @@ Component({
           ctx.fillStyle = '#FCFAF2';
           ctx.fillRect(0, 0, w, h);
 
-          // 2. Load real courtyard skin + real lit lantern PNGs in parallel!
+          // 2. Load real courtyard skin + UI vector frames + real lit lantern PNGs in parallel
           const list = ((this.data.contributions as PublicContributionView[]) || []).filter(
             (c) => c.pageIndex === this.data.pageIndex
           );
-          const [bgImg, ...lanternImgs] = await Promise.all([
+          const [bgImg, plaqueImg, sealImg, ...lanternImgs] = await Promise.all([
             loadCanvasImage(canvas, this.data.skinImage),
+            loadCanvasImage(canvas, '/assets/ui/plaque_frame.png'),
+            loadCanvasImage(canvas, '/assets/ui/seal_frame_open.png'),
             ...list.map((c) => loadCanvasImage(canvas, c.lanternImage)),
           ]);
           const customDrawImgs = await Promise.all(
@@ -158,7 +175,7 @@ Component({
           ctx.strokeRect(pillX, pillY, pillW, pillH);
 
           ctx.fillStyle = '#FDE5A8';
-          ctx.font = '700 16px serif';
+          ctx.font = '600 15px sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(this.data.title, w / 2, pillY + 20);
 
@@ -166,17 +183,21 @@ Component({
           ctx.font = '500 10px sans-serif';
           ctx.fillText(`${this.data.atmosphereTitle} · 已亮 ${this.data.lanternCount} 盏花灯`, w / 2, pillY + 36);
 
-          const pw = 92;
-          const ph = 24;
-          const py = padTop + sceneH * 0.23;
-          ctx.fillStyle = '#9E231D';
-          ctx.fillRect((w - pw) / 2, py, pw, ph);
-          ctx.strokeStyle = '#F5C25B';
-          ctx.lineWidth = 1.2;
-          ctx.strokeRect((w - pw) / 2, py, pw, ph);
+          const pw = 112;
+          const ph = 34;
+          const py = padTop + sceneH * 0.21;
+          if (plaqueImg) {
+            ctx.drawImage(plaqueImg, (w - pw) / 2, py, pw, ph);
+          } else {
+            ctx.fillStyle = '#9E231D';
+            ctx.fillRect((w - pw) / 2, py, pw, ph);
+            ctx.strokeStyle = '#F5C25B';
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect((w - pw) / 2, py, pw, ph);
+          }
           ctx.fillStyle = '#FDE5A8';
-          ctx.font = '600 13px serif';
-          ctx.fillText(this.data.plaque, w / 2, py + 17);
+          ctx.font = '600 12px sans-serif';
+          ctx.fillText(this.data.plaque, w / 2, py + 23);
 
           ctx.restore();
 
@@ -185,25 +206,29 @@ Component({
           ctx.lineWidth = 1.5;
           ctx.strokeRect(padX, padTop, sceneW, sceneH);
 
-          // 6. Refined editorial Xuan-paper footer with Exueshihong seal stamp
+          // 6. Refined editorial paper footer with carved seal stamp
           const footY = padTop + sceneH;
-          ctx.fillStyle = '#373C38';
-          ctx.font = '500 15px serif';
+          ctx.fillStyle = '#332520';
+          ctx.font = '600 15px sans-serif';
           ctx.textAlign = 'left';
-          ctx.fillText(this.data.title || '岁时暖灯 · 纪念页', 22, footY + 34);
+          ctx.fillText(this.data.title || '一院暖灯 · 纪念页', 22, footY + 34);
 
-          ctx.fillStyle = '#4D4030';
+          ctx.fillStyle = '#6E5950';
           ctx.font = '400 11px sans-serif';
           ctx.fillText(`约定 ${this.data.unlockDateLabel} 一同启封`, 22, footY + 56);
 
-          // Exueshihong red seal stamp on bottom right
-          ctx.strokeStyle = '#AB372F';
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(w - 54, footY + 22, 32, 32);
-          ctx.fillStyle = '#AB372F';
-          ctx.font = '500 11px serif';
+          // Carved cinnabar seal stamp on bottom right
+          if (sealImg) {
+            ctx.drawImage(sealImg, w - 58, footY + 18, 38, 38);
+          } else {
+            ctx.strokeStyle = '#B42D26';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(w - 54, footY + 22, 32, 32);
+          }
+          ctx.fillStyle = '#B42D26';
+          ctx.font = '600 11px sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('丁未', w - 38, footY + 42);
+          ctx.fillText('丁未', w - 39, footY + 41);
 
           this.setData({ rendering: false });
         });
@@ -227,13 +252,16 @@ Component({
             },
             fail: () => {
               wx.showModal({
-                title: '需要相册权限',
-                content: '请在设置中允许保存到相册，或先全屏预览长按保存。',
+                title: '需要相册保存权限',
+                content: '你可以先全屏预览长按保存，或前往设置开启相册权限。',
+                cancelText: '去设置',
                 confirmText: '预览海报',
-                confirmColor: '#C8362B',
+                confirmColor: '#B42D26',
                 success: (m) => {
                   if (m.confirm) {
                     wx.previewImage({ urls: [res.tempFilePath] });
+                  } else if (m.cancel) {
+                    wx.openSetting({});
                   }
                 },
               });

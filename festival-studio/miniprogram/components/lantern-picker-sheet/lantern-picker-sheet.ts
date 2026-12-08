@@ -13,6 +13,8 @@ Component({
     ownerTitle: { type: String, value: '小院' },
     allowAnonymous: { type: Boolean, value: true },
     customDrawingPath: { type: String, value: '' },
+    submitting: { type: Boolean, value: false },
+    resetSeq: { type: Number, value: 0 },
   },
 
   data: {
@@ -28,15 +30,22 @@ Component({
     voucherPresets: VOUCHER_PRESETS as VoucherPreset[],
     selectedVoucherId: VOUCHER_PRESETS[0].id,
     currentVoucherTitle: VOUCHER_PRESETS[0].title,
-    submitting: false,
     idempotencyKey: '',
   },
 
   observers: {
     visible(v: boolean) {
-      if (v) {
+      if (v && !this.data.idempotencyKey) {
         this.setData({
-          submitting: false,
+          idempotencyKey: `idem_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+        });
+      }
+    },
+    resetSeq(seq: number) {
+      if (seq > 0) {
+        this.setData({
+          message: '',
+          attachVoucher: false,
           idempotencyKey: `idem_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
         });
       }
@@ -130,7 +139,7 @@ Component({
     },
 
     onSubmit() {
-      if (this.data.submitting) return;
+      if (this.properties.submitting) return;
       const cleanMsg = this.data.message.trim();
       if (!cleanMsg) {
         wx.showToast({ title: '先写一句心里话再点灯吧', icon: 'none' });
@@ -141,7 +150,12 @@ Component({
         ? VOUCHER_PRESETS.find((v) => v.id === this.data.selectedVoucherId) || VOUCHER_PRESETS[0]
         : null;
 
-      this.setData({ submitting: true });
+      const key = this.data.idempotencyKey || `idem_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+      if (!this.data.idempotencyKey) {
+        this.setData({ idempotencyKey: key });
+      }
+
+      // 不提前清空正文：等待父组件确认写入成功后通过 resetSeq 清空，弱网或审核拦截时保留用户输入
       this.triggerEvent('submit', {
         lanternId: this.data.selectedLanternId,
         message: cleanMsg,
@@ -149,13 +163,7 @@ Component({
         isAnonymous: this.data.isAnonymous,
         customDrawingPath: this.data.selectedLanternId === 'lantern_diy' ? this.data.customDrawingPath : '',
         voucher: voucherObj ? { title: voucherObj.title, note: voucherObj.note } : null,
-        idempotencyKey: this.data.idempotencyKey,
-      });
-
-      this.setData({
-        message: '',
-        attachVoucher: false,
-        submitting: false,
+        idempotencyKey: key,
       });
     },
   },

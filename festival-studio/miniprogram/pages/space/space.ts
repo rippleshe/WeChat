@@ -1,5 +1,5 @@
 import type { IAppOption } from '../../app';
-import { getRepository } from '../../services/repository';
+import { GatewayError, getRepository } from '../../services/repository';
 import { getSkinById } from '../../themes/lantern-2027';
 import type {
   AtmosphereInfo,
@@ -15,7 +15,9 @@ Page({
   data: {
     headTopPx: 98,
     sceneId: '',
+    inviteToken: '',
     inviteRevoked: false,
+    initialized: false,
     scene: null as SceneRecord | null,
     skinImage: '/assets/scenes/scene_plum_courtyard.jpg',
     atmosphere: {
@@ -46,7 +48,10 @@ Page({
     pendingSlotIndex: -1,
     pendingDrawingPath: '',
     showComposer: false,
+    composerSubmitting: false,
+    composerResetSeq: 0,
     showHandDraw: false,
+    handDrawResetSeq: 0,
     showReveal: false,
     showFortune: false,
     showPoster: false,
@@ -69,21 +74,33 @@ Page({
     }
 
     const repo = getRepository();
-    const incomingId = options.sceneId || (await repo.getMySceneId()) || '';
-    this.setData({ sceneId: incomingId });
+    const incomingId = options.sceneId ? decodeURIComponent(options.sceneId) : '';
+    const incomingToken = options.inviteToken ? decodeURIComponent(options.inviteToken) : '';
+    const resolvedId = incomingId || (await repo.getMySceneId()) || '';
+    this.setData({ sceneId: resolvedId, inviteToken: incomingToken });
 
-    if (options.sceneId && options.inviteToken) {
-      const valid = await repo.validateInvite(options.sceneId, options.inviteToken);
-      if (!valid) {
-        this.setData({ inviteRevoked: true, scene: null });
+    if (incomingId && incomingToken) {
+      try {
+        const valid = await repo.validateInvite(incomingId, incomingToken);
+        if (!valid) {
+          this.setData({ inviteRevoked: true, scene: null, initialized: true });
+          return;
+        }
+        if (repo.mode === 'mock') {
+          await repo.updatePreferences({ mockViewerRole: 'visitor' });
+        }
+      } catch {
+        this.setData({ inviteRevoked: true, scene: null, initialized: true });
         return;
       }
-      await repo.updatePreferences({ mockViewerRole: 'visitor' });
     }
+
+    this.setData({ initialized: true });
+    await this.refreshScene();
   },
 
   onShow() {
-    if (!this.data.inviteRevoked) {
+    if (this.data.initialized && !this.data.inviteRevoked) {
       void this.refreshScene();
     }
   },
@@ -98,10 +115,14 @@ Page({
     }
 
     try {
-      const view = await repo.getSceneView(targetId, prefs.mockViewerRole);
+      const view = await repo.getSceneView(targetId, prefs.mockViewerRole, this.data.inviteToken);
       const skin = getSkinById(view.scene.skinId);
       const unlockLabel = formatUnlockDateLabel(view.scene.revealAt);
       const safePage = Math.min(this.data.currentPage, Math.max(0, view.totalPages - 1));
+      const effectiveRole: ViewerRole =
+        repo.mode === 'cloudbase'
+          ? (view.viewerRole || 'visitor')
+          : prefs.mockViewerRole;
 
       let recentHint = '院子刚支好，等第一位朋友来点灯。';
       if (view.contributions.length > 0) {
@@ -126,12 +147,16 @@ Page({
         totalPages: view.totalPages,
         pageIndices,
         currentPage: safePage,
-        viewerRole: prefs.mockViewerRole,
+        viewerRole: effectiveRole,
         prefs,
         recentHint,
         unlockDateLabel: unlockLabel,
       });
-    } catch {
+    } catch (err) {
+      if (err instanceof GatewayError && err.code === 'INVITE_REVOKED') {
+        this.setData({ inviteRevoked: true, scene: null, prefs });
+        return;
+      }
       this.setData({ scene: null, prefs });
     }
   },
@@ -191,41 +216,53 @@ Page({
       idempotencyKey: string;
     }>
   ) {
-    const repo = getRepository();
-    const res = await repo.addContribution({
-      sceneId: this.data.sceneId,
-      lanternId: e.detail.lanternId,
-      message: e.detail.message,
-      senderName: e.detail.senderName,
-      isAnonymous: e.detail.isAnonymous,
-      preferredPageIndex: this.data.currentPage,
-      preferredSlotIndex: this.data.pendingSlotIndex,
-      customDrawingPath: e.detail.customDrawingPath || undefined,
-      voucher: e.detail.voucher,
-      idempotencyKey: e.detail.idempotencyKey,
-    });
+    if (this.data.composerSubmitting) return;
+    this.setData({ composerSubmitting: true });
+    try {
+      const repo = getRepository();
+      const res = await repo.addContribution({
+        sceneId: this.data.sceneId,
+        inviteToken: this.data.inviteToken || undefined,
+        lanternId: e.detail.lanternId,
+        message: e.detail.message,
+        senderName: e.detail.senderName,
+        isAnonymous: e.detail.isAnonymous,
+        preferredPageIndex: this.data.currentPage,
+        preferredSlotIndex: this.data.pendingSlotIndex,
+        customDrawingPath: e.detail.customDrawingPath || undefined,
+        voucher: e.detail.voucher,
+        idempotencyKey: e.detail.idempotencyKey,
+      });
 
-    if (!res.ok || !res.data) {
-      wx.showToast({ title: res.error || '挂灯失败，请重试', icon: 'none' });
-      return;
+      if (!res.ok || !res.data) {
+        if (res.code === 'INVITE_REVOKED') {
+          this.setData({ showComposer: false, inviteRevoked: true, scene: null });
+        }
+        wx.showToast({ title: res.error || '挂灯失败，请重试', icon: 'none' });
+        return;
+      }
+
+      triggerHaptic('medium');
+      const litSlot = res.data.slotIndex;
+      const litPage = res.data.pageIndex;
+      this.setData({
+        showComposer: false,
+        pendingDrawingPath: '',
+        composerResetSeq: this.data.composerResetSeq + 1,
+        handDrawResetSeq: this.data.handDrawResetSeq + 1,
+        currentPage: litPage,
+        justLitSlot: litSlot,
+        visitorJustLit: this.data.viewerRole === 'visitor',
+      });
+      await this.refreshScene();
+      wx.showToast({ title: '灯亮啦，暖意已留小院', icon: 'success' });
+
+      setTimeout(() => {
+        this.setData({ justLitSlot: -1 });
+      }, 1000);
+    } finally {
+      this.setData({ composerSubmitting: false });
     }
-
-    triggerHaptic('medium');
-    const litSlot = res.data.slotIndex;
-    const litPage = res.data.pageIndex;
-    this.setData({
-      showComposer: false,
-      pendingDrawingPath: '',
-      currentPage: litPage,
-      justLitSlot: litSlot,
-      visitorJustLit: this.data.viewerRole === 'visitor',
-    });
-    await this.refreshScene();
-    wx.showToast({ title: '灯亮啦，暖意已留小院', icon: 'success' });
-
-    setTimeout(() => {
-      this.setData({ justLitSlot: -1 });
-    }, 1000);
   },
 
   onCloseReveal() {
@@ -233,13 +270,17 @@ Page({
   },
 
   async onRedeemVoucher(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
-    const res = await getRepository().redeemVoucher(this.data.sceneId, e.detail.id);
-    if (!res.ok) {
-      wx.showToast({ title: res.error || '核销失败', icon: 'none' });
-      return;
+    try {
+      const res = await getRepository().redeemVoucher(this.data.sceneId, e.detail.id);
+      if (!res.ok) {
+        wx.showToast({ title: res.error || '核销失败', icon: 'none' });
+        return;
+      }
+      await this.refreshScene();
+      wx.showToast({ title: '已撕下票根兑现约定', icon: 'success' });
+    } catch (err) {
+      wx.showToast({ title: err instanceof Error ? err.message : '核销失败，请重试', icon: 'none' });
     }
-    await this.refreshScene();
-    wx.showToast({ title: '已撕下票根兑现约定', icon: 'success' });
   },
 
   onDeleteContribution(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
@@ -249,17 +290,25 @@ Page({
       confirmColor: '#C8362B',
       success: async (res) => {
         if (!res.confirm) return;
-        await getRepository().deleteContribution(this.data.sceneId, e.detail.id);
-        this.setData({ showReveal: false, activeRevealId: '' });
-        await this.refreshScene();
-        wx.showToast({ title: '已收进纸盒', icon: 'none' });
+        try {
+          await getRepository().deleteContribution(this.data.sceneId, e.detail.id);
+          this.setData({ showReveal: false, activeRevealId: '' });
+          await this.refreshScene();
+          wx.showToast({ title: '已收进纸盒', icon: 'none' });
+        } catch (err) {
+          wx.showToast({ title: err instanceof Error ? err.message : '操作失败，请重试', icon: 'none' });
+        }
       },
     });
   },
 
   async onReportContribution(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
-    await getRepository().reportContribution(this.data.sceneId, e.detail.id);
-    wx.showToast({ title: '已记录举报，感谢维护小院净土', icon: 'none' });
+    try {
+      await getRepository().reportContribution(this.data.sceneId, e.detail.id);
+      wx.showToast({ title: '已记录举报，感谢维护小院净土', icon: 'none' });
+    } catch {
+      wx.showToast({ title: '举报提交失败，请稍后重试', icon: 'none' });
+    }
   },
 
   onSwiperChange(e: WechatMiniprogram.SwiperChange) {

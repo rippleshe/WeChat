@@ -60,14 +60,20 @@ Page({
   },
 
   async onShow() {
-    const repo = getRepository();
-    const [myId, prefs] = await Promise.all([repo.getMySceneId(), repo.getPreferences()]);
-    this.setData({
-      hasMyScene: Boolean(myId),
-      countdownText: formatCountdownText(DEFAULT_REVEAL_AT_MS),
-      enableFireworks: prefs.enableFireworks,
-      reduceMotion: prefs.reduceMotion,
-    });
+    try {
+      const repo = getRepository();
+      const [myId, prefs] = await Promise.all([repo.getMySceneId(), repo.getPreferences()]);
+      this.setData({
+        hasMyScene: Boolean(myId),
+        countdownText: formatCountdownText(DEFAULT_REVEAL_AT_MS),
+        enableFireworks: prefs.enableFireworks,
+        reduceMotion: prefs.reduceMotion,
+      });
+    } catch {
+      this.setData({
+        countdownText: formatCountdownText(DEFAULT_REVEAL_AT_MS),
+      });
+    }
   },
 
   onTapDemoLantern(e: WechatMiniprogram.CustomEvent<{ id: string }>) {

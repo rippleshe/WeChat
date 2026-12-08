@@ -19,6 +19,7 @@
   - [docs/02-开发环境.md](./docs/02-开发环境.md)（Windows 环境、CloudBase 与架构）
   - [docs/03-设计与绘制.md](./docs/03-设计与绘制.md)（Figma → 3x PNG 资产管线与 Canvas 边界）
   - [docs/05-验收清单.md](./docs/05-验收清单.md)（P0~P5 阶段验收进度与上线阻断项）
+  - [docs/09-首发上线自检与部署清单.md](./docs/09-首发上线自检与部署清单.md)（**v1.0 上线实操清单**：CloudBase 部署、数据库安全规则、双账号真机测试、隐私指引与备案提审）
   - [docs/06-美术提示词与资产共创手册.md](./docs/06-美术提示词与资产共创手册.md)（美术基因、生图提示词与资产规范）
   - [design/asset-manifest.json](./design/asset-manifest.json)（运行态资产校验清单）
 

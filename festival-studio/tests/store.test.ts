@@ -75,10 +75,12 @@ function runTests() {
   assert.equal(unlockedVisitor.contributions[0].isLocked, true);
   assert.equal(unlockedVisitor.contributions[0].message, null, 'Visitor must not read private personal letters');
 
-  // 6. Voucher redeem & double-redeem guard
-  const redeem1 = svc.redeemVoucher(scene.id, firstAdd.contribution!.id);
+  // 6. Voucher redeem time-lock & double-redeem guard
+  const redeemEarly = svc.redeemVoucher(scene.id, firstAdd.contribution!.id, DEFAULT_REVEAL_AT_MS - 1000);
+  assert.equal(redeemEarly.ok, false, 'Must not redeem voucher before revealAt');
+  const redeem1 = svc.redeemVoucher(scene.id, firstAdd.contribution!.id, DEFAULT_REVEAL_AT_MS + 1000);
   assert.equal(redeem1.ok, true);
-  const redeem2 = svc.redeemVoucher(scene.id, firstAdd.contribution!.id);
+  const redeem2 = svc.redeemVoucher(scene.id, firstAdd.contribution!.id, DEFAULT_REVEAL_AT_MS + 2000);
   assert.equal(redeem2.ok, false);
 
   // 7. Moderation check blocks unsafe content
