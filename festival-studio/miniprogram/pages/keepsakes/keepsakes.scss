@@ -90,9 +90,10 @@
 
 .mini-lantern-box {
   width: 84rpx;
-  height: 98rpx;
+  height: 108rpx;
   border-radius: $radius-md;
-  background-color: $color-sky-mid;
+  background: linear-gradient(180deg, #FDF4E2 0%, #F7E5C4 100%);
+  border: 1rpx solid rgba(208, 174, 122, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -100,8 +101,8 @@
 }
 
 .mini-lantern-img {
-  width: 70rpx;
-  height: 84rpx;
+  width: 60rpx;
+  height: 98rpx;
 }
 
 .item-meta {

@@ -29,19 +29,21 @@
       </view>
     </view>
 
-    <!-- 仅在点击花灯时轻盈浮现寓意；底部两枚磨砂宣纸玻璃浮标：换画卷 + 求新年签 -->
+    <!-- 仅在点击花灯时轻盈浮现寓意；底部两枚克制紧凑的宣纸玻璃浮标 -->
     <view class="stage-float-bar">
       <view wx:if="{{selectedDemoTip}}" class="demo-tip-card" bindtap="onDismissDemoTip">
         <text class="demo-tip-text">{{selectedDemoTip}}</text>
       </view>
       <view class="float-pill-row">
-        <button class="fortune-float" bindtap="onCycleDemoSkin">
-          <text class="fortune-label">{{demoSkinLabel}} ↻</text>
-        </button>
-        <button class="fortune-float" bindtap="onOpenFortune">
+        <view class="float-pill" bindtap="onCycleDemoSkin">
+          <view class="pill-dot"></view>
+          <text class="pill-label">{{demoSkinLabel}}</text>
+          <text class="pill-sub">换卷</text>
+        </view>
+        <view class="float-pill" bindtap="onOpenFortune">
           <image class="fortune-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
-          <text class="fortune-label">求支新年签</text>
-        </button>
+          <text class="pill-label">新年签</text>
+        </view>
       </view>
     </view>
   </view>

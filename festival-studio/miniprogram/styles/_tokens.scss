@@ -4,26 +4,26 @@ $color-sky-top: #240D12;
 $color-sky-mid: #45171F;
 $color-sky-warm: #6B2326;
 
-$color-crimson: #C8362B;
-$color-crimson-deep: #9B241E;
-$color-gold: #F5C25B;
-$color-gold-soft: #FDE5A8;
-$color-gold-wash: #FDF3DC;
+$color-crimson: #B42D26;
+$color-crimson-deep: #96221C;
+$color-gold: #D8A657;
+$color-gold-soft: #F9E5B8;
+$color-gold-wash: #FBF1DC;
 
-$color-paper: #FAF3E6;
-$color-surface: #FFFBF3;
-$color-subtle: #ECE0CC;
-$color-border: #DFC7A2;
-$color-divider: #EFE4D2;
+$color-paper: #F9F3E8;
+$color-surface: #FFFDF8;
+$color-subtle: #EFE5D4;
+$color-border: #E5D4B8;
+$color-divider: #F0E6D6;
 
-$color-pine: #295641;
-$color-ink-primary: #2B1E1A;
-$color-ink-secondary: #6B5248;
-$color-ink-muted: #8C7468;
+$color-pine: #2B5944;
+$color-ink-primary: #332520;
+$color-ink-secondary: #6E5950;
+$color-ink-muted: #968176;
 
-// 严格 5 级字体标尺（全站唯一字号口径）
-$font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
-$font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+// 严格 5 级字体标尺（优先使用苹方/无衬线确保跨端细腻不发粗）
+$font-serif: "Songti SC", "PingFang SC", "Noto Serif SC", serif;
+$font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 
 $text-t1: 48rpx; // 24px 场景大标
 $text-t2: 36rpx; // 18px 页面/弹层标

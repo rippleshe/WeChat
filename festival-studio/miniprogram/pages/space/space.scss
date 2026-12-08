@@ -1,7 +1,8 @@
 @use "../../styles/tokens" as *;
 
 .space-page {
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   background-color: $color-paper;
   display: flex;
   flex-direction: column;
@@ -14,15 +15,16 @@
 }
 
 .pill-btn {
-  padding: 10rpx 24rpx;
+  padding: 10rpx 26rpx;
   border-radius: $radius-pill;
-  background-color: rgba(255, 251, 243, 0.88);
-  backdrop-filter: blur(12px);
-  border: 1.5rpx solid rgba(212, 162, 89, 0.58);
-  color: $color-crimson-deep;
+  background-color: rgba(255, 253, 248, 0.9);
+  backdrop-filter: blur(14px);
+  border: 1rpx solid rgba(188, 158, 118, 0.42);
+  color: $color-ink-primary;
   font-size: $text-t5;
-  font-weight: 600;
-  box-shadow: 0 4rpx 14rpx rgba(43, 30, 26, 0.1);
+  font-weight: 500;
+  letter-spacing: 1rpx;
+  box-shadow: 0 4rpx 14rpx rgba(51, 37, 32, 0.08);
   transition: transform 0.16s ease;
 
   &:active {
@@ -60,7 +62,7 @@
 .stage-wrap {
   position: relative;
   flex: 1;
-  min-height: 76vh;
+  min-height: 0;
 }
 
 .stage-swiper {
@@ -130,18 +132,18 @@
   gap: 12rpx;
   padding: 8rpx 28rpx;
   border-radius: $radius-pill;
-  background-color: rgba(255, 251, 243, 0.88);
-  backdrop-filter: blur(12px);
-  border: 1.5rpx solid rgba(212, 162, 89, 0.68);
-  box-shadow: 0 6rpx 18rpx rgba(43, 30, 26, 0.12);
+  background-color: rgba(255, 253, 248, 0.9);
+  backdrop-filter: blur(14px);
+  border: 1rpx solid rgba(188, 158, 118, 0.45);
+  box-shadow: 0 6rpx 18rpx rgba(51, 37, 32, 0.08);
 }
 
 .space-title {
-  font-family: $font-serif;
-  font-size: $text-t3;
-  font-weight: 700;
-  color: $color-crimson-deep;
-  letter-spacing: 2rpx;
+  font-family: $font-sans;
+  font-size: $text-t4;
+  font-weight: 600;
+  color: $color-ink-primary;
+  letter-spacing: 1.5rpx;
 }
 
 .count-dot {
@@ -257,8 +259,10 @@
 
 .icon-dock-btn {
   width: 132rpx;
+  flex-shrink: 0;
   flex-direction: column;
   gap: 4rpx;
+  border-radius: $radius-xl;
 }
 
 .dock-icon {

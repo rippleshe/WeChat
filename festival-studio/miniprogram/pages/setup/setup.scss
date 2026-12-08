@@ -123,26 +123,27 @@
 
 .plaque-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12rpx;
 }
 
 .plaque-chip {
   text-align: center;
-  padding: 14rpx 8rpx;
+  padding: 14rpx 6rpx;
   border-radius: $radius-sm;
   background-color: $color-surface;
-  border: 2rpx solid $color-border;
-  font-family: $font-serif;
-  font-size: $text-t4;
+  border: 1.5rpx solid $color-border;
+  font-family: $font-sans;
+  font-size: $text-t5;
+  font-weight: 500;
   color: $color-ink-primary;
-  letter-spacing: 2rpx;
+  letter-spacing: 1rpx;
 
   &.is-active {
     background-color: $color-crimson;
-    border-color: $color-gold;
-    color: $color-gold-soft;
-    font-weight: 600;
+    border-color: $color-crimson;
+    color: #FFFDF8;
+    font-weight: 500;
   }
 }
 
