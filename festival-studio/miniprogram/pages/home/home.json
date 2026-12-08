@@ -2,6 +2,7 @@
   "usingComponents": {
     "nav-bar": "/components/nav-bar/nav-bar",
     "courtyard-stage": "/components/courtyard-stage/courtyard-stage",
+    "courtyard-setup-sheet": "/components/courtyard-setup-sheet/courtyard-setup-sheet",
     "fortune-slip-modal": "/components/fortune-slip-modal/fortune-slip-modal"
   }
 }

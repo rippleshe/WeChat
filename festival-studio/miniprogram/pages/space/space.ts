@@ -307,7 +307,7 @@ Page({
   },
 
   onGoSetup() {
-    wx.navigateTo({ url: '/pages/setup/setup' });
+    wx.reLaunch({ url: '/pages/home/home?openSetup=1' });
   },
 
   onShareAppMessage() {

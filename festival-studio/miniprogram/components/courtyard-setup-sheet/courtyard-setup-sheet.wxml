@@ -1,0 +1,84 @@
+<view wx:if="{{visible}}" class="setup-sheet-mask" bindtap="onClose">
+  <view class="setup-sheet safe-bottom" catchtap="noop">
+    <!-- 顶部轻拉手与模式分段 -->
+    <view class="sheet-handle"></view>
+
+    <view class="sheet-top">
+      <view class="mode-switch">
+        <view
+          class="mode-pill {{mode === 'personal' ? 'is-active' : ''}}"
+          data-mode="personal"
+          bindtap="onPickMode"
+        >个人灯院</view>
+        <view
+          class="mode-pill {{mode === 'group' ? 'is-active' : ''}}"
+          data-mode="group"
+          bindtap="onPickMode"
+        >小群共创</view>
+      </view>
+      <text class="sheet-close" bindtap="onClose">收起</text>
+    </view>
+
+    <!-- 高清实景双画卷（轻触即实时切换上方夜院） -->
+    <view class="skin-row">
+      <view
+        wx:for="{{skins}}"
+        wx:key="id"
+        class="skin-card {{skinId === item.id ? 'is-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onPickSkin"
+      >
+        <image class="skin-thumb" src="{{item.image}}" mode="aspectFill" />
+        <view class="skin-meta">
+          <text class="skin-name">{{item.label}}</text>
+          <text class="skin-sub">{{item.subtitle}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 门楣四字横批（横向滑动条，轻触即刻换匾） -->
+    <view class="plaque-section">
+      <text class="section-hint">门楣横批</text>
+      <scroll-view class="plaque-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}">
+        <view class="plaque-strip">
+          <view
+            wx:for="{{plaques}}"
+            wx:key="*this"
+            class="plaque-chip {{plaque === item ? 'is-active' : ''}}"
+            data-plaque="{{item}}"
+            bindtap="onPickPlaque"
+          >{{item}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 轻触胶囊：院名与拆签时刻（融入交互，零填表感） -->
+    <view class="meta-pill-row">
+      <view class="meta-pill" bindtap="onEditTitle">
+        <text class="meta-key">院名</text>
+        <text class="meta-val">{{title}}</text>
+        <text class="meta-arrow">›</text>
+      </view>
+
+      <picker
+        class="meta-picker"
+        mode="selector"
+        range="{{unlockLabels}}"
+        value="{{unlockPresetIndex}}"
+        bindchange="onPickUnlockTime"
+      >
+        <view class="meta-pill">
+          <text class="meta-key">拆签</text>
+          <text class="meta-val is-accent">{{shortUnlockLabel}}</text>
+          <text class="meta-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 底部行动栏 -->
+    <view class="sheet-actions">
+      <button class="btn-paper-outline rand-btn" bindtap="onRandomize">随机</button>
+      <button class="btn-festive-primary confirm-btn" bindtap="onConfirmCreate">点亮第一盏灯</button>
+    </view>
+  </view>
+</view>

@@ -1,7 +1,6 @@
 {
   "pages": [
     "pages/home/home",
-    "pages/setup/setup",
     "pages/space/space",
     "pages/keepsakes/keepsakes",
     "pages/settings/settings"

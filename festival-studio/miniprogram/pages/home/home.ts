@@ -23,6 +23,7 @@ Page({
     headTopPx: 98,
     hasMyScene: false,
     demoSkinIndex: 0,
+    demoSkinId: COURTYARD_SKINS[0].id,
     demoSkinImage: COURTYARD_SKINS[0].image,
     demoSkinLabel: COURTYARD_SKINS[0].label,
     demoPlaque: '灯火可亲',
@@ -30,12 +31,14 @@ Page({
     selectedDemoId: '',
     selectedDemoTip: '',
     countdownText: formatCountdownText(DEFAULT_REVEAL_AT_MS),
+    showSetupSheet: false,
+    setupInitialMode: 'personal',
     showFortune: false,
     enableFireworks: true,
     reduceMotion: false,
   },
 
-  onLoad() {
+  onLoad(options?: Record<string, string | undefined>) {
     try {
       wx.showShareMenu({
         withShareTicket: true,
@@ -47,6 +50,12 @@ Page({
     const app = getApp<IAppOption>();
     if (app && app.globalData && app.globalData.navMetrics) {
       this.setData({ headTopPx: app.globalData.navMetrics.totalHeight + 10 });
+    }
+    if (options && options.openSetup === '1') {
+      this.setData({
+        showSetupSheet: true,
+        setupInitialMode: options.mode === 'group' ? 'group' : 'personal',
+      });
     }
   },
 
@@ -82,6 +91,7 @@ Page({
     const skin = COURTYARD_SKINS[nextIdx];
     this.setData({
       demoSkinIndex: nextIdx,
+      demoSkinId: skin.id,
       demoSkinImage: skin.image,
       demoSkinLabel: skin.label,
     });
@@ -92,7 +102,7 @@ Page({
     if (this.data.hasMyScene) {
       wx.navigateTo({ url: '/pages/space/space' });
     } else {
-      wx.navigateTo({ url: '/pages/setup/setup' });
+      this.setData({ showSetupSheet: true, setupInitialMode: 'personal', selectedDemoTip: '' });
     }
   },
 
@@ -101,7 +111,31 @@ Page({
   },
 
   onGoSetup() {
-    wx.navigateTo({ url: '/pages/setup/setup' });
+    triggerHaptic('light');
+    this.setData({ showSetupSheet: true, setupInitialMode: 'personal', selectedDemoTip: '' });
+  },
+
+  onPreviewSetup(e: WechatMiniprogram.CustomEvent<{ skinId: string; skinImage: string; skinLabel: string; plaque: string }>) {
+    const { skinId, skinImage, skinLabel, plaque } = e.detail;
+    const idx = COURTYARD_SKINS.findIndex((s) => s.id === skinId);
+    this.setData({
+      demoSkinIndex: idx >= 0 ? idx : 0,
+      demoSkinId: skinId,
+      demoSkinImage: skinImage,
+      demoSkinLabel: skinLabel,
+      demoPlaque: plaque,
+    });
+  },
+
+  onCloseSetupSheet() {
+    this.setData({ showSetupSheet: false });
+  },
+
+  onSetupCreated() {
+    this.setData({ showSetupSheet: false, hasMyScene: true });
+    setTimeout(() => {
+      wx.navigateTo({ url: '/pages/space/space' });
+    }, 240);
   },
 
   onGoKeepsakes() {

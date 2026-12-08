@@ -29,8 +29,8 @@
       </view>
     </view>
 
-    <!-- 仅在点击花灯时轻盈浮现寓意；底部两枚克制紧凑的宣纸玻璃浮标 -->
-    <view class="stage-float-bar">
+    <!-- 仅在点击花灯时轻盈浮现寓意；半栏展开时自动让位给实时夜院 -->
+    <view wx:if="{{!showSetupSheet}}" class="stage-float-bar">
       <view wx:if="{{selectedDemoTip}}" class="demo-tip-card" bindtap="onDismissDemoTip">
         <text class="demo-tip-text">{{selectedDemoTip}}</text>
       </view>
@@ -55,6 +55,17 @@
     </button>
     <button wx:if="{{hasMyScene}}" class="recreate-link" bindtap="onGoSetup">重新布置</button>
   </view>
+
+  <!-- 半栏实时布置抽屉：直接浮在全屏夜院下方，切画卷/横批实时联动，零跳转填表 -->
+  <courtyard-setup-sheet
+    visible="{{showSetupSheet}}"
+    initialMode="{{setupInitialMode}}"
+    initialSkinId="{{demoSkinId}}"
+    initialPlaque="{{demoPlaque}}"
+    bind:preview="onPreviewSetup"
+    bind:close="onCloseSetupSheet"
+    bind:created="onSetupCreated"
+  />
 
   <fortune-slip-modal visible="{{showFortune}}" bind:close="onCloseFortune" />
 </view>

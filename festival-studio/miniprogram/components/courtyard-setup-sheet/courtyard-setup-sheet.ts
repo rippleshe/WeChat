@@ -1,0 +1,153 @@
+import { getRepository } from '../../services/repository';
+import {
+  COURTYARD_SKINS,
+  getSkinById,
+  PLAQUE_PRESETS,
+  UNLOCK_TIME_PRESETS,
+} from '../../themes/lantern-2027';
+import type { SceneMode } from '../../types/domain';
+import { triggerHaptic } from '../../utils/haptics';
+
+const SHORT_UNLOCK_LABELS = [
+  '除夕夜 20:00',
+  '大年初一 00:00',
+  '元宵夜 20:00',
+  '随时可拆',
+];
+
+Component({
+  properties: {
+    visible: { type: Boolean, value: false },
+    initialMode: { type: String, value: 'personal' },
+    initialSkinId: { type: String, value: COURTYARD_SKINS[0].id },
+    initialPlaque: { type: String, value: PLAQUE_PRESETS[0] },
+  },
+
+  data: {
+    mode: 'personal' as SceneMode,
+    title: '小茶的新春灯院',
+    skinId: COURTYARD_SKINS[0].id,
+    skins: COURTYARD_SKINS,
+    plaque: PLAQUE_PRESETS[0],
+    plaques: PLAQUE_PRESETS,
+    unlockPresetIndex: 0,
+    unlockLabels: UNLOCK_TIME_PRESETS.map((u) => u.label),
+    shortUnlockLabel: SHORT_UNLOCK_LABELS[0],
+    withStarterDemo: true,
+    submitting: false,
+  },
+
+  observers: {
+    visible(v: boolean) {
+      if (v) {
+        const mode = (this.properties.initialMode === 'group' ? 'group' : 'personal') as SceneMode;
+        const skin = getSkinById(this.properties.initialSkinId || COURTYARD_SKINS[0].id);
+        const plaque = this.properties.initialPlaque || PLAQUE_PRESETS[0];
+        const title = mode === 'group' ? '我们的宿舍共创灯院' : '小茶的新春灯院';
+        this.setData({
+          mode,
+          title,
+          skinId: skin.id,
+          plaque,
+          submitting: false,
+        });
+        this.emitPreview(skin.id, plaque);
+      }
+    },
+  },
+
+  methods: {
+    emitPreview(skinId: string, plaque: string) {
+      const skin = getSkinById(skinId);
+      this.triggerEvent('preview', {
+        skinId: skin.id,
+        skinImage: skin.image,
+        skinLabel: skin.label,
+        plaque,
+      });
+    },
+
+    onClose() {
+      this.triggerEvent('close');
+    },
+
+    noop() {},
+
+    onPickMode(e: WechatMiniprogram.TouchEvent) {
+      triggerHaptic('light');
+      const mode = String(e.currentTarget.dataset.mode || 'personal') as SceneMode;
+      const defaultTitle = mode === 'group' ? '我们的宿舍共创灯院' : '小茶的新春灯院';
+      this.setData({ mode, title: defaultTitle });
+    },
+
+    onPickSkin(e: WechatMiniprogram.TouchEvent) {
+      triggerHaptic('light');
+      const id = String(e.currentTarget.dataset.id || '');
+      const skin = getSkinById(id);
+      this.setData({ skinId: skin.id });
+      this.emitPreview(skin.id, this.data.plaque);
+    },
+
+    onPickPlaque(e: WechatMiniprogram.TouchEvent) {
+      triggerHaptic('light');
+      const plaque = String(e.currentTarget.dataset.plaque || PLAQUE_PRESETS[0]);
+      this.setData({ plaque });
+      this.emitPreview(this.data.skinId, plaque);
+    },
+
+    onEditTitle() {
+      wx.showModal({
+        title: '给小院起个名字',
+        editable: true,
+        placeholderText: '例如：小茶的新春灯院',
+        content: this.data.title,
+        confirmText: '定下',
+        confirmColor: '#B42D26',
+        success: (res) => {
+          if (res.confirm && res.content && res.content.trim()) {
+            this.setData({ title: res.content.trim().slice(0, 14) });
+          }
+        },
+      });
+    },
+
+    onPickUnlockTime(e: WechatMiniprogram.PickerChange) {
+      const idx = Number(e.detail.value) || 0;
+      this.setData({
+        unlockPresetIndex: idx,
+        shortUnlockLabel: SHORT_UNLOCK_LABELS[idx] || SHORT_UNLOCK_LABELS[0],
+      });
+    },
+
+    onRandomize() {
+      triggerHaptic('light');
+      const skin = COURTYARD_SKINS[Math.floor(Math.random() * COURTYARD_SKINS.length)];
+      const plaque = PLAQUE_PRESETS[Math.floor(Math.random() * PLAQUE_PRESETS.length)];
+      this.setData({ skinId: skin.id, plaque });
+      this.emitPreview(skin.id, plaque);
+    },
+
+    async onConfirmCreate() {
+      if (this.data.submitting) return;
+      this.setData({ submitting: true });
+      triggerHaptic('medium');
+      try {
+        const repo = getRepository();
+        const preset = UNLOCK_TIME_PRESETS[this.data.unlockPresetIndex] || UNLOCK_TIME_PRESETS[0];
+        await repo.createScene({
+          title: this.data.title.trim() || '我的新春灯院',
+          plaque: this.data.plaque,
+          skinId: this.data.skinId,
+          mode: this.data.mode,
+          revealAt: preset.timestamp,
+          allowAnonymous: true,
+          withStarterDemo: this.data.withStarterDemo,
+        });
+        wx.showToast({ title: '小院已落成', icon: 'success' });
+        this.triggerEvent('created');
+      } finally {
+        this.setData({ submitting: false });
+      }
+    },
+  },
+});

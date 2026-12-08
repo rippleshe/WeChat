@@ -123,11 +123,11 @@ Page({
     if (this.data.sceneId) {
       wx.navigateTo({ url: '/pages/space/space' });
     } else {
-      wx.navigateTo({ url: '/pages/setup/setup' });
+      wx.reLaunch({ url: '/pages/home/home?openSetup=1' });
     }
   },
 
   onCreateGroupSpace() {
-    wx.navigateTo({ url: '/pages/setup/setup?mode=group' });
+    wx.reLaunch({ url: '/pages/home/home?openSetup=1&mode=group' });
   },
 });

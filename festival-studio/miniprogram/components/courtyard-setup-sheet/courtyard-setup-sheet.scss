@@ -1,0 +1,259 @@
+@use "../../styles/tokens" as *;
+
+.setup-sheet-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  /* 上半完全透出实景夜院，只在最底部柔和压暗承托半栏 */
+  background: linear-gradient(
+    180deg,
+    rgba(24, 8, 12, 0.04) 0%,
+    rgba(24, 8, 12, 0.14) 50%,
+    rgba(24, 8, 12, 0.42) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  animation: maskFadeIn 0.22s ease-out;
+}
+
+.setup-sheet {
+  width: 100%;
+  background-color: $color-paper;
+  border-top-left-radius: $radius-sheet;
+  border-top-right-radius: $radius-sheet;
+  padding: 18rpx 32rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+  box-shadow: 0 -16rpx 44rpx rgba(28, 8, 10, 0.24);
+  animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet-handle {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background-color: rgba(150, 129, 118, 0.34);
+  align-self: center;
+}
+
+.sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.mode-switch {
+  display: inline-flex;
+  gap: 6rpx;
+  padding: 6rpx;
+  border-radius: $radius-pill;
+  background-color: $color-subtle;
+}
+
+.mode-pill {
+  padding: 10rpx 26rpx;
+  border-radius: $radius-pill;
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  transition: background-color 0.16s ease, color 0.16s ease;
+
+  &.is-active {
+    background-color: $color-surface;
+    color: $color-crimson;
+    font-weight: 600;
+    box-shadow: 0 2rpx 8rpx rgba(51, 37, 32, 0.06);
+  }
+}
+
+.sheet-close {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  padding: 10rpx 12rpx;
+}
+
+.skin-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.skin-card {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 10rpx;
+  border-radius: $radius-md;
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+
+  &.is-active {
+    border-color: $color-crimson;
+    background-color: #FFF9EF;
+    box-shadow: 0 6rpx 16rpx rgba(180, 45, 38, 0.12);
+  }
+}
+
+.skin-thumb {
+  width: 82rpx;
+  height: 104rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.skin-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.skin-name {
+  font-size: $text-t4;
+  color: $color-ink-primary;
+  font-weight: 500;
+}
+
+.skin-card.is-active .skin-name {
+  color: $color-crimson;
+  font-weight: 600;
+}
+
+.skin-sub {
+  font-size: 22rpx;
+  color: $color-ink-muted;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.plaque-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.section-hint {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  font-weight: 500;
+}
+
+.plaque-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.plaque-strip {
+  display: inline-flex;
+  gap: 12rpx;
+  padding-right: 12rpx;
+}
+
+.plaque-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 24rpx;
+  border-radius: $radius-pill;
+  background-color: $color-surface;
+  border: 1.5rpx solid $color-border;
+  font-size: $text-t5;
+  color: $color-ink-primary;
+  letter-spacing: 1rpx;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+
+  &.is-active {
+    background-color: $color-crimson;
+    border-color: $color-crimson;
+    color: #FFFDF8;
+    font-weight: 500;
+  }
+}
+
+.meta-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.meta-picker {
+  flex: 1;
+  min-width: 0;
+}
+
+.meta-pill {
+  flex: 1;
+  min-width: 0;
+  height: 74rpx;
+  padding: 0 22rpx;
+  border-radius: $radius-md;
+  background-color: $color-surface;
+  border: 1.5rpx solid $color-border;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+
+  &:active {
+    background-color: $color-subtle;
+  }
+}
+
+.meta-key {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  flex-shrink: 0;
+}
+
+.meta-val {
+  flex: 1;
+  min-width: 0;
+  font-size: $text-t5;
+  color: $color-ink-primary;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &.is-accent {
+    color: $color-crimson;
+  }
+}
+
+.meta-arrow {
+  font-size: $text-t4;
+  color: $color-ink-muted;
+  flex-shrink: 0;
+}
+
+.sheet-actions {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding-top: 4rpx;
+}
+
+.rand-btn {
+  width: 156rpx;
+  flex-shrink: 0;
+}
+
+.confirm-btn {
+  flex: 1;
+}
+
+@keyframes maskFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sheetSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
