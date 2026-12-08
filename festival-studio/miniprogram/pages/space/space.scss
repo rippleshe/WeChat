@@ -159,7 +159,7 @@ button.swipe-arrow,
 }
 
 .space-title {
-  font-family: $font-sans;
+  font-family: $font-serif;
   font-size: 30rpx;
   font-weight: 600;
   color: $color-ink-primary;
@@ -168,6 +168,7 @@ button.swipe-arrow,
 
 .count-dot {
   font-size: 26rpx;
+  font-variant-numeric: tabular-nums;
   color: $color-ink-secondary;
   font-weight: 600;
 }

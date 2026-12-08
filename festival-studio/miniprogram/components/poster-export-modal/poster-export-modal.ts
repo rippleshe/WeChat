@@ -226,7 +226,7 @@ Component({
             ctx.strokeRect((w - pw) / 2, py, pw, ph);
           }
           ctx.fillStyle = '#FCE8B6';
-          ctx.font = '600 12px sans-serif';
+          ctx.font = '600 12px "Noto Serif SC", "STZhongsong", "STSong", "FangSong", "PingFang SC", "Microsoft YaHei", sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(this.data.plaque || '灯火可亲', w / 2, py + 19);
 
@@ -234,15 +234,15 @@ Component({
           const footY = gateY + gateH;
           ctx.textAlign = 'left';
           ctx.fillStyle = '#332520';
-          ctx.font = '600 15px sans-serif';
+          ctx.font = '600 15px "Noto Serif SC", "STZhongsong", "STSong", "FangSong", "PingFang SC", "Microsoft YaHei", sans-serif';
           ctx.fillText((this.data.title || '我的新春灯院').slice(0, 12), 22, footY + 26);
 
           ctx.fillStyle = '#B42D26';
-          ctx.font = '600 11px sans-serif';
+          ctx.font = '600 11px "Noto Serif SC", "STZhongsong", "STSong", "FangSong", "PingFang SC", "Microsoft YaHei", sans-serif';
           ctx.fillText(`2027 丁未新春 · 共挂 ${this.data.lanternCount} 盏暖灯`, 22, footY + 45);
 
           ctx.fillStyle = '#6E5950';
-          ctx.font = '400 10px sans-serif';
+          ctx.font = '400 10px "Noto Serif SC", "STZhongsong", "STSong", "FangSong", "PingFang SC", "Microsoft YaHei", sans-serif';
           ctx.fillText(`${this.data.unlockDateLabel} 同启 · 微信小程序「一院暖灯」`, 22, footY + 62);
 
           const sx = w - 60;
@@ -253,7 +253,7 @@ Component({
           ctx.lineWidth = 1.1;
           ctx.strokeRect(sx + 3, sy + 3, 32, 32);
           ctx.fillStyle = '#FFF7DF';
-          ctx.font = '600 10px sans-serif';
+          ctx.font = '600 10px "Noto Serif SC", "STZhongsong", "STSong", "FangSong", "PingFang SC", "Microsoft YaHei", sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText('丁未', sx + 19, sy + 16);
           ctx.fillText('暖灯', sx + 19, sy + 30);

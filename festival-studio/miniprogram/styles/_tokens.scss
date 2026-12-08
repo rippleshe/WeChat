@@ -21,9 +21,9 @@ $color-ink-primary: #332520;
 $color-ink-secondary: #6E5950;
 $color-ink-muted: #968176;
 
-// 严格 5 级字体标尺（全端统一清晰无衬线，避免 Windows 下 "Songti SC" 回退为锯齿点阵宋体）
-$font-serif: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-$font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+// 全端矢量衬线字族（iOS STSongti-SC-Regular/Hiragino Mincho，Android/Win Noto Serif SC/Source Han Serif SC/STZhongsong/FangSong，规避点阵宋体回退）
+$font-serif: "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", "STSongti-SC-Regular", "Hiragino Mincho ProN", "STZhongsong", "华文中宋", "STSong", "华文宋体", "FangSong", "Georgia", "PingFang SC", "Microsoft YaHei", sans-serif;
+$font-sans: $font-serif;
 
 $text-t1: 48rpx; // 24px 场景大标
 $text-t2: 36rpx; // 18px 页面/弹层标

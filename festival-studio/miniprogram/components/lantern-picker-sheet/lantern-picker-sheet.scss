@@ -219,16 +219,21 @@
   align-items: center;
   gap: 14rpx;
   flex: 1;
+  min-width: 0;
 }
 
 .meta-label {
+  font-family: $font-serif;
   font-size: 28rpx;
   color: $color-ink-secondary;
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
 .sender-input {
   flex: 1;
+  min-width: 0;
+  font-family: $font-serif;
   font-size: 28rpx;
   color: $color-ink-primary;
 }

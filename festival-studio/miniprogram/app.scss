@@ -3,7 +3,7 @@
 page {
   background-color: $color-paper;
   color: $color-ink-primary;
-  font-family: $font-sans;
+  font-family: $font-serif;
   font-size: $text-t4;
   line-height: 1.5;
   box-sizing: border-box;
@@ -52,7 +52,7 @@ button.btn-festive-primary:not([size='mini']),
   background: linear-gradient(180deg, #BE332B 0%, #9E241E 100%);
   border: 1.5rpx solid rgba(255, 240, 214, 0.28);
   color: #FFFDF8;
-  font-family: $font-sans;
+  font-family: $font-serif;
   font-size: 34rpx;
   font-weight: 500;
   letter-spacing: 3rpx;
@@ -75,7 +75,7 @@ button.btn-paper-outline:not([size='mini']),
   background-color: $color-surface;
   border: 1.5rpx solid rgba(196, 170, 134, 0.56);
   color: $color-ink-primary;
-  font-family: $font-sans;
+  font-family: $font-serif;
   font-size: 30rpx;
   font-weight: 500;
   letter-spacing: 1rpx;

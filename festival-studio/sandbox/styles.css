@@ -16,7 +16,8 @@
   --ink-1: #332520;
   --ink-2: #6E5950;
   --ink-3: #968176;
-  --font-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", "STSongti-SC-Regular", "Hiragino Mincho ProN", "STZhongsong", "华文中宋", "STSong", "华文宋体", "FangSong", "Georgia", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-ui: var(--font-serif);
 }
 
 * {
@@ -28,14 +29,22 @@
 
 body {
   font-family: var(--font-ui);
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
   background: radial-gradient(circle at 20% 20%, #EFE5D5 0%, #E1D5C1 100%);
   color: var(--ink-1);
   min-height: 100vh;
   padding: 24px;
 }
 
-button {
+button,
+input,
+textarea {
   font-family: inherit;
+}
+
+button {
   border: none;
   background: transparent;
   cursor: pointer;
@@ -117,8 +126,10 @@ button {
 }
 
 .status-time {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
   font-size: 14px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.4px;
 }
 
@@ -428,10 +439,11 @@ button {
   z-index: 2;
   padding-top: 3px;
   padding-left: 3px;
-  font-size: 16px;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
   font-weight: 700;
   color: var(--gold-soft);
-  letter-spacing: 3.5px;
+  letter-spacing: 4px;
   text-shadow: 0 1px 4px rgba(42, 8, 8, 0.55);
 }
 
@@ -664,9 +676,10 @@ button {
   background: linear-gradient(180deg, #C2352C 0%, #9E241E 100%);
   border: 1px solid rgba(255, 240, 214, 0.3);
   color: #FFFDF8;
+  font-family: var(--font-serif);
   font-size: 16px;
   font-weight: 600;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1054,6 +1067,7 @@ button {
   color: var(--crimson);
   font-size: 12px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -1061,6 +1075,7 @@ button {
 .dock-countdown-tag {
   font-size: 12px;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-2);
   white-space: nowrap;
   flex-shrink: 0;
@@ -1175,10 +1190,17 @@ button {
   align-items: center;
   gap: 8px;
   flex: 1;
+  min-width: 0;
+}
+
+.signer-wrap > span {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .signer-input {
   flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
   font-family: inherit;
@@ -1194,6 +1216,8 @@ button {
   border: 1px solid var(--border);
   font-size: 12.5px;
   color: var(--ink-2);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .anon-toggle.is-on {
@@ -1351,8 +1375,10 @@ button {
   border-radius: 22px;
   background: var(--paper);
   border: 1px solid var(--divider);
+  font-family: var(--font-serif);
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 1.8;
+  letter-spacing: 0.4px;
   color: var(--ink-1);
 }
 

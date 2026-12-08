@@ -1263,22 +1263,22 @@ async function drawPosterCanvas(view) {
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = '#FCE8B6';
-  ctx.font = 'bold 13px "Microsoft YaHei", sans-serif';
+  ctx.font = 'bold 13px "Noto Serif SC", "STZhongsong", "华文中宋", "STSong", "FangSong", "PingFang SC", "Microsoft YaHei", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(view.scene.plaque || '灯火可亲', w / 2, py + 17.5);
 
   // 4. Bottom Colophon & Vermilion Square Seal Chop
   ctx.textAlign = 'left';
   ctx.fillStyle = '#332520';
-  ctx.font = 'bold 16px "Microsoft YaHei", sans-serif';
+  ctx.font = 'bold 16px "Noto Serif SC", "STZhongsong", "华文中宋", "STSong", "FangSong", "PingFang SC", "Microsoft YaHei", sans-serif';
   ctx.fillText((view.scene.title || '我的新春灯院').slice(0, 12), 24, 372);
 
   ctx.fillStyle = '#B42D26';
-  ctx.font = '600 11.5px "Microsoft YaHei", sans-serif';
+  ctx.font = '600 11.5px "Noto Serif SC", "STZhongsong", "华文中宋", "STSong", "FangSong", "PingFang SC", "Microsoft YaHei", sans-serif';
   ctx.fillText(`2027 丁未新春 · 共挂 ${view.count} 盏暖灯`, 24, 391);
 
   ctx.fillStyle = '#6E5950';
-  ctx.font = '10.5px "Microsoft YaHei", sans-serif';
+  ctx.font = '10.5px "Noto Serif SC", "STZhongsong", "华文中宋", "STSong", "FangSong", "PingFang SC", "Microsoft YaHei", sans-serif';
   ctx.fillText(`${formatUnlockDateLabel(view.scene.revealAt)} 同启 · 微信小程序「一院暖灯」`, 24, 408);
 
   // Square Zhuwen Seal Chop (bottom right)
@@ -1292,7 +1292,7 @@ async function drawPosterCanvas(view) {
   ctx.lineWidth = 1.2;
   ctx.strokeRect(sx + 3.5, sy + 3.5, 33, 33);
   ctx.fillStyle = '#FFF7DF';
-  ctx.font = 'bold 10.5px "Microsoft YaHei", sans-serif';
+  ctx.font = 'bold 10.5px "Noto Serif SC", "STZhongsong", "华文中宋", "STSong", "FangSong", "PingFang SC", "Microsoft YaHei", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('丁未', sx + 20, sy + 16.5);
   ctx.fillText('暖灯', sx + 20, sy + 31);
