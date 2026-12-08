@@ -207,8 +207,8 @@
 }
 
 .book-nav {
-  padding: 16rpx 26rpx;
-  border-radius: $radius-sm;
+  padding: 16rpx 28rpx;
+  border-radius: $radius-pill;
   background-color: $color-paper;
   border: 2rpx solid $color-border;
   font-size: 26rpx;
@@ -256,7 +256,7 @@
 
 .tear-btn {
   padding: 18rpx 28rpx;
-  border-radius: $radius-sm;
+  border-radius: $radius-pill;
   background-color: $color-pine;
   color: $color-surface;
   font-size: 28rpx;
@@ -265,8 +265,8 @@
 }
 
 .redeemed-stamp {
-  padding: 10rpx 20rpx;
-  border-radius: $radius-sm;
+  padding: 10rpx 22rpx;
+  border-radius: $radius-pill;
   border: 2rpx solid $color-pine;
   color: $color-pine;
   font-size: 26rpx;

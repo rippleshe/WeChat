@@ -26,7 +26,6 @@
       <view wx:if="{{letters.length === 0}}" class="empty-card">
         <image class="empty-illu" src="/assets/ui/empty_courtyard_illu.png" mode="aspectFit" />
         <text class="empty-title">还没有收到灯签</text>
-        <text class="empty-desc">布置一方小院并分享给好友，第一盏暖灯很快就会亮起。</text>
         <button class="btn-festive-primary empty-cta" bindtap="onGoSpace">前往我的小院</button>
       </view>
 
@@ -43,7 +42,6 @@
           </view>
           <view class="item-meta">
             <text class="item-sender">{{item.senderDisplay}}</text>
-            <text class="item-status">{{item.lanternLabel}}</text>
           </view>
           <view class="seal-pill {{(item.isLocked || !item.isUnsealed) ? 'is-wax' : ''}}">
             <image
@@ -64,10 +62,7 @@
     <view wx:elif="{{activeTab === 'vouchers'}}" class="section-list">
       <view wx:if="{{vouchers.length === 0}}" class="empty-card">
         <image class="empty-illu" src="/assets/ui/empty_courtyard_illu.png" mode="aspectFit" />
-        <text class="empty-title">暂无可兑现的约定卡</text>
-        <text class="empty-desc">
-          {{isUnlocked ? '好友挂灯时夹入的「开春小约定卡」都会珍藏在这里。' : '拆灯签时刻到来后，好友附赠的约定卡将一并解封入册。'}}
-        </text>
+        <text class="empty-title">暂无约定卡</text>
       </view>
 
       <view
@@ -81,7 +76,6 @@
           mode="scaleToFill"
         />
         <view class="v-left">
-          <text class="v-from">来自 {{item.senderDisplay}}</text>
           <text class="v-title">{{item.title}}</text>
         </view>
         <view class="v-right">
@@ -96,10 +90,8 @@
       </view>
     </view>
 
-    <!-- Tab 3: 多小院历史档案 + 跨节日预告 -->
+    <!-- Tab 3: 多小院历史档案 -->
     <view wx:else class="section-list">
-      <text class="archive-note">保留全部过往小院与好友祝福，可随时切换查看，不会丢失旧心意：</text>
-
       <view
         wx:for="{{myScenes}}"
         wx:key="id"
@@ -107,13 +99,13 @@
       >
         <view class="archive-meta">
           <text class="archive-title">{{item.title}} · {{item.plaque}}</text>
-          <text class="archive-sub">{{item.count}} 盏花灯 · {{item.mode === 'group' ? '群共创互看' : '个人私密'}}</text>
+          <text class="archive-sub">{{item.count}} 盏花灯</text>
         </view>
-        <text wx:if="{{item.id === sceneId}}" class="archive-current-tag">当前小院</text>
+        <text wx:if="{{item.id === sceneId}}" class="archive-current-tag">当前</text>
         <button wx:else class="archive-enter-btn" data-id="{{item.id}}" bindtap="onSwitchArchive">进入</button>
       </view>
 
-      <button class="btn-paper-outline new-archive-btn" bindtap="onCreateNewArchive">+ 新建一座新小院（保留旧院）</button>
+      <button class="btn-paper-outline new-archive-btn" bindtap="onCreateNewArchive">+ 新建小院</button>
 
       <text class="archive-subtitle">岁时手账预告</text>
       <view class="festival-grid">

@@ -10,12 +10,11 @@ import { formatCountdownText } from '../../utils/date';
 import { triggerHaptic } from '../../utils/haptics';
 
 const DEMO_LANTERNS: PublicContributionView[] = [
-  { id: 'd0', pageIndex: 0, slotIndex: 0, lanternId: 'lantern_lion', lanternLabel: '醒狮小花灯', lanternImage: '/assets/lanterns/lantern_lion.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
-  { id: 'd1', pageIndex: 0, slotIndex: 1, lanternId: 'lantern_sheep_2027', lanternLabel: '丁未小羊灯', lanternImage: '/assets/lanterns/lantern_sheep_2027.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
-  { id: 'd2', pageIndex: 0, slotIndex: 2, lanternId: 'lantern_tanghulu', lanternLabel: '冰糖葫芦灯', lanternImage: '/assets/lanterns/lantern_tanghulu.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
-  { id: 'd3', pageIndex: 0, slotIndex: 3, lanternId: 'lantern_hotpot', lanternLabel: '暖炉小火锅', lanternImage: '/assets/lanterns/lantern_hotpot.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: true, isLocked: true, message: null, voucher: null, createdAt: 0 },
-  { id: 'd4', pageIndex: 0, slotIndex: 5, lanternId: 'lantern_persimmon', lanternLabel: '暖橘柿子灯', lanternImage: '/assets/lanterns/lantern_persimmon.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
-  { id: 'd5', pageIndex: 0, slotIndex: 7, lanternId: 'lantern_double_fish', lanternLabel: '双鱼莲花灯', lanternImage: '/assets/lanterns/lantern_double_fish.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'd0', pageIndex: 0, slotIndex: 0, lanternId: 'lantern_hotpot', lanternLabel: '暖炉小火锅', lanternImage: '/assets/lanterns/lantern_hotpot.png', senderDisplay: '林小北', isAnonymous: false, hasVoucher: true, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'd1', pageIndex: 0, slotIndex: 1, lanternId: 'lantern_lion', lanternLabel: '醒狮小花灯', lanternImage: '/assets/lanterns/lantern_lion.png', senderDisplay: '阿北', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'd2', pageIndex: 0, slotIndex: 2, lanternId: 'lantern_sheep_2027', lanternLabel: '丁未小羊灯', lanternImage: '/assets/lanterns/lantern_sheep_2027.png', senderDisplay: '小橘', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'd3', pageIndex: 0, slotIndex: 3, lanternId: 'lantern_tanghulu', lanternLabel: '冰糖葫芦灯', lanternImage: '/assets/lanterns/lantern_tanghulu.png', senderDisplay: '七七', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'd4', pageIndex: 0, slotIndex: 4, lanternId: 'lantern_double_fish', lanternLabel: '双鱼莲花灯', lanternImage: '/assets/lanterns/lantern_double_fish.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
 ];
 
 Page({

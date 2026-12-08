@@ -36,14 +36,13 @@
     </view>
   </view>
 
-  <!-- 底部纯净宣纸行动坞：单行紧凑抬头 + 宽大主行动钮 -->
+  <!-- 底部纯净宣纸行动坞：克制留白 + 宽大圆润主钮 -->
   <view class="home-dock safe-bottom">
     <view class="dock-head-strip">
       <view class="dock-scene-title">
         <text class="dock-title-txt">一院暖灯</text>
         <text class="dock-lamp-badge">{{countdownText}}</text>
       </view>
-      <text class="dock-countdown-tag">邀友留灯 · 除夕同拆</text>
     </view>
 
     <view wx:if="{{hasMyScene}}" class="home-cta-row">

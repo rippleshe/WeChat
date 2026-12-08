@@ -99,9 +99,7 @@
       <block wx:else>
         <button class="btn-festive-primary visitor-cta" bindtap="onOpenComposer">为 TA 挂一盏花灯</button>
         <view class="dock-sub-links">
-          <text class="sub-muted">{{recentHint}}</text>
-          <text class="sub-dot">·</text>
-          <text class="sub-link" bindtap="onGoSetup">我也要建 ›</text>
+          <text class="sub-link" bindtap="onGoSetup">我也要布置小院 ›</text>
         </view>
       </block>
     </view>

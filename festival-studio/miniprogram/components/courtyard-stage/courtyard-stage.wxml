@@ -33,14 +33,14 @@
       <!-- 已点亮的纸灯 -->
       <view
         wx:if="{{item.contribution}}"
-        class="slot-item is-filled {{selectedId === item.contribution.id ? 'is-selected' : ''}} {{justLitSlot === item.slotIndex ? 'is-burst' : ''}}"
+        class="slot-item is-filled {{item.isHero ? 'is-hero' : ''}} {{selectedId === item.contribution.id ? 'is-selected' : ''}} {{justLitSlot === item.slotIndex ? 'is-burst' : ''}}"
         style="left: {{item.x}}%; top: {{item.y}}%; animation-delay: {{item.swayDelayMs}}ms;"
         data-id="{{item.contribution.id}}"
         bindtap="onTapLantern"
       >
         <view class="lantern-glow"></view>
         <image class="cord-anchor" src="/assets/ui/silk_cord.png" mode="scaleToFill" />
-        <view class="lantern-body">
+        <view class="lantern-body" style="width: {{item.boxWidthRpx}}rpx; height: {{item.boxHeightRpx}}rpx;">
           <image
             class="lantern-img"
             src="{{item.contribution.lanternImage}}"

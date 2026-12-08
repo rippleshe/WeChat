@@ -13,7 +13,6 @@
       </view>
       <view class="head-meta">
         <text class="sender-title">{{currentItem.senderDisplay}}</text>
-        <text class="unlock-sub">{{currentItem.lanternLabel}}</text>
       </view>
       <view class="red-seal {{(currentItem.isLocked || !currentItem.isUnsealed) ? 'is-wax' : ''}}">
         <image
@@ -31,14 +30,12 @@
     <view wx:if="{{currentItem.isLocked}}" class="locked-panel">
       <image class="envelope-img" src="/assets/ui/envelope_sealed.png" mode="aspectFit" />
       <text class="locked-title">{{unlockDateLabel}} 揭晓</text>
-      <text wx:if="{{currentItem.hasVoucher}}" class="locked-desc">内附一张开春小约定卡</text>
     </view>
 
     <!-- 状态 B：除夕已至、首次启封点红蜡仪式 -->
     <view wx:elif="{{!currentItem.isUnsealed}}" class="locked-panel is-ready" bindtap="onUnseal">
       <image class="envelope-img is-glow" src="/assets/ui/envelope_sealed.png" mode="aspectFit" />
-      <text class="locked-title">除夕夜已至 · 可轻点火漆拆封</text>
-      <text class="locked-desc">来自「{{currentItem.senderDisplay}}」的新春手写心意{{currentItem.hasVoucher ? '（内附约定卡）' : ''}}</text>
+      <text class="locked-title">除夕夜已至 · 轻点火漆拆封</text>
     </view>
 
     <!-- 状态 C：已启封完整祝福与可撕约定卡 -->

@@ -56,6 +56,8 @@ button {
 }
 
 .device-frame {
+  --lamp-base-w: 54px;
+  --lamp-base-h: 88px;
   width: 414px;
   height: 868px;
   padding: 12px;
@@ -66,6 +68,8 @@ button {
 }
 
 .device-frame[data-device="iphonese"] {
+  --lamp-base-w: 42px;
+  --lamp-base-h: 68px;
   width: 399px;
   height: 691px;
   border-radius: 36px;
@@ -471,16 +475,11 @@ button {
 
 .slot-lantern-box {
   position: relative;
-  width: 58px;
-  height: 94px;
+  width: calc(var(--lamp-base-w) * var(--s, 1));
+  height: calc(var(--lamp-base-h) * var(--s, 1));
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.device-frame[data-device="iphonese"] .slot-lantern-box {
-  width: 44px;
-  height: 70px;
 }
 
 .device-frame[data-device="iphonese"] .sender-plate {
@@ -490,12 +489,27 @@ button {
 
 .lantern-halo {
   position: absolute;
-  top: 10px;
-  width: 80px;
-  height: 80px;
+  top: 8px;
+  width: 82px;
+  height: 82px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(253, 220, 140, 0.5) 0%, rgba(227, 124, 62, 0.14) 55%, transparent 78%);
   pointer-events: none;
+}
+
+.slot-item.is-hero .lantern-halo {
+  top: -4px;
+  width: 118px;
+  height: 118px;
+  background: radial-gradient(circle, rgba(255, 228, 152, 0.72) 0%, rgba(232, 134, 64, 0.24) 52%, transparent 78%);
+}
+
+.slot-item.is-hero .sender-plate {
+  padding: 2.5px 10px;
+  border-color: rgba(249, 229, 184, 0.65);
+  background: rgba(114, 22, 22, 0.88);
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
 .slot-lantern-img {
@@ -611,13 +625,13 @@ button {
 .ivory-dock {
   position: relative;
   z-index: 26;
-  margin-top: -16px;
+  margin-top: -18px;
   background: var(--paper);
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
   border-top: 1px solid rgba(216, 166, 87, 0.45);
   box-shadow: 0 -8px 24px rgba(42, 14, 18, 0.16);
-  padding: 14px 18px 28px;
+  padding: 15px 18px 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -732,8 +746,8 @@ button {
   width: 100%;
   max-height: 84%;
   background: var(--paper);
-  border-top-left-radius: 24px;
-  border-top-right-radius: 24px;
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
   border-top: 1.5px solid rgba(216, 166, 87, 0.55);
   padding: 10px 18px 28px;
   box-shadow: 0 -12px 34px rgba(24, 8, 10, 0.28);
@@ -777,8 +791,8 @@ button {
 }
 
 .skin-card {
-  padding: 6px 6px 9px;
-  border-radius: 14px;
+  padding: 6px 6px 10px;
+  border-radius: 20px;
   background: var(--surface);
   border: 1.5px solid var(--border);
   display: flex;
@@ -798,7 +812,7 @@ button {
   width: 100%;
   height: 78px;
   object-fit: cover;
-  border-radius: 9px;
+  border-radius: 15px;
 }
 
 .skin-card span {
@@ -849,8 +863,8 @@ button {
 
 .meta-pill {
   height: 44px;
-  padding: 0 13px;
-  border-radius: 12px;
+  padding: 0 16px;
+  border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--border);
   display: flex;
@@ -876,14 +890,14 @@ button {
   display: flex;
   gap: 6px;
   padding: 4px;
-  border-radius: 12px;
+  border-radius: 999px;
   background: var(--subtle);
 }
 
 .seg-tab {
   flex: 1;
   height: 36px;
-  border-radius: 9px;
+  border-radius: 999px;
   font-size: 14px;
   color: var(--ink-2);
   display: flex;
@@ -906,7 +920,7 @@ button {
 
 .lantern-pick-card {
   padding: 8px 6px 10px;
-  border-radius: 14px;
+  border-radius: 20px;
   background: var(--surface);
   border: 1.5px solid var(--border);
   display: flex;
@@ -949,7 +963,7 @@ button {
   align-items: center;
   gap: 14px;
   padding: 16px;
-  border-radius: 16px;
+  border-radius: 22px;
   background: var(--sky-mid);
   border: 1.5px solid rgba(216, 166, 87, 0.7);
 }
@@ -1081,7 +1095,7 @@ button {
   position: relative;
   width: 100%;
   height: 264px;
-  border-radius: 16px;
+  border-radius: 22px;
   background: radial-gradient(circle at 50% 48%, #3B1218 0%, #240D12 100%);
   border: 1.5px solid var(--gold);
   overflow: hidden;
@@ -1129,8 +1143,8 @@ button {
 .note-box {
   background: var(--surface);
   border: 1.2px solid var(--border);
-  border-radius: 14px;
-  padding: 12px;
+  border-radius: 22px;
+  padding: 14px;
 }
 
 .note-textarea {
@@ -1231,9 +1245,9 @@ button {
 .modal-card {
   width: 100%;
   background: var(--surface);
-  border-radius: 22px;
+  border-radius: 28px;
   border: 1.5px solid #D8A762;
-  padding: 18px 16px 16px;
+  padding: 20px 18px 18px;
   box-shadow: 0 18px 46px rgba(24, 6, 8, 0.34);
   display: flex;
   flex-direction: column;
@@ -1318,7 +1332,7 @@ button {
 
 .locked-box {
   padding: 20px 14px;
-  border-radius: 14px;
+  border-radius: 22px;
   background: var(--paper);
   border: 1.5px dashed var(--border);
   display: flex;
@@ -1333,8 +1347,8 @@ button {
 .locked-box .lock-sub { font-size: 14px; color: var(--ink-2); }
 
 .quote-box {
-  padding: 16px;
-  border-radius: 14px;
+  padding: 16px 18px;
+  border-radius: 22px;
   background: var(--paper);
   border: 1px solid var(--divider);
   font-size: 16px;
@@ -1382,7 +1396,7 @@ button {
 
 .tear-btn {
   padding: 9px 14px;
-  border-radius: 9px;
+  border-radius: 999px;
   background: var(--pine);
   color: #FFFDF8;
   font-size: 13.5px;
@@ -1390,8 +1404,8 @@ button {
 }
 
 .redeemed-tag {
-  padding: 5px 10px;
-  border-radius: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
   border: 1.5px solid var(--pine);
   color: var(--pine);
   font-size: 13px;
@@ -1407,8 +1421,8 @@ button {
 }
 
 .pager-nav {
-  padding: 7px 13px;
-  border-radius: 9px;
+  padding: 7px 14px;
+  border-radius: 999px;
   background: var(--paper);
   border: 1px solid var(--border);
   font-size: 13px;
@@ -1476,8 +1490,8 @@ button {
 }
 
 .op-pill {
-  padding: 6px 11px;
-  border-radius: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
   background: var(--paper);
   border: 1px solid var(--border);
   font-size: 13px;
@@ -1497,8 +1511,8 @@ button {
 .keepsake-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 14px;
+  border-radius: 22px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1514,7 +1528,7 @@ button {
 .mini-lamp-box {
   width: 44px;
   height: 56px;
-  border-radius: 10px;
+  border-radius: 16px;
   background: linear-gradient(180deg, #FDF4E2 0%, #F7E5C4 100%);
   display: flex;
   align-items: center;
@@ -1527,8 +1541,8 @@ button {
 .archive-card {
   background: var(--surface);
   border: 1.5px solid var(--border);
-  border-radius: 16px;
-  padding: 14px;
+  border-radius: 22px;
+  padding: 15px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1549,14 +1563,14 @@ button {
 .setting-group-label {
   font-size: 13px;
   color: var(--ink-3);
-  padding-left: 4px;
+  padding-left: 6px;
 }
 
 .setting-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 0 14px;
+  border-radius: 22px;
+  padding: 0 16px;
 }
 
 .setting-row {

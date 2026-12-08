@@ -1,10 +1,7 @@
 <view wx:if="{{visible}}" class="draw-mask" bindtap="onCancel">
   <view class="draw-card" catchtap="noop">
     <view class="draw-header">
-      <view>
-        <text class="draw-title">素宣手绘工坊</text>
-        <text class="draw-sub">写个“福”字或画只小灯纹，将直接印在素灯面上</text>
-      </view>
+      <text class="draw-title">素宣画板</text>
       <button class="draw-close" bindtap="onCancel">取消</button>
     </view>
 
@@ -22,7 +19,7 @@
         bindtouchcancel="onTouchEnd"
       />
       <view wx:if="{{strokeCount === 0}}" class="canvas-guide">
-        <text class="guide-text">在灯面写字画一笔</text>
+        <text class="guide-text">在灯面落墨</text>
       </view>
     </view>
 

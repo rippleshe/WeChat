@@ -85,17 +85,17 @@ export const LANTERN_ASSETS: LanternAsset[] = [
   { id: 'lantern_diy', label: '素宣手绘灯', category: 'diy', blessing: '亲手落墨，独一无二', image: '/assets/lanterns/lantern_diy.png' },
 ];
 
-/** 单幕 9 个均衡挂灯槽位（归一化坐标 %，全机零碰撞且避让牌匾与底坞） */
+/** 单幕 9 个放射聚光挂灯槽位（C位主灯放大 1.24x，环抱对称零重叠） */
 export const COURTYARD_SLOTS: SceneSlot[] = [
-  { slotIndex: 0, x: 20, y: 33, scale: 0.94, swayDelayMs: 0 },
-  { slotIndex: 1, x: 50, y: 36, scale: 0.98, swayDelayMs: 650 },
-  { slotIndex: 2, x: 80, y: 33, scale: 0.94, swayDelayMs: 1200 },
-  { slotIndex: 3, x: 21, y: 54, scale: 0.96, swayDelayMs: 400 },
-  { slotIndex: 4, x: 50, y: 56, scale: 1.0, swayDelayMs: 950 },
-  { slotIndex: 5, x: 79, y: 54, scale: 0.96, swayDelayMs: 1500 },
-  { slotIndex: 6, x: 26, y: 74, scale: 0.92, swayDelayMs: 300 },
-  { slotIndex: 7, x: 50, y: 76, scale: 0.96, swayDelayMs: 800 },
-  { slotIndex: 8, x: 74, y: 74, scale: 0.92, swayDelayMs: 1350 },
+  { slotIndex: 0, x: 50, y: 52, scale: 1.24, swayDelayMs: 0, isHero: true },
+  { slotIndex: 1, x: 22, y: 34, scale: 0.90, swayDelayMs: 520, isHero: false },
+  { slotIndex: 2, x: 78, y: 34, scale: 0.90, swayDelayMs: 1080, isHero: false },
+  { slotIndex: 3, x: 24, y: 72, scale: 0.90, swayDelayMs: 360, isHero: false },
+  { slotIndex: 4, x: 76, y: 72, scale: 0.90, swayDelayMs: 920, isHero: false },
+  { slotIndex: 5, x: 50, y: 34, scale: 0.76, swayDelayMs: 700, isHero: false },
+  { slotIndex: 6, x: 18, y: 54, scale: 0.78, swayDelayMs: 1320, isHero: false },
+  { slotIndex: 7, x: 82, y: 54, scale: 0.78, swayDelayMs: 1580, isHero: false },
+  { slotIndex: 8, x: 50, y: 76, scale: 0.78, swayDelayMs: 1180, isHero: false },
 ];
 
 export const VOUCHER_PRESETS: VoucherPreset[] = [

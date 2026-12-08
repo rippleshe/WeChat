@@ -180,9 +180,9 @@
 
 .lantern-glow {
   position: absolute;
-  top: 22rpx;
-  width: 176rpx;
-  height: 176rpx;
+  top: 16rpx;
+  width: 164rpx;
+  height: 164rpx;
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -192,6 +192,28 @@
   );
   pointer-events: none;
   animation: glowBreathe 3.8s ease-in-out infinite;
+}
+
+.slot-item.is-hero .lantern-glow {
+  top: -8rpx;
+  width: 236rpx;
+  height: 236rpx;
+  background: radial-gradient(
+    circle,
+    rgba(255, 228, 152, 0.74) 0%,
+    rgba(232, 134, 64, 0.24) 54%,
+    rgba(232, 134, 64, 0) 78%
+  );
+}
+
+.slot-item.is-hero .lantern-tag {
+  padding: 5rpx 20rpx;
+  border: 1.5rpx solid rgba(249, 229, 184, 0.65);
+  background-color: rgba(114, 22, 22, 0.88);
+}
+
+.slot-item.is-hero .lantern-tag-text {
+  font-weight: 600;
 }
 
 .is-static .lantern-glow {

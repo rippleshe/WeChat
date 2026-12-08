@@ -66,15 +66,18 @@ export const LANTERN_ASSETS = [
  * cordHeight: 上方丝绦挂绳视觉高度(px)，让灯笼自然垂挂于檐柱/月洞门弧线下方
  */
 export const COURTYARD_SLOTS = [
-  { slotIndex: 0, x: 20, y: 33, cordH: 18, scale: 0.94, swayDelayMs: 0 },
-  { slotIndex: 1, x: 50, y: 36, cordH: 18, scale: 0.98, swayDelayMs: 650 },
-  { slotIndex: 2, x: 80, y: 33, cordH: 18, scale: 0.94, swayDelayMs: 1200 },
-  { slotIndex: 3, x: 21, y: 54, cordH: 18, scale: 0.96, swayDelayMs: 400 },
-  { slotIndex: 4, x: 50, y: 56, cordH: 18, scale: 1.0, swayDelayMs: 950 },
-  { slotIndex: 5, x: 79, y: 54, cordH: 18, scale: 0.96, swayDelayMs: 1500 },
-  { slotIndex: 6, x: 26, y: 74, cordH: 18, scale: 0.92, swayDelayMs: 300 },
-  { slotIndex: 7, x: 50, y: 76, cordH: 18, scale: 0.96, swayDelayMs: 800 },
-  { slotIndex: 8, x: 74, y: 74, cordH: 18, scale: 0.92, swayDelayMs: 1350 },
+  // C位焦点主灯（居中放大 + 暖金主光晕，第一盏或中心灯永远成为视觉焦距核心）
+  { slotIndex: 0, x: 50, y: 52, cordH: 24, scale: 1.24, swayDelayMs: 0, isHero: true },
+  // 四角拱翼次主灯（环抱中心对称分布）
+  { slotIndex: 1, x: 22, y: 34, cordH: 18, scale: 0.90, swayDelayMs: 520, isHero: false },
+  { slotIndex: 2, x: 78, y: 34, cordH: 18, scale: 0.90, swayDelayMs: 1080, isHero: false },
+  { slotIndex: 3, x: 24, y: 72, cordH: 18, scale: 0.90, swayDelayMs: 360, isHero: false },
+  { slotIndex: 4, x: 76, y: 72, cordH: 18, scale: 0.90, swayDelayMs: 920, isHero: false },
+  // 环绕星伴小灯（78% 精致尺寸点缀四周，零拥挤零遮挡）
+  { slotIndex: 5, x: 50, y: 34, cordH: 14, scale: 0.76, swayDelayMs: 700, isHero: false },
+  { slotIndex: 6, x: 18, y: 54, cordH: 15, scale: 0.78, swayDelayMs: 1320, isHero: false },
+  { slotIndex: 7, x: 82, y: 54, cordH: 15, scale: 0.78, swayDelayMs: 1580, isHero: false },
+  { slotIndex: 8, x: 50, y: 76, cordH: 14, scale: 0.78, swayDelayMs: 1180, isHero: false },
 ];
 
 export const VOUCHER_PRESETS = [
@@ -101,10 +104,11 @@ export const CROSS_FESTIVAL_CATALOG = [
 ];
 
 export const DEMO_PREVIEW_LANTERNS = [
-  { id: 'demo_0', pageIndex: 0, slotIndex: 0, lanternId: 'lantern_lion', lanternLabel: '醒狮小花灯', lanternImage: '/miniprogram/assets/lanterns/lantern_lion.png', senderDisplay: '阿北', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
-  { id: 'demo_1', pageIndex: 0, slotIndex: 2, lanternId: 'lantern_tanghulu', lanternLabel: '冰糖葫芦灯', lanternImage: '/miniprogram/assets/lanterns/lantern_tanghulu.png', senderDisplay: '七七', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
-  { id: 'demo_2', pageIndex: 0, slotIndex: 4, lanternId: 'lantern_sheep_2027', lanternLabel: '丁未小羊灯', lanternImage: '/miniprogram/assets/lanterns/lantern_sheep_2027.png', senderDisplay: '小橘', isAnonymous: false, hasVoucher: true, isLocked: true, message: null, voucher: null, createdAt: 0 },
-  { id: 'demo_3', pageIndex: 0, slotIndex: 7, lanternId: 'lantern_hotpot', lanternLabel: '暖炉小火锅', lanternImage: '/miniprogram/assets/lanterns/lantern_hotpot.png', senderDisplay: '林小北', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'demo_0', pageIndex: 0, slotIndex: 0, lanternId: 'lantern_hotpot', lanternLabel: '暖炉小火锅', lanternImage: '/miniprogram/assets/lanterns/lantern_hotpot.png', senderDisplay: '林小北', isAnonymous: false, hasVoucher: true, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'demo_1', pageIndex: 0, slotIndex: 1, lanternId: 'lantern_lion', lanternLabel: '醒狮小花灯', lanternImage: '/miniprogram/assets/lanterns/lantern_lion.png', senderDisplay: '阿北', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'demo_2', pageIndex: 0, slotIndex: 2, lanternId: 'lantern_sheep_2027', lanternLabel: '丁未小羊灯', lanternImage: '/miniprogram/assets/lanterns/lantern_sheep_2027.png', senderDisplay: '小橘', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'demo_3', pageIndex: 0, slotIndex: 3, lanternId: 'lantern_tanghulu', lanternLabel: '冰糖葫芦灯', lanternImage: '/miniprogram/assets/lanterns/lantern_tanghulu.png', senderDisplay: '七七', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'demo_4', pageIndex: 0, slotIndex: 4, lanternId: 'lantern_teapot', lanternLabel: '围炉青瓷茶', lanternImage: '/miniprogram/assets/lanterns/lantern_teapot.png', senderDisplay: '某位老友', isAnonymous: true, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
 ];
 
 export function formatCountdownText(revealAt, nowMs = Date.now()) {
@@ -147,7 +151,7 @@ function buildSeedContributions(sceneId) {
   const now = Date.now();
   return [
     {
-      id: 'seed_c1', sceneId, pageIndex: 0, slotIndex: 0,
+      id: 'seed_c1', sceneId, pageIndex: 0, slotIndex: 1,
       lanternId: 'lantern_lion', lanternLabel: '醒狮小花灯', lanternImage: '/miniprogram/assets/lanterns/lantern_lion.png',
       authorId: 'friend_abei', senderName: '阿北', isAnonymous: false,
       message: '新的一年像小醒狮一样神气！之前说好春天去爬山看樱花，这次可不许放鸽子啦。',
@@ -161,7 +165,7 @@ function buildSeedContributions(sceneId) {
       idempotencyKey: `seed_2_${sceneId}`, moderationStatus: 'approved', createdAt: now - 3600 * 1000 * 10,
     },
     {
-      id: 'seed_c3', sceneId, pageIndex: 0, slotIndex: 4,
+      id: 'seed_c3', sceneId, pageIndex: 0, slotIndex: 0,
       lanternId: 'lantern_hotpot', lanternLabel: '暖炉小火锅', lanternImage: '/miniprogram/assets/lanterns/lantern_hotpot.png',
       authorId: 'friend_lin', senderName: '林小北', isAnonymous: false,
       message: '谢谢你这一年总在加班后陪我散步，把烦心事都聊成笑话。2027 也要继续好好吃饭，开春第一顿小火锅我请客！',
@@ -169,7 +173,7 @@ function buildSeedContributions(sceneId) {
       idempotencyKey: `seed_3_${sceneId}`, moderationStatus: 'approved', createdAt: now - 3600 * 1000 * 6,
     },
     {
-      id: 'seed_c4', sceneId, pageIndex: 0, slotIndex: 6,
+      id: 'seed_c4', sceneId, pageIndex: 0, slotIndex: 3,
       lanternId: 'lantern_tanghulu', lanternLabel: '冰糖葫芦灯', lanternImage: '/miniprogram/assets/lanterns/lantern_tanghulu.png',
       authorId: 'friend_qiqi', senderName: '七七', isAnonymous: false,
       message: '愿你 2027 甜甜蜜蜜、红红火火，每次难过的时候都刚好有人递来一颗糖。',
@@ -177,7 +181,7 @@ function buildSeedContributions(sceneId) {
       idempotencyKey: `seed_4_${sceneId}`, moderationStatus: 'approved', createdAt: now - 3600 * 1000 * 3,
     },
     {
-      id: 'seed_c5', sceneId, pageIndex: 0, slotIndex: 8,
+      id: 'seed_c5', sceneId, pageIndex: 0, slotIndex: 4,
       lanternId: 'lantern_teapot', lanternLabel: '围炉青瓷茶', lanternImage: '/miniprogram/assets/lanterns/lantern_teapot.png',
       authorId: 'friend_secret', senderName: '某位老友', isAnonymous: true,
       message: '虽然平时不常发消息，但每次刷到你开心都会跟着笑。新年平安喜乐，万事胜意。',

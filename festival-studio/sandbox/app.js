@@ -108,9 +108,9 @@ function renderCourtyardSlotsHtml(items, showHooks, isPreview) {
     const c = items.find((x) => x.slotIndex === slot.slotIndex);
     if (c) {
       return `
-        <div class="slot-item is-filled" style="left:${slot.x}%; top:${slot.y}%; animation-delay:${slot.swayDelayMs}ms" data-lamp-id="${c.id}">
+        <div class="slot-item is-filled ${slot.isHero ? 'is-hero' : ''}" style="left:${slot.x}%; top:${slot.y}%; animation-delay:${slot.swayDelayMs}ms" data-lamp-id="${c.id}">
           <img class="cord-anchor" src="/design/source/ui/silk_cord.svg" style="height:${slot.cordH}px" alt="" />
-          <div class="slot-lantern-box">
+          <div class="slot-lantern-box" style="--s:${slot.scale}">
             <div class="lantern-halo"></div>
             <img class="slot-lantern-img" src="${c.lanternImage}" alt="${escapeHtml(c.lanternLabel)}" />
             ${c.customDrawingPath ? `<img class="slot-diy-overlay" src="${c.customDrawingPath}" alt="" />` : ''}
@@ -122,7 +122,7 @@ function renderCourtyardSlotsHtml(items, showHooks, isPreview) {
     }
     if (showHooks) {
       return `
-        <div class="slot-item is-empty" style="left:${slot.x}%; top:${slot.y}%" data-empty-slot="${slot.slotIndex}">
+        <div class="slot-item is-empty ${slot.isHero ? 'is-hero' : ''}" style="left:${slot.x}%; top:${slot.y}%" data-empty-slot="${slot.slotIndex}">
           <img class="cord-anchor" src="/design/source/ui/silk_cord.svg" style="height:${Math.round(slot.cordH * 0.56)}px" alt="" />
           <div class="star-hook-box">
             <img src="/design/source/ui/hook_star.svg" alt="挂灯空位" />
@@ -216,7 +216,6 @@ function renderCourtyardPage(view) {
               <span class="dock-title-txt">一院暖灯</span>
               <span class="dock-lamp-badge">${escapeHtml(countdown)}</span>
             </div>
-            <span class="dock-countdown-tag">邀友留灯 · 除夕同拆</span>
           </div>
           <button class="btn-primary" id="btnStartSetup">布置我的新春灯院</button>
         </div>
@@ -317,9 +316,7 @@ function renderCourtyardPage(view) {
         ` : `
           <button class="btn-primary" id="btnVisitorHang">为 TA 挂一盏花灯</button>
           <div class="dock-visitor-footer">
-            <span>${escapeHtml(dockWhisper)}</span>
-            <span>·</span>
-            <button class="text-link" id="btnVisitorCreateOwn">我也要建 ›</button>
+            <button class="text-link" id="btnVisitorCreateOwn">我也要布置小院 ›</button>
           </div>
         `}
       </div>
@@ -378,23 +375,21 @@ function renderKeepsakesPage(view) {
           <div class="keepsake-card" style="text-align:center; padding:26px 18px; align-items:center;">
             <img src="/design/source/ui/empty_courtyard_illu.svg" width="176" height="128" alt="" />
             <div style="font-size:16px; font-weight:700">还没有收到灯签</div>
-            <div style="font-size:14px; color:var(--ink-2)">布置小院并转发给好友，第一盏暖灯很快亮起。</div>
-            <button class="btn-primary" style="margin-top:6px; max-width:200px" id="btnGoCourtyard">去我的小院</button>
+            <button class="btn-primary" style="margin-top:8px; max-width:200px" id="btnGoCourtyard">去我的小院</button>
           </div>
         ` : letters.map((c) => `
           <div class="keepsake-card" data-open-letter="${c.id}">
             <div class="keepsake-head">
               <div class="mini-lamp-box"><img src="${c.lanternImage}" alt="" /></div>
               <div style="flex:1">
-                <div style="font-size:15px; font-weight:700">${escapeHtml(c.senderDisplay)}</div>
-                <div style="font-size:13px; color:var(--ink-3)">${escapeHtml(c.lanternLabel)}</div>
+                <div style="font-size:16px; font-weight:700">${escapeHtml(c.senderDisplay)}</div>
               </div>
               <div class="seal-stamp ${(c.isLocked || !c.isUnsealed) ? 'is-wax' : ''}">
                 <img src="/design/source/ui/${(c.isLocked || !c.isUnsealed) ? 'seal_frame_locked.svg' : 'seal_frame_open.svg'}" alt="" />
                 <span>${c.isLocked ? '待拆' : (c.isUnsealed ? '已拆' : '启封')}</span>
               </div>
             </div>
-            <div style="font-size:14px; color:${c.isLocked ? 'var(--ink-3)' : 'var(--ink-1)'}">
+            <div style="font-size:14.5px; line-height:1.65; color:${c.isLocked ? 'var(--ink-3)' : 'var(--ink-1)'}">
               ${c.isLocked ? `${formatUnlockDateLabel(view.scene.revealAt)} 揭晓` : `“${escapeHtml(c.message)}”`}
             </div>
           </div>
@@ -405,14 +400,12 @@ function renderKeepsakesPage(view) {
         vouchers.length === 0 ? `
           <div class="keepsake-card" style="text-align:center; padding:26px 18px; align-items:center; color:var(--ink-2)">
             <img src="/design/source/ui/empty_courtyard_illu.svg" width="164" height="118" alt="" />
-            <div style="font-size:15px; font-weight:700; color:var(--ink-1)">暂无可兑现的约定卡</div>
-            <div style="font-size:13.5px; color:var(--ink-2)">${view && !view.isUnlocked ? '到达拆信时刻后，好友附带的见面约定卡将显示在这里。' : '还没收到附带约定卡的暖灯。'}</div>
+            <div style="font-size:15.5px; font-weight:700; color:var(--ink-1)">暂无约定卡</div>
           </div>
         ` : vouchers.map((c) => `
           <div class="ticket-box">
             <img src="/design/source/ui/${c.voucher.status === 'redeemed' ? 'voucher_ticket_redeemed_bg.svg' : 'voucher_ticket_bg.svg'}" alt="" />
             <div class="ticket-title">
-              <div style="font-size:12px; color:var(--crimson); margin-bottom:2px">来自 ${escapeHtml(c.senderDisplay)}</div>
               <div>${escapeHtml(c.voucher.title)}</div>
             </div>
             <div class="ticket-act">
@@ -425,29 +418,18 @@ function renderKeepsakesPage(view) {
       ) : ''}
 
       ${ui.keepsakeTab === 'archives' ? `
-        <div style="font-size:13px; color:var(--ink-2)">保留全部过往小院与好友祝福，可随时切换查看，不会丢失旧心意：</div>
         ${myScenes.map((s) => `
           <div class="archive-card ${s.id === view?.scene?.id ? 'is-current' : ''}">
             <div>
-              <div style="font-size:15px; font-weight:700">${escapeHtml(s.title)} · ${escapeHtml(s.plaque)}</div>
-              <div style="font-size:13px; color:var(--ink-3); margin-top:3px">${s.count} 盏花灯 · ${s.mode === 'group' ? '群共创互看' : '个人私密'}</div>
+              <div style="font-size:15.5px; font-weight:700">${escapeHtml(s.title)} · ${escapeHtml(s.plaque)}</div>
+              <div style="font-size:13px; color:var(--ink-3); margin-top:3px">${s.count} 盏花灯</div>
             </div>
             ${s.id === view?.scene?.id
-              ? `<span style="color:var(--crimson); font-weight:600; font-size:13px">当前小院</span>`
+              ? `<span style="color:var(--crimson); font-weight:600; font-size:13px">当前</span>`
               : `<button class="op-pill" data-switch-scene="${s.id}">进入</button>`}
           </div>
         `).join('')}
-        <button class="btn-secondary" style="width:100%" id="btnNewArchiveScene">+ 新建一座新小院（保留旧院）</button>
-        <div style="margin-top:8px; font-size:13px; color:var(--ink-3)">岁时手账预告</div>
-        ${CROSS_FESTIVAL_CATALOG.map((f) => `
-          <div class="archive-card">
-            <div>
-              <div style="font-size:15px; font-weight:600">${escapeHtml(f.title)}</div>
-              <div style="font-size:13px; color:var(--ink-3)">${escapeHtml(f.subtitle)}</div>
-            </div>
-            <span style="font-size:12px; color:${f.active ? 'var(--crimson)' : 'var(--ink-3)'}; font-weight:600">${escapeHtml(f.statusText)}</span>
-          </div>
-        `).join('')}
+        <button class="btn-secondary" style="width:100%" id="btnNewArchiveScene">+ 新建小院</button>
       ` : ''}
     </div>
   `;
@@ -678,9 +660,8 @@ function renderSheetsAndModals(view) {
                   ${d.diyDataUrl ? `<img class="stroke" src="${d.diyDataUrl}" alt="" />` : ''}
                 </div>
                 <div class="diy-copy-col">
-                  <div class="diy-copy-title">亲手在素宣灯面落墨</div>
-                  <div class="diy-copy-sub">朱砂 · 鎏金 · 松烟墨，画完直接印上枝头</div>
-                  <button class="btn-gold" id="btnOpenDrawCanvas">${d.diyDataUrl ? '重新绘制' : '打开素灯画板'}</button>
+                  <div class="diy-copy-title">素宣绘灯</div>
+                  <button class="btn-gold" id="btnOpenDrawCanvas">${d.diyDataUrl ? '重新绘制' : '打开画板'}</button>
                 </div>
               </div>
             ` : `
@@ -694,21 +675,20 @@ function renderSheetsAndModals(view) {
               </div>
             `}
 
-            <div class="poetic-caption">${escapeHtml(activeLantern.label)} · ${escapeHtml(activeLantern.blessing)}</div>
-            <button class="btn-primary" id="btnCompNext">下一步 · 写一句祝福</button>
+            <button class="btn-primary" id="btnCompNext">下一步</button>
           ` : `
             <div class="prompt-row">
               ${BLESSING_PROMPTS.map((p) => `<button class="prompt-chip ${d.message.includes(p.text) ? 'is-picked' : ''}" data-pick-prompt="${escapeHtml(p.text)}">${escapeHtml(p.short)}</button>`).join('')}
             </div>
 
             <div class="note-box">
-              <textarea id="compTextarea" class="note-textarea" maxlength="120" placeholder="写下想对 TA 说的话（到除夕才会拆开哦）">${escapeHtml(d.message)}</textarea>
+              <textarea id="compTextarea" class="note-textarea" maxlength="120" placeholder="写下想对 TA 说的话…">${escapeHtml(d.message)}</textarea>
               <div class="note-meta">
                 <div class="signer-wrap">
-                  <span style="font-size:13px; color:var(--ink-3)">落款</span>
+                  <span style="font-size:13.5px; color:var(--ink-3)">落款</span>
                   ${d.isAnonymous
-                    ? `<span style="font-size:13.5px; color:var(--crimson); font-weight:600">神秘点灯人</span>`
-                    : `<input id="compSender" class="signer-input" maxlength="12" value="${escapeHtml(d.senderName)}" placeholder="怎么称呼你" />`}
+                    ? `<span style="font-size:14px; color:var(--crimson); font-weight:600">神秘点灯人</span>`
+                    : `<input id="compSender" class="signer-input" maxlength="12" value="${escapeHtml(d.senderName)}" placeholder="怎么称呼" />`}
                 </div>
                 ${view.scene.allowAnonymous
                   ? `<button class="anon-toggle ${d.isAnonymous ? 'is-on' : ''}" id="btnToggleCompAnon">匿名送灯</button>`
@@ -716,9 +696,8 @@ function renderSheetsAndModals(view) {
               </div>
             </div>
 
-            <div style="font-size:13px; color:var(--ink-2)">附一张见面小约定卡（选填）：</div>
             <div class="voucher-strip">
-              <button class="voucher-chip ${!d.voucherId ? 'is-active' : ''}" data-pick-voucher="">暂不附带</button>
+              <button class="voucher-chip ${!d.voucherId ? 'is-active' : ''}" data-pick-voucher="">不附约定卡</button>
               ${VOUCHER_PRESETS.map((v) => `
                 <button class="voucher-chip ${d.voucherId === v.id ? 'is-active' : ''}" data-pick-voucher="${v.id}">${escapeHtml(v.shortTitle)}</button>
               `).join('')}
@@ -809,12 +788,12 @@ function renderSheetsAndModals(view) {
       <div class="modal-mask">
         <div class="modal-card">
           <div class="sheet-head">
-            <span class="sheet-title">素宣宫灯画板</span>
+            <span class="sheet-title">素宣画板</span>
             <button class="sheet-close" id="btnCloseDraw">关闭</button>
           </div>
           <div class="draw-canvas-wrap">
             <img class="draw-lantern-silhouette" src="/design/source/lanterns/lantern_diy.svg" alt="" />
-            <span class="draw-guide-hint" id="drawGuideHint">在灯面写字画一笔</span>
+            <span class="draw-guide-hint" id="drawGuideHint">在灯面落墨</span>
             <canvas id="diyDrawCanvas" width="320" height="264"></canvas>
           </div>
           <div class="draw-toolbar">
@@ -843,16 +822,15 @@ function renderSheetsAndModals(view) {
       <div class="modal-mask" id="fortuneMask">
         <div class="modal-card">
           <div class="sheet-head">
-            <span style="font-size:14px; font-weight:700; color:var(--crimson)">2027 丁未新春 · 求新年签</span>
+            <span style="font-size:15px; font-weight:700; color:var(--crimson)">新年签</span>
             <button class="sheet-close" id="btnCloseFortune">关闭</button>
           </div>
           ${!ui.fortuneDrawn ? `
             <div class="fortune-shaker-stage">
-              <img class="fortune-cylinder-img ${ui.fortuneShaking ? 'is-shaking' : ''}" src="/design/source/ui/fortune_cylinder.svg" alt="御制求签筒" />
-              <div style="font-size:17px; font-weight:700; color:var(--ink-1)">诚心一摇 · 请支丁未年上签</div>
-              <div style="font-size:13.5px; color:var(--ink-2)">心中默念新年心愿，轻触下方按钮落签</div>
+              <img class="fortune-cylinder-img ${ui.fortuneShaking ? 'is-shaking' : ''}" src="/design/source/ui/fortune_cylinder.svg" alt="求签筒" />
+              <div style="font-size:17px; font-weight:700; color:var(--ink-1)">诚心一摇 · 请支上签</div>
             </div>
-            <button class="btn-primary" id="btnShakeCylinder">${ui.fortuneShaking ? '正在起签…' : '摇一摇求上签'}</button>
+            <button class="btn-primary" id="btnShakeCylinder">${ui.fortuneShaking ? '正在起签…' : '摇一摇求签'}</button>
           ` : `
             <div style="position:relative; border-radius:16px; min-height:298px; display:flex; align-items:center; justify-content:center;">
               <img src="/design/source/ui/fortune_slip_frame.svg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:fill;" alt="" />
@@ -918,7 +896,6 @@ function renderSheetsAndModals(view) {
             </div>
             <div class="card-head-meta">
               <div class="card-sender">${escapeHtml(item.senderDisplay)}</div>
-              <div class="card-sub">${escapeHtml(item.lanternLabel)}</div>
             </div>
             <div class="seal-stamp ${(item.isLocked || !item.isUnsealed) ? 'is-wax' : ''}">
               <img src="/design/source/ui/${(item.isLocked || !item.isUnsealed) ? 'seal_frame_locked.svg' : 'seal_frame_open.svg'}" alt="" />
@@ -932,13 +909,11 @@ function renderSheetsAndModals(view) {
             <div class="locked-box" style="padding:14px;">
               <img src="/design/source/ui/envelope_sealed.svg" style="width:154px; height:116px;" alt="" />
               <div class="lock-title">${escapeHtml(formatUnlockDateLabel(view.scene.revealAt))} 揭晓</div>
-              ${item.hasVoucher ? `<div class="lock-sub">内附一张开春小约定卡</div>` : ''}
             </div>
           ` : (!item.isUnsealed ? `
             <div class="locked-box" style="padding:16px; border-color:var(--crimson); background:#FFF9EC;">
               <img src="/design/source/ui/envelope_sealed.svg" style="width:160px; height:120px; filter:drop-shadow(0 6px 14px rgba(180,45,38,0.22)); cursor:pointer;" id="imgWaxEnvelopeTap" alt="点击启封火漆信" />
-              <div class="lock-title">除夕夜已至 · 可轻点火漆拆封</div>
-              <div class="lock-sub">来自「${escapeHtml(item.senderDisplay)}」的新春手写心意${item.hasVoucher ? '（内附见面约定卡）' : ''}</div>
+              <div class="lock-title">除夕夜已至 · 轻点火漆拆封</div>
             </div>
           ` : `
             <div class="quote-box">“${escapeHtml(item.message)}”</div>

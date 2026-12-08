@@ -4,6 +4,8 @@ import { triggerHaptic } from '../../utils/haptics';
 
 interface RenderedSlot extends SceneSlot {
   contribution: PublicContributionView | null;
+  boxWidthRpx: number;
+  boxHeightRpx: number;
 }
 
 Component({
@@ -46,9 +48,14 @@ Component({
         : [];
       const pageIndex = Number(this.data.pageIndex) || 0;
       const pageItems = list.filter((c) => c.pageIndex === pageIndex);
+      const compact = Boolean(this.data.compact);
+      const baseW = compact ? 54 : 108;
+      const baseH = compact ? 88 : 176;
       const rendered: RenderedSlot[] = COURTYARD_SLOTS.map((slot) => ({
         ...slot,
         contribution: pageItems.find((c) => c.slotIndex === slot.slotIndex) || null,
+        boxWidthRpx: Math.round(baseW * slot.scale),
+        boxHeightRpx: Math.round(baseH * slot.scale),
       }));
       this.setData({ renderedSlots: rendered });
     },

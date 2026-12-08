@@ -47,21 +47,16 @@
             <image wx:if="{{customDrawingPath}}" class="diy-stroke" src="{{customDrawingPath}}" mode="aspectFit" />
           </view>
           <view class="diy-info">
-            <text class="diy-title">亲手在素宣灯面落墨</text>
-            <text class="diy-desc">朱砂 · 鎏金 · 松烟墨，画完直接印上枝头</text>
+            <text class="diy-title">素宣绘灯</text>
             <button class="diy-btn" bindtap="onRequestHandDraw">
-              {{customDrawingPath ? '重新绘制' : '打开素灯画板'}}
+              {{customDrawingPath ? '重新绘制' : '打开画板'}}
             </button>
           </view>
         </view>
       </scroll-view>
 
-      <view class="poetic-bar">
-        <text class="poetic-text">{{selectedLanternLabel}} · {{selectedLanternBlessing}}</text>
-      </view>
-
       <view class="sheet-footer">
-        <button class="btn-festive-primary submit-btn" bindtap="onNextStep">下一步 · 写一句祝福</button>
+        <button class="btn-festive-primary submit-btn" bindtap="onNextStep">下一步</button>
       </view>
     </block>
 
@@ -82,7 +77,7 @@
           class="letter-textarea"
           maxlength="120"
           value="{{message}}"
-          placeholder="写下想对 TA 说的话（到除夕才会拆开哦）"
+          placeholder="写下想对 TA 说的话…"
           placeholder-class="letter-placeholder"
           bindinput="onMessageInput"
         />
@@ -94,7 +89,7 @@
               class="sender-input"
               maxlength="12"
               value="{{senderName}}"
-              placeholder="怎么称呼你"
+              placeholder="怎么称呼"
               bindinput="onSenderInput"
             />
             <text wx:else class="anon-hint">神秘点灯人</text>
@@ -104,17 +99,15 @@
             class="anon-pill {{isAnonymous ? 'is-on' : ''}}"
             bindtap="onToggleAnonymousTap"
           >匿名送灯</button>
-          <text wx:else class="char-count">{{message.length}}/120</text>
         </view>
       </view>
 
-      <text class="voucher-hint">附一张见面小约定卡（选填）：</text>
       <view class="voucher-presets">
         <view
           class="voucher-chip {{!selectedVoucherId ? 'is-active' : ''}}"
           data-id=""
           bindtap="onPickVoucher"
-        >暂不附带</view>
+        >不附约定卡</view>
         <view
           wx:for="{{voucherPresets}}"
           wx:key="id"

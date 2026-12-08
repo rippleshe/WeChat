@@ -105,7 +105,7 @@
 .skin-thumb {
   width: 100%;
   height: 152rpx;
-  border-radius: 14rpx;
+  border-radius: 26rpx;
 }
 
 .skin-name {
@@ -167,8 +167,8 @@
   flex: 1;
   min-width: 0;
   height: 88rpx;
-  padding: 0 26rpx;
-  border-radius: $radius-md;
+  padding: 0 32rpx;
+  border-radius: $radius-pill;
   background-color: $color-surface;
   border: 1.5rpx solid $color-border;
   display: flex;

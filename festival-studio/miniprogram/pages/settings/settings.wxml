@@ -52,10 +52,7 @@
         <view class="row-divider"></view>
 
         <view class="setting-row" bindtap="onRevokeInvite">
-          <view class="row-left">
-            <text class="row-label is-danger">重置分享链接</text>
-            <text class="row-sub">旧链接立即失效，已收灯签不受影响</text>
-          </view>
+          <text class="row-label is-danger">重置分享链接</text>
           <text class="row-value is-danger">重置 ›</text>
         </view>
       </view>

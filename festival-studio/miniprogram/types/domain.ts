@@ -8,6 +8,7 @@ export interface SceneSlot {
   y: number;         // 0..100 normalized %
   scale: number;
   swayDelayMs: number;
+  isHero?: boolean;
 }
 
 export interface LanternAsset {

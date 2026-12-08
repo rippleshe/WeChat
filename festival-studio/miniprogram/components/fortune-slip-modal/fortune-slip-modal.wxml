@@ -1,7 +1,7 @@
 <view wx:if="{{visible}}" class="fortune-mask" bindtap="onClose">
   <view class="fortune-card" catchtap="noop">
     <view class="card-top">
-      <text class="top-eyebrow">2027 丁未新春 · 求新年签</text>
+      <text class="top-eyebrow">新年签</text>
       <button class="close-btn" bindtap="onClose">关闭</button>
     </view>
 
@@ -13,11 +13,10 @@
           src="/assets/ui/fortune_cylinder.png"
           mode="aspectFit"
         />
-        <text class="shaker-title">诚心一摇 · 请支丁未年上签</text>
-        <text class="shaker-sub">心中默念新年心愿，轻触下方按钮落签</text>
+        <text class="shaker-title">诚心一摇 · 请支上签</text>
       </view>
       <button class="btn-festive-primary accept-btn" bindtap="onShakeDraw">
-        {{shaking ? '正在起签…' : '摇一摇求上签'}}
+        {{shaking ? '正在起签…' : '摇一摇求签'}}
       </button>
     </block>
 
