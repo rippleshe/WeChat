@@ -1,133 +1,127 @@
-<view class="home-page safe-bottom">
-  <!-- 顶部克制宣纸导航 -->
+<view class="home-page">
+  <!-- 顶部极简导航：仅留安静文字，无任何方框噪音 -->
   <nav-bar theme="paper" fixed="{{true}}" placeholder="{{true}}">
     <view slot="left" class="nav-brand">
       <text class="brand-mark">岁时手账</text>
-      <text class="nav-sep">/</text>
-      <text class="nav-link" bindtap="onGoTheme">主题馆</text>
-      <text class="nav-link" bindtap="onGoKeepsakes">我的</text>
+      <text class="nav-sep">·</text>
+      <text class="nav-link" bindtap="onOpenFortune">新年签</text>
+      <text class="nav-sep">·</text>
+      <text class="nav-link" bindtap="onGoKeepsakes">我的{{myWorksCount > 0 ? '(' + myWorksCount + ')' : ''}}</text>
     </view>
   </nav-bar>
 
-  <view class="editorial-body">
-    <!-- 当季主推：高清月洞门画框（直入画卷，绝不堆满小字） -->
-    <view class="artwork-mat">
-      <view class="artwork-window">
-        <courtyard-stage
-          skinImage="{{demoSkinImage}}"
-          plaque="{{demoPlaque}}"
-          warmOpacity="{{0.36}}"
-          contributions="{{demoLanterns}}"
-          pageIndex="{{0}}"
-          showEmptyHooks="{{false}}"
-          showTags="{{false}}"
-          selectedId="{{selectedDemoId}}"
-          enableFireworks="{{enableFireworks}}"
-          reduceMotion="{{reduceMotion}}"
-          bind:selectlantern="onTapDemoLantern"
-        />
-        <view wx:if="{{selectedDemoTip}}" class="artwork-whisper" bindtap="onDismissDemoTip">
-          <text class="whisper-txt">{{selectedDemoTip}}</text>
-        </view>
-      </view>
-
-      <!-- 画框下方安静落款条：左画卷切换，右求签 -->
-      <view class="mat-caption">
-        <view class="mat-left" bindtap="onCycleDemoSkin">
-          <text class="mat-title">一院暖灯 · {{demoSkinLabel}}</text>
-          <text class="mat-sub">{{countdownText}}</text>
-        </view>
-        <text class="mat-fortune" bindtap="onOpenFortune">求新年签 ›</text>
-      </view>
-    </view>
-
-    <!-- 唯一主行动按钮 -->
-    <button class="btn-festive-primary hero-cta" bindtap="onPrimaryAction">
-      {{hasMyScene ? '进入我的最近作品' : '布置我的新春灯院'}}
-    </button>
-
-    <!-- 四种纸品世界：全统一暖白装裱 + 真实视觉物件缩影（零杂乱色块与说明书废话） -->
-    <view class="section-head">
-      <text class="sec-label">四季纸品世界</text>
-      <text class="sec-more" bindtap="onGoTheme">全部主题 ›</text>
-    </view>
-
-    <view class="world-grid">
-      <!-- 01 节日装饰：真实 HD 月洞门 + 花灯缩影 -->
-      <view class="world-card" data-type="ornament_stage" bindtap="onPickTemplate">
-        <view class="world-art is-photo">
-          <image class="art-cover" src="/assets/scenes/scene_plum_courtyard.jpg" mode="aspectFill" />
-          <image class="art-lantern-float" src="/assets/lanterns/lantern_palace.png" mode="aspectFit" />
-        </view>
-        <view class="world-foot">
-          <text class="world-title">一院暖灯</text>
-          <text class="world-tag">共挂花灯</text>
-        </view>
-      </view>
-
-      <!-- 02 时光胶囊：苍绿漆木匣 + 朱砂火漆圆章 -->
-      <view class="world-card" data-type="time_capsule" bindtap="onPickTemplate">
-        <view class="world-art is-capsule">
-          <view class="mini-box">
-            <view class="mini-box-rule">
-              <view class="mini-wax"><text class="mini-wax-t">封</text></view>
+  <!-- 中央全幅可轻滑实体作品画册（左右自然露出下一张边缘，彻底消灭 4 个大方框菜单！） -->
+  <view class="gallery-stage">
+    <swiper
+      class="story-swiper"
+      current="{{activeIndex}}"
+      previous-margin="48rpx"
+      next-margin="48rpx"
+      duration="{{340}}"
+      easing-function="easeOutCubic"
+      bindchange="onStoryChange"
+    >
+      <!-- 01 · 一院暖灯（真 3x HD 月洞门活画卷） -->
+      <swiper-item class="story-slide">
+        <view class="story-frame {{activeIndex === 0 ? 'is-focused' : ''}}">
+          <view class="frame-canvas">
+            <courtyard-stage
+              skinImage="{{demoSkinImage}}"
+              plaque="{{demoPlaque}}"
+              warmOpacity="{{0.36}}"
+              contributions="{{demoLanterns}}"
+              pageIndex="{{0}}"
+              showEmptyHooks="{{false}}"
+              showTags="{{false}}"
+              selectedId="{{selectedDemoId}}"
+              enableFireworks="{{enableFireworks}}"
+              reduceMotion="{{reduceMotion}}"
+              bind:selectlantern="onTapDemoLantern"
+            />
+            <view wx:if="{{selectedDemoTip}}" class="canvas-tip" bindtap="onDismissDemoTip">
+              <text class="tip-txt">{{selectedDemoTip}}</text>
+            </view>
+            <view class="canvas-corner" bindtap="onCycleDemoSkin">
+              <text class="corner-txt">{{demoSkinLabel}} · 换卷</text>
             </view>
           </view>
         </view>
-        <view class="world-foot">
-          <text class="world-title">时光胶囊</text>
-          <text class="world-tag">寄给未来</text>
-        </view>
-      </view>
+      </swiper-item>
 
-      <!-- 03 手写信笺：鳥の子牛皮信封 + 古金折口 + 火漆 -->
-      <view class="world-card" data-type="greeting_card" bindtap="onPickTemplate">
-        <view class="world-art is-envelope">
-          <view class="mini-env">
-            <view class="mini-env-gold"></view>
-            <view class="mini-env-card"></view>
-            <view class="mini-env-seal"></view>
+      <!-- 02 · 时光胶囊（苍绿漆木封存匣） -->
+      <swiper-item class="story-slide">
+        <view class="story-frame {{activeIndex === 1 ? 'is-focused' : ''}}">
+          <view class="frame-object is-capsule">
+            <view class="capsule-inner">
+              <text class="obj-season">TIME CAPSULE</text>
+              <text class="obj-headline">致未来的我们</text>
+              <view class="obj-wax"><text class="obj-wax-char">封</text></view>
+              <text class="obj-date">{{countdownText}}</text>
+              <text class="obj-note">约定未至前 · 火漆严格封存</text>
+            </view>
           </view>
         </view>
-        <view class="world-foot">
-          <text class="world-title">手写信笺</text>
-          <text class="world-tag">火漆封缄</text>
-        </view>
-      </view>
+      </swiper-item>
 
-      <!-- 04 共同纪念册：宣纸线装手账 + 实绘醒狮印记 -->
-      <view class="world-card" data-type="co_memory_book" bindtap="onPickTemplate">
-        <view class="world-art is-book">
-          <view class="mini-folio">
-            <view class="mini-folio-spine"></view>
-            <image class="mini-folio-stamp" src="/assets/lanterns/lantern_lion.png" mode="aspectFit" />
+      <!-- 03 · 手写信笺（Paperless Post 牛皮纸外封 + 古金内衬） -->
+      <swiper-item class="story-slide">
+        <view class="story-frame {{activeIndex === 2 ? 'is-focused' : ''}}">
+          <view class="frame-object is-envelope">
+            <view class="env-gold-top"></view>
+            <view class="env-letter">
+              <text class="env-eyebrow">展 信 佳</text>
+              <view class="env-rule"></view>
+              <text class="env-poem">见字如晤，\n愿你岁岁平安顺遂，\n常有暖灯可亲。</text>
+              <text class="env-sign">— 寄给在乎的人</text>
+            </view>
+            <view class="env-wax"><text class="obj-wax-char">缄</text></view>
           </view>
         </view>
-        <view class="world-foot">
-          <text class="world-title">共同纪念册</text>
-          <text class="world-tag">多人共写</text>
+      </swiper-item>
+
+      <!-- 04 · 共同纪念册（宣纸线装手账与醒狮印记） -->
+      <swiper-item class="story-slide">
+        <view class="story-frame {{activeIndex === 3 ? 'is-focused' : ''}}">
+          <view class="frame-object is-folio">
+            <view class="folio-spine"></view>
+            <view class="folio-body">
+              <text class="folio-vol">CO-MEMORY BOOK</text>
+              <text class="folio-title">青春不散场</text>
+              <image class="folio-art" src="/assets/lanterns/lantern_lion.png" mode="aspectFit" />
+              <text class="folio-sub">宿舍 · 闺蜜 · 毕业 · 不限人数共写</text>
+            </view>
+          </view>
         </view>
-      </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 底部安静节奏区：4 颗微圆点 + 当前故事落款 + 唯一自然主按钮 -->
+  <view class="story-footer safe-bottom">
+    <view class="dots-bar">
+      <view
+        wx:for="{{stories}}"
+        wx:key="type"
+        class="story-dot {{activeIndex === index ? 'is-on' : ''}}"
+        data-idx="{{index}}"
+        bindtap="onTapDot"
+      ></view>
     </view>
 
-    <!-- 我的最近作品（仅已建作品时出现，极简 1px 行） -->
-    <view wx:if="{{recentWorks.length > 0}}" class="recent-section">
-      <view class="section-head">
-        <text class="sec-label">我的作品</text>
-        <text class="sec-more" bindtap="onGoKeepsakes">全部 ›</text>
-      </view>
-      <view class="recent-list">
-        <view
-          wx:for="{{recentWorks}}"
-          wx:key="id"
-          class="recent-row"
-          data-id="{{item.id}}"
-          bindtap="onOpenRecentWork"
-        >
-          <text class="recent-title">{{item.title}}</text>
-          <text class="recent-count">{{item.templateName}} · {{item.countText}} ›</text>
-        </view>
-      </view>
+    <view class="story-copy">
+      <text class="sc-title">{{currentStory.title}}</text>
+      <text class="sc-whisper">{{currentStory.whisper}}</text>
+    </view>
+
+    <button
+      class="{{currentStory.usePineBtn ? 'btn-pine-primary' : 'btn-festive-primary'}} story-cta"
+      bindtap="onPrimaryAction"
+    >{{currentStory.cta}}</button>
+
+    <view class="foot-links">
+      <text wx:if="{{myWorksCount > 0}}" class="foot-link" bindtap="onEnterMySpace">进入我的最近作品</text>
+      <text wx:if="{{myWorksCount > 0}}" class="foot-sep">·</text>
+      <text class="foot-link" bindtap="onGoTheme">更多节气主题</text>
     </view>
   </view>
 

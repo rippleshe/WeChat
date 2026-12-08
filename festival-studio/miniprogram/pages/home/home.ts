@@ -4,8 +4,7 @@ import {
   DEFAULT_REVEAL_AT_MS,
   getLanternById,
 } from '../../themes/lantern-2027';
-import { getTemplateMeta, TEMPLATE_CATALOG } from '../../themes/registry';
-import type { PublicContributionView, TemplateMeta, WorkSummary } from '../../types/domain';
+import type { PublicContributionView, TemplateType } from '../../types/domain';
 import { formatCountdownText } from '../../utils/date';
 import { triggerHaptic } from '../../utils/haptics';
 
@@ -18,18 +17,51 @@ const DEMO_LANTERNS: PublicContributionView[] = [
   { id: 'd5', pageIndex: 0, slotIndex: 7, lanternId: 'lantern_double_fish', lanternLabel: '双鱼莲花灯', lanternImage: '/assets/lanterns/lantern_double_fish.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
 ];
 
-interface RecentWorkView {
-  id: string;
+interface GalleryStory {
+  type: TemplateType;
   title: string;
-  templateName: string;
-  countText: string;
+  whisper: string;
+  cta: string;
+  usePineBtn: boolean;
 }
+
+const STORIES: GalleryStory[] = [
+  {
+    type: 'ornament_stage',
+    title: '一院暖灯',
+    whisper: '和在乎的人共挂花灯，除夕夜一同启封',
+    cta: '布置我的新春灯院',
+    usePineBtn: false,
+  },
+  {
+    type: 'time_capsule',
+    title: '时光胶囊',
+    whisper: '把此刻封进牛皮漆匣，留给未来的重逢',
+    cta: '封存一枚时光胶囊',
+    usePineBtn: true,
+  },
+  {
+    type: 'greeting_card',
+    title: '手写信笺',
+    whisper: '牛皮纸封与古金内衬，寄出一页纸质心意',
+    cta: '写一封手写信笺',
+    usePineBtn: false,
+  },
+  {
+    type: 'co_memory_book',
+    title: '共同纪念册',
+    whisper: '邀宿舍与好友各自落笔，装订成一册长留',
+    cta: '开启共同纪念册',
+    usePineBtn: true,
+  },
+];
 
 Page({
   data: {
-    hasMyScene: false,
-    recentWorks: [] as RecentWorkView[],
-    templates: TEMPLATE_CATALOG as TemplateMeta[],
+    stories: STORIES,
+    activeIndex: 0,
+    currentStory: STORIES[0],
+    myWorksCount: 0,
     demoSkinIndex: 0,
     demoSkinImage: COURTYARD_SKINS[0].image,
     demoSkinLabel: COURTYARD_SKINS[0].label,
@@ -57,21 +89,31 @@ Page({
   async onShow() {
     const repo = getRepository();
     const [works, prefs] = await Promise.all([repo.listMyWorks(), repo.getPreferences()]);
-    const recentWorks: RecentWorkView[] = works.slice(0, 3).map((w: WorkSummary) => {
-      const meta = getTemplateMeta(w.scene.templateType);
-      return {
-        id: w.scene.id,
-        title: w.scene.title,
-        templateName: meta.shortName,
-        countText: `${w.contributionCount} ${meta.itemNoun}`,
-      };
-    });
     this.setData({
-      hasMyScene: works.length > 0,
-      recentWorks,
+      myWorksCount: works.length,
       countdownText: formatCountdownText(DEFAULT_REVEAL_AT_MS),
       enableFireworks: prefs.enableFireworks,
       reduceMotion: prefs.reduceMotion,
+    });
+  },
+
+  onStoryChange(e: WechatMiniprogram.SwiperChange) {
+    const idx = Number(e.detail.current) || 0;
+    const story = STORIES[idx] || STORIES[0];
+    this.setData({
+      activeIndex: idx,
+      currentStory: story,
+      selectedDemoTip: '',
+    });
+  },
+
+  onTapDot(e: WechatMiniprogram.TouchEvent) {
+    const idx = Number(e.currentTarget.dataset.idx) || 0;
+    if (idx === this.data.activeIndex) return;
+    this.setData({
+      activeIndex: idx,
+      currentStory: STORIES[idx] || STORIES[0],
+      selectedDemoTip: '',
     });
   },
 
@@ -101,27 +143,15 @@ Page({
     });
   },
 
-  onPickTemplate(e: WechatMiniprogram.TouchEvent) {
-    const type = String(e.currentTarget.dataset.type || 'ornament_stage');
-    triggerHaptic('light');
-    wx.navigateTo({ url: `/pages/setup/setup?template=${type}` });
-  },
-
-  async onOpenRecentWork(e: WechatMiniprogram.TouchEvent) {
-    const id = String(e.currentTarget.dataset.id || '');
-    if (!id) return;
-    triggerHaptic('light');
-    await getRepository().setMySceneId(id);
-    wx.navigateTo({ url: `/pages/space/space?sceneId=${id}` });
-  },
-
   onPrimaryAction() {
     triggerHaptic('light');
-    if (this.data.hasMyScene) {
-      wx.navigateTo({ url: '/pages/space/space' });
-    } else {
-      wx.navigateTo({ url: '/pages/setup/setup?template=ornament_stage' });
-    }
+    const story = this.data.currentStory;
+    wx.navigateTo({ url: `/pages/setup/setup?template=${story.type}` });
+  },
+
+  onEnterMySpace() {
+    triggerHaptic('light');
+    wx.navigateTo({ url: '/pages/space/space' });
   },
 
   onGoTheme() {
@@ -145,7 +175,7 @@ Page({
 
   onShareAppMessage() {
     return {
-      title: '岁时暖灯 · 和在乎的人一起封存节日信笺与花灯',
+      title: '岁时暖灯 · 把此刻的温柔封进一页纸里',
       path: '/pages/home/home',
       imageUrl: '/assets/share/share_cover.jpg',
     };
@@ -153,7 +183,7 @@ Page({
 
   onShareTimeline() {
     return {
-      title: '岁时暖灯 · 节日互动小院、时光胶囊与手写信笺',
+      title: '岁时暖灯 · 节日画卷、时光胶囊与手写信笺',
       imageUrl: '/assets/share/share_cover.jpg',
     };
   },

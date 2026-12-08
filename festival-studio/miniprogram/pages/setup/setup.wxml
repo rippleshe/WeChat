@@ -1,19 +1,8 @@
 <view class="studio-page">
   <nav-bar title="{{templateName}}" theme="paper" showBack="{{true}}" fixed="{{true}}" placeholder="{{true}}" />
 
-  <!-- 上半 58%：大画幅沉浸实时预览舞台（所见即所得，告别填报表！） -->
+  <!-- 上半 60%：承接首页选中的实体物件，大画幅所见即所得预览（无多余四选菜单） -->
   <view class="live-canvas">
-    <!-- 顶部极简 4 模板轻切换文本条 -->
-    <view class="tpl-switcher">
-      <view
-        wx:for="{{templates}}"
-        wx:key="type"
-        class="ts-item {{templateType === item.type ? 'is-active' : ''}}"
-        data-type="{{item.type}}"
-        bindtap="onPickTemplate"
-      >{{item.shortName}}</view>
-    </view>
-
     <!-- 实时物件大预览 -->
     <view class="showcase-center">
       <!-- 01 月洞门实景画卷 -->
