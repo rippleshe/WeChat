@@ -34,8 +34,8 @@
 
 .lantern-badge {
   position: relative;
-  width: 96rpx;
-  height: 124rpx;
+  width: 108rpx;
+  height: 136rpx;
   border-radius: $radius-md;
   background: linear-gradient(180deg, #FDF2DC 0%, #F7E2BC 100%);
   border: 1.5rpx solid rgba(212, 162, 89, 0.55);
@@ -46,8 +46,8 @@
 }
 
 .badge-img {
-  width: 72rpx;
-  height: 114rpx;
+  width: 82rpx;
+  height: 126rpx;
 }
 
 .badge-diy {
@@ -67,20 +67,20 @@
 
 .sender-title {
   font-family: $font-serif;
-  font-size: $text-t3;
+  font-size: 34rpx;
   font-weight: 600;
   color: $color-ink-primary;
 }
 
 .unlock-sub {
-  font-size: $text-t5;
+  font-size: 26rpx;
   color: $color-ink-muted;
 }
 
 .red-seal {
   position: relative;
-  width: 84rpx;
-  height: 84rpx;
+  width: 92rpx;
+  height: 92rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -99,7 +99,7 @@
   z-index: 2;
   color: $color-crimson;
   font-family: $font-serif;
-  font-size: 22rpx;
+  font-size: 24rpx;
   font-weight: 600;
   letter-spacing: 2rpx;
 }
@@ -134,13 +134,13 @@
 
 .locked-title {
   font-family: $font-serif;
-  font-size: $text-t3;
+  font-size: 34rpx;
   font-weight: 600;
   color: $color-crimson;
 }
 
 .locked-desc {
-  font-size: $text-t4;
+  font-size: 28rpx;
   color: $color-ink-secondary;
   line-height: 1.65;
 }
@@ -148,11 +148,11 @@
 .unlocked-panel {
   display: flex;
   flex-direction: column;
-  gap: 20rpx;
+  gap: 22rpx;
 }
 
 .quote-paper {
-  padding: 28rpx;
+  padding: 32rpx;
   border-radius: $radius-lg;
   background-color: $color-paper;
   border: 2rpx solid $color-divider;
@@ -160,8 +160,8 @@
 
 .quote-text {
   font-family: $font-serif;
-  font-size: $text-t4;
-  line-height: 1.75;
+  font-size: 32rpx;
+  line-height: 1.8;
   color: $color-ink-primary;
 }
 
@@ -196,11 +196,11 @@
 }
 
 .book-nav {
-  padding: 10rpx 20rpx;
+  padding: 16rpx 26rpx;
   border-radius: $radius-sm;
   background-color: $color-paper;
   border: 2rpx solid $color-border;
-  font-size: $text-t5;
+  font-size: 26rpx;
   color: $color-ink-primary;
 
   &.is-disabled {
@@ -209,7 +209,7 @@
 }
 
 .book-counter {
-  font-size: $text-t5;
+  font-size: 26rpx;
   color: $color-ink-secondary;
   font-weight: 500;
 }
@@ -222,13 +222,13 @@
   padding-right: 18rpx;
   display: flex;
   flex-direction: column;
-  gap: 4rpx;
+  justify-content: center;
 }
 
 .stub-right {
   position: relative;
   z-index: 2;
-  width: 164rpx;
+  width: 192rpx;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -237,33 +237,28 @@
 
 .stub-title {
   font-family: $font-serif;
-  font-size: 26rpx;
+  font-size: 30rpx;
   font-weight: 600;
   color: $color-ink-primary;
-}
-
-.stub-note {
-  font-size: 22rpx;
-  color: $color-ink-secondary;
   line-height: 1.4;
 }
 
 .tear-btn {
-  padding: 12rpx 18rpx;
+  padding: 18rpx 28rpx;
   border-radius: $radius-sm;
   background-color: $color-pine;
   color: $color-surface;
-  font-size: 22rpx;
+  font-size: 28rpx;
   font-weight: 600;
   flex-shrink: 0;
 }
 
 .redeemed-stamp {
-  padding: 6rpx 14rpx;
+  padding: 10rpx 20rpx;
   border-radius: $radius-sm;
   border: 2rpx solid $color-pine;
   color: $color-pine;
-  font-size: 22rpx;
+  font-size: 26rpx;
   font-weight: 600;
   flex-shrink: 0;
 }
@@ -285,9 +280,9 @@
 }
 
 .gov-link {
-  font-size: $text-t5;
+  font-size: 26rpx;
   color: $color-ink-muted;
-  padding: 8rpx 12rpx;
+  padding: 12rpx 18rpx;
 
   &.is-danger {
     color: $color-crimson;

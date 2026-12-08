@@ -51,9 +51,6 @@
         />
         <view class="stub-left">
           <text class="stub-title">{{currentItem.voucher.title}}</text>
-          <text class="stub-note">
-            {{currentItem.voucher.status === 'redeemed' ? '已撕下票根兑现这份美好约定' : currentItem.voucher.note}}
-          </text>
         </view>
         <view class="stub-right">
           <button
@@ -76,11 +73,11 @@
     <!-- 底部操作与治理入口 -->
     <view class="card-actions">
       <button class="btn-festive-primary primary-act" bindtap="onClose">
-        {{currentItem.isLocked ? '静候拆灯签' : '收进小收藏'}}
+        {{currentItem.isLocked ? '静候拆信' : '收进收藏'}}
       </button>
       <view class="gov-row">
-        <button wx:if="{{isOwner}}" class="gov-link is-danger" bindtap="onDelete">收起这盏灯</button>
-        <button class="gov-link" bindtap="onReport">内容举报</button>
+        <button wx:if="{{isOwner}}" class="gov-link is-danger" bindtap="onDelete">收起花灯</button>
+        <button class="gov-link" bindtap="onReport">举报</button>
       </view>
     </view>
   </view>

@@ -1,6 +1,5 @@
 <view wx:if="{{visible}}" class="setup-sheet-mask" bindtap="onClose">
   <view class="setup-sheet safe-bottom" catchtap="noop">
-    <!-- 顶部轻拉手与模式分段 -->
     <view class="sheet-handle"></view>
 
     <view class="sheet-top">
@@ -9,17 +8,17 @@
           class="mode-pill {{mode === 'personal' ? 'is-active' : ''}}"
           data-mode="personal"
           bindtap="onPickMode"
-        >收祝福（个人）</view>
+        >个人</view>
         <view
           class="mode-pill {{mode === 'group' ? 'is-active' : ''}}"
           data-mode="group"
           bindtap="onPickMode"
-        >一起玩（群共创）</view>
+        >群共创</view>
       </view>
       <text class="sheet-close" bindtap="onClose">收起</text>
     </view>
 
-    <!-- 高清实景双画卷（轻触即实时切换上方夜院） -->
+    <!-- 高清实景双画卷大卡片（去冗余小字，画面说话） -->
     <view class="skin-row">
       <view
         wx:for="{{skins}}"
@@ -29,33 +28,26 @@
         bindtap="onPickSkin"
       >
         <image class="skin-thumb" src="{{item.image}}" mode="aspectFill" />
-        <view class="skin-meta">
-          <text class="skin-name">{{item.label}}</text>
-          <text class="skin-sub">{{item.subtitle}}</text>
-        </view>
+        <text class="skin-name">{{item.label}}</text>
       </view>
     </view>
 
-    <!-- 门楣四字横批（横向滑动条，轻触即刻换匾） -->
-    <view class="plaque-section">
-      <text class="section-hint">门楣横批</text>
-      <scroll-view class="plaque-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}">
-        <view class="plaque-strip">
-          <view
-            wx:for="{{plaques}}"
-            wx:key="*this"
-            class="plaque-chip {{plaque === item ? 'is-active' : ''}}"
-            data-plaque="{{item}}"
-            bindtap="onPickPlaque"
-          >{{item}}</view>
-        </view>
-      </scroll-view>
-    </view>
+    <!-- 四字横批（宽大顺手，零小字标签） -->
+    <scroll-view class="plaque-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}">
+      <view class="plaque-strip">
+        <view
+          wx:for="{{plaques}}"
+          wx:key="*this"
+          class="plaque-chip {{plaque === item ? 'is-active' : ''}}"
+          data-plaque="{{item}}"
+          bindtap="onPickPlaque"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
 
-    <!-- 轻触胶囊：院名与拆签时刻（融入交互，零填表感） -->
+    <!-- 单行宽大触控胶囊：院名 + 拆信时刻 -->
     <view class="meta-pill-row">
       <view class="meta-pill" bindtap="onEditTitle">
-        <text class="meta-key">院名</text>
         <text class="meta-val">{{title}}</text>
         <text class="meta-arrow">›</text>
       </view>
@@ -68,16 +60,15 @@
         bindchange="onPickUnlockTime"
       >
         <view class="meta-pill">
-          <text class="meta-key">拆信</text>
           <text class="meta-val is-accent">{{shortUnlockLabel}}</text>
           <text class="meta-arrow">›</text>
         </view>
       </picker>
     </view>
 
-    <!-- 底部宽大单一主行动钮：一步落成，零选择负担 -->
+    <!-- 底部宽大单一主行动钮 -->
     <view class="sheet-actions">
-      <button class="btn-festive-primary confirm-btn" bindtap="onConfirmCreate">建好小院，去邀好友</button>
+      <button class="btn-festive-primary confirm-btn" bindtap="onConfirmCreate">完成布置</button>
     </view>
   </view>
 </view>

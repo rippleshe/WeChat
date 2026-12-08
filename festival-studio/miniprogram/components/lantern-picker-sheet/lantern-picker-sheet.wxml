@@ -3,27 +3,27 @@
     <view class="sheet-handle"></view>
 
     <view class="sheet-header">
-      <text class="sheet-title">帮「{{ownerTitle}}」点一盏花灯</text>
+      <text class="sheet-title">为「{{ownerTitle}}」挂盏灯</text>
       <button class="sheet-close" bindtap="onClose">关闭</button>
     </view>
 
-    <!-- 三分类 Tab：喜庆花灯 / 趣味花灯 / 手绘花灯 -->
+    <!-- 三分类 Tab：喜庆 / 趣味 / 手绘 -->
     <view class="cat-tabs">
       <view
         class="cat-tab {{activeCategory === 'festive' ? 'is-active' : ''}}"
         data-cat="festive"
         bindtap="onSwitchCategory"
-      >喜庆花灯</view>
+      >喜庆</view>
       <view
         class="cat-tab {{activeCategory === 'vibe' ? 'is-active' : ''}}"
         data-cat="vibe"
         bindtap="onSwitchCategory"
-      >趣味花灯</view>
+      >趣味</view>
       <view
         class="cat-tab {{activeCategory === 'diy' ? 'is-active' : ''}}"
         data-cat="diy"
         bindtap="onSwitchCategory"
-      >手绘花灯</view>
+      >手绘</view>
     </view>
 
     <scroll-view class="sheet-scroll" scroll-y enable-flex>
@@ -56,9 +56,7 @@
         </view>
       </view>
 
-      <text class="blessing-caption">{{selectedLanternBlessing}}</text>
-
-      <!-- 一键灵感词签（帮好友轻松破冰落笔） -->
+      <!-- 一键灵感词签 -->
       <view class="prompt-chips">
         <view
           wx:for="{{blessingPrompts}}"
@@ -66,7 +64,7 @@
           class="prompt-chip"
           data-text="{{item}}"
           bindtap="onPickPrompt"
-        >+ {{item}}</view>
+        >{{item}}</view>
       </view>
 
       <!-- 宣纸短笺输入区 -->
@@ -75,7 +73,7 @@
           class="letter-textarea"
           maxlength="120"
           value="{{message}}"
-          placeholder="写一句祝福或心里话（到拆信日 TA 才能看到哦）"
+          placeholder="写句祝福或心里话…"
           placeholder-class="letter-placeholder"
           bindinput="onMessageInput"
         />
@@ -102,11 +100,11 @@
         <switch checked="{{isAnonymous}}" color="#C8362B" bindchange="onToggleAnonymous" />
       </view>
 
-      <!-- 可选开春小约定卡 -->
+      <!-- 可选开春约定卡 -->
       <view class="voucher-box {{attachVoucher ? 'is-attached' : ''}}">
         <view class="voucher-top">
           <view class="voucher-head-left">
-            <text class="voucher-title">{{attachVoucher ? currentVoucherTitle : '附赠一张开春小约定卡'}}</text>
+            <text class="voucher-title">{{attachVoucher ? currentVoucherTitle : '附赠开春约定卡'}}</text>
           </view>
           <button class="voucher-toggle" bindtap="onToggleVoucher">
             {{attachVoucher ? '取消' : '附赠'}}
@@ -130,7 +128,7 @@
         class="btn-festive-primary submit-btn"
         disabled="{{submitting}}"
         bindtap="onSubmit"
-      >{{submitting ? '正在挂上枝头…' : '挂上并点亮这盏灯'}}</button>
+      >{{submitting ? '正在挂灯…' : '挂上这盏灯'}}</button>
     </view>
   </view>
 </view>

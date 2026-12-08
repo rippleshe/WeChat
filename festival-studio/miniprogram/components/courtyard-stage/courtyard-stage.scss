@@ -78,11 +78,11 @@
 
 .plaque-badge {
   position: absolute;
-  top: 20.5%;
+  top: 20%;
   left: 50%;
   transform: translateX(-50%);
-  width: 280rpx;
-  height: 84rpx;
+  width: 308rpx;
+  height: 92rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,8 +98,8 @@
 
 .is-compact .plaque-badge {
   top: 22%;
-  width: 190rpx;
-  height: 57rpx;
+  width: 196rpx;
+  height: 59rpx;
 }
 
 .plaque-text {
@@ -107,7 +107,7 @@
   z-index: 2;
   padding-top: 6rpx;
   font-family: $font-serif;
-  font-size: $text-t3;
+  font-size: 34rpx;
   font-weight: 600;
   color: $color-gold-soft;
   letter-spacing: 8rpx;
@@ -155,9 +155,9 @@
 
 .lantern-glow {
   position: absolute;
-  top: 18rpx;
-  width: 148rpx;
-  height: 148rpx;
+  top: 22rpx;
+  width: 176rpx;
+  height: 176rpx;
   border-radius: 50%;
   background: radial-gradient(
     circle,
@@ -180,8 +180,8 @@
 
 .lantern-body {
   position: relative;
-  width: 112rpx;
-  height: 184rpx;
+  width: 132rpx;
+  height: 216rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -235,16 +235,16 @@
 }
 
 .lantern-tag {
-  margin-top: -8rpx;
-  padding: 2rpx 12rpx;
+  margin-top: -10rpx;
+  padding: 4rpx 16rpx;
   border-radius: 999rpx;
-  background-color: rgba(42, 14, 18, 0.56);
-  max-width: 132rpx;
+  background-color: rgba(42, 14, 18, 0.68);
+  max-width: 148rpx;
 }
 
 .lantern-tag-text {
-  font-size: 20rpx;
-  color: rgba(255, 245, 224, 0.92);
+  font-size: 24rpx;
+  color: rgba(255, 245, 224, 0.96);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -253,14 +253,14 @@
 
 .slot-item.is-empty {
   transform: translate(-50%, -50%);
-  width: 96rpx;
-  height: 96rpx;
+  width: 108rpx;
+  height: 108rpx;
   justify-content: center;
 }
 
 .star-hook {
-  width: 84rpx;
-  height: 84rpx;
+  width: 96rpx;
+  height: 96rpx;
   display: flex;
   align-items: center;
   justify-content: center;

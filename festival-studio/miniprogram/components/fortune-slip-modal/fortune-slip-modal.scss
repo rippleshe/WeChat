@@ -32,16 +32,16 @@
 }
 
 .top-eyebrow {
-  font-size: $text-t5;
+  font-size: 28rpx;
   color: $color-crimson;
   font-weight: 600;
   letter-spacing: 2rpx;
 }
 
 .close-btn {
-  font-size: $text-t5;
+  font-size: 28rpx;
   color: $color-ink-muted;
-  padding: 6rpx 10rpx;
+  padding: 12rpx 16rpx;
 }
 
 .slip-paper {
@@ -73,12 +73,12 @@
 }
 
 .rank-seal {
-  padding: 6rpx 26rpx;
+  padding: 8rpx 28rpx;
   border-radius: $radius-pill;
   background-color: $color-crimson;
   color: $color-gold-soft;
   font-family: $font-serif;
-  font-size: $text-t5;
+  font-size: 26rpx;
   font-weight: 600;
   letter-spacing: 4rpx;
 }
@@ -93,8 +93,8 @@
 
 .slip-poem {
   font-family: $font-serif;
-  font-size: $text-t3;
-  line-height: 1.7;
+  font-size: 32rpx;
+  line-height: 1.75;
   color: $color-ink-primary;
 }
 
@@ -105,9 +105,9 @@
 }
 
 .slip-good {
-  font-size: $text-t5;
+  font-size: 28rpx;
   color: $color-ink-secondary;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .fortune-actions {

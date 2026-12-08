@@ -39,14 +39,14 @@
 .draw-sub {
   display: block;
   margin-top: 4rpx;
-  font-size: $text-t5;
+  font-size: 26rpx;
   color: $color-ink-secondary;
 }
 
 .draw-close {
-  font-size: $text-t5;
+  font-size: 28rpx;
   color: $color-ink-muted;
-  padding: 8rpx 12rpx;
+  padding: 12rpx 16rpx;
 }
 
 .canvas-frame {
@@ -94,14 +94,13 @@
 }
 
 .ink-dot {
-  width: 44rpx;
-  height: 44rpx;
+  width: 54rpx;
+  height: 54rpx;
   border-radius: 50%;
   border: 3rpx solid transparent;
 
   &.is-active {
     border-color: $color-gold;
-    transform: scale(1.14);
   }
 }
 
@@ -113,11 +112,11 @@
 
 .width-pill,
 .op-btn {
-  padding: 8rpx 16rpx;
+  padding: 12rpx 20rpx;
   border-radius: $radius-sm;
   background-color: $color-surface;
   border: 2rpx solid $color-border;
-  font-size: $text-t5;
+  font-size: 26rpx;
   color: $color-ink-secondary;
 
   &.is-active {

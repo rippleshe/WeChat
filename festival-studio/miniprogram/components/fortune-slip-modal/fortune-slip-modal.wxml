@@ -1,7 +1,7 @@
 <view wx:if="{{visible}}" class="fortune-mask" bindtap="onClose">
   <view class="fortune-card" catchtap="noop">
     <view class="card-top">
-      <text class="top-eyebrow">2027 丁未新春 · 求支上上签</text>
+      <text class="top-eyebrow">新春上上签</text>
       <button class="close-btn" bindtap="onClose">关闭</button>
     </view>
 
@@ -18,7 +18,7 @@
 
     <view class="fortune-actions">
       <button class="btn-paper-outline again-btn" bindtap="onDrawAgain">再摇一支</button>
-      <button class="btn-festive-primary accept-btn" bindtap="onAccept">收下这份好运</button>
+      <button class="btn-festive-primary accept-btn" bindtap="onAccept">收下好运</button>
     </view>
   </view>
 </view>

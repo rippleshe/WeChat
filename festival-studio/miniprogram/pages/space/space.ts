@@ -126,18 +126,18 @@ Page({
 
       let recentHint =
         effectiveRole === 'visitor'
-          ? '挑一盏花灯写句祝福挂上去，到拆信日 TA 就能看到'
-          : '小院建好啦！发给好友，邀大家来挂花灯写祝福';
+          ? '挂盏花灯留句话，除夕给 TA 拆'
+          : '发给好友，邀大家来挂灯';
       if (view.contributions.length > 0) {
         if (view.isUnlocked) {
           recentHint =
             effectiveRole === 'owner' || view.scene.mode === 'group'
-              ? `祝福已解封！点任意花灯，拆开全部 ${view.contributions.length} 份心里话`
-              : `已点亮 ${view.contributions.length} 盏花灯，你也来挂一盏吧`;
+              ? '点花灯，拆开大家的祝福'
+              : '你也来挂一盏吧';
         } else if (effectiveRole === 'owner') {
-          recentHint = `已收到 ${view.contributions.length} 盏祝福灯 · ${unlockLabel} 解封拆信`;
+          recentHint = `${unlockLabel} 拆开祝福`;
         } else {
-          recentHint = `已有 ${view.contributions.length} 位好友挂灯 · 写句祝福等除夕给 TA 拆开`;
+          recentHint = '挂盏花灯留句话，除夕给 TA 拆';
         }
       }
 

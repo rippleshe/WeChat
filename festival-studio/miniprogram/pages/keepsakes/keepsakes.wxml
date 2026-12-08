@@ -1,5 +1,5 @@
 <view class="keepsakes-page safe-bottom">
-  <nav-bar title="我的与小收藏" theme="paper" showBack="{{true}}" fixed="{{true}}" placeholder="{{true}}" />
+  <nav-bar title="我的收藏" theme="paper" showBack="{{true}}" fixed="{{true}}" placeholder="{{true}}" />
 
   <view class="content">
     <!-- 顶部三分段 Tab：收到的灯签 / 开春约定卡 / 跨节日手账 -->

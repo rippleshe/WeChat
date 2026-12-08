@@ -1,12 +1,12 @@
 <view class="home-page">
   <nav-bar theme="night" fixed="{{true}}" placeholder="{{false}}">
     <view slot="left" class="top-actions">
-      <button class="top-pill" bindtap="onGoKeepsakes">小收藏</button>
-      <button wx:if="{{hasMyScene}}" class="top-pill" bindtap="onEnterMySpace">我的小院</button>
+      <button class="top-pill" bindtap="onGoKeepsakes">收藏</button>
+      <button class="top-pill" bindtap="onOpenFortune">新年签</button>
     </view>
   </nav-bar>
 
-  <!-- 全屏沉浸月洞门示范小院（零多余小字干扰，把画卷还给眼睛） -->
+  <!-- 全屏沉浸月洞门示范小院（画幅零浮标遮挡，视觉极致克制） -->
   <view class="hero-stage-wrap">
     <courtyard-stage
       skinImage="{{demoSkinImage}}"
@@ -22,47 +22,31 @@
       bind:selectlantern="onTapDemoLantern"
     />
 
-    <!-- 顶部极简单行倒计时胶囊 -->
+    <!-- 顶部极简短标 -->
     <view class="hero-overlay-head" style="top: {{headTopPx}}px;">
       <view class="countdown-pill">
         <text class="countdown-text">{{countdownText}}</text>
       </view>
     </view>
 
-    <!-- 仅在点击花灯时轻盈浮现寓意；半栏展开时自动让位给实时夜院 -->
-    <view wx:if="{{!showSetupSheet}}" class="stage-float-bar">
-      <view wx:if="{{selectedDemoTip}}" class="demo-tip-card" bindtap="onDismissDemoTip">
+    <!-- 仅在轻触花灯时浮现一句灯语 -->
+    <view wx:if="{{!showSetupSheet && selectedDemoTip}}" class="stage-float-bar">
+      <view class="demo-tip-card" bindtap="onDismissDemoTip">
         <text class="demo-tip-text">{{selectedDemoTip}}</text>
-      </view>
-      <view class="float-pill-row">
-        <view class="float-pill" bindtap="onCycleDemoSkin">
-          <view class="pill-dot"></view>
-          <text class="pill-label">换个庭院</text>
-        </view>
-        <view class="float-pill" bindtap="onOpenFortune">
-          <image class="fortune-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
-          <text class="pill-label">抽新年签</text>
-        </view>
       </view>
     </view>
   </view>
 
-  <!-- 底部纯净宣纸主行动坞：一句话看懂玩法 + 宽大顺手按钮 -->
+  <!-- 底部纯净宣纸主行动坞：一句大白话 + 宽大主按钮 -->
   <view class="home-dock safe-bottom">
-    <view class="how-to-line">
-      <text class="how-step">① 建座小院</text>
-      <text class="how-dot">→</text>
-      <text class="how-step">② 好友挂灯写祝福</text>
-      <text class="how-dot">→</text>
-      <text class="how-step">③ 除夕拆开看</text>
-    </view>
+    <text class="dock-tagline">挂盏花灯留句话，除夕一起拆</text>
 
     <view wx:if="{{hasMyScene}}" class="home-cta-row">
-      <button class="btn-paper-outline recreate-btn" bindtap="onGoSetup">新建小院</button>
-      <button class="btn-festive-primary main-cta-flex" bindtap="onPrimaryAction">进入我的小院</button>
+      <button class="btn-paper-outline recreate-btn" bindtap="onGoSetup">新建</button>
+      <button class="btn-festive-primary main-cta-flex" bindtap="onPrimaryAction">进入我的灯院</button>
     </view>
     <button wx:else class="btn-festive-primary main-cta" bindtap="onPrimaryAction">
-      免费布置我的新春灯院
+      布置我的灯院
     </button>
   </view>
 

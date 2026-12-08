@@ -23,9 +23,9 @@
 .seg-tab {
   flex: 1;
   text-align: center;
-  padding: 14rpx 8rpx;
+  padding: 18rpx 8rpx;
   border-radius: 14rpx;
-  font-size: $text-t5;
+  font-size: 28rpx;
   color: $color-ink-secondary;
 
   &.is-active {
@@ -114,20 +114,20 @@
 
 .item-sender {
   font-family: $font-serif;
-  font-size: $text-t3;
+  font-size: 32rpx;
   font-weight: 600;
   color: $color-ink-primary;
 }
 
 .item-status {
-  font-size: $text-t5;
+  font-size: 26rpx;
   color: $color-ink-muted;
 }
 
 .seal-pill {
   position: relative;
-  width: 78rpx;
-  height: 78rpx;
+  width: 88rpx;
+  height: 88rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -146,7 +146,7 @@
   z-index: 2;
   color: $color-crimson;
   font-family: $font-serif;
-  font-size: 22rpx;
+  font-size: 24rpx;
   font-weight: 600;
   letter-spacing: 1rpx;
 }
@@ -157,13 +157,13 @@
 
 .item-excerpt {
   font-family: $font-serif;
-  font-size: $text-t4;
-  line-height: 1.7;
+  font-size: 30rpx;
+  line-height: 1.75;
   color: $color-ink-primary;
 }
 
 .item-locked-copy {
-  font-size: $text-t5;
+  font-size: 28rpx;
   color: $color-ink-secondary;
 }
 
@@ -198,7 +198,7 @@
 .v-right {
   position: relative;
   z-index: 2;
-  width: 184rpx;
+  width: 204rpx;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -206,38 +206,33 @@
 }
 
 .v-from {
-  font-size: 22rpx;
+  font-size: 26rpx;
   color: $color-crimson;
 }
 
 .v-title {
   font-family: $font-serif;
-  font-size: 28rpx;
+  font-size: 30rpx;
   font-weight: 600;
   color: $color-ink-primary;
 }
 
-.v-note {
-  font-size: $text-t5;
-  color: $color-ink-secondary;
-}
-
 .tear-cta {
-  padding: 12rpx 20rpx;
+  padding: 18rpx 28rpx;
   border-radius: $radius-sm;
   background-color: $color-pine;
   color: $color-surface;
-  font-size: 22rpx;
+  font-size: 28rpx;
   font-weight: 600;
   flex-shrink: 0;
 }
 
 .done-stamp {
-  padding: 6rpx 14rpx;
+  padding: 10rpx 20rpx;
   border-radius: $radius-sm;
   border: 2rpx solid $color-pine;
   color: $color-pine;
-  font-size: 22rpx;
+  font-size: 26rpx;
   font-weight: 600;
 }
 
@@ -263,7 +258,7 @@
 }
 
 .fest-season {
-  font-size: $text-t5;
+  font-size: 26rpx;
   color: $color-ink-muted;
 }
 
@@ -273,7 +268,7 @@
 
 .fest-title {
   font-family: $font-serif;
-  font-size: $text-t3;
+  font-size: 32rpx;
   font-weight: 700;
   color: $color-ink-primary;
 }
@@ -283,9 +278,9 @@
 }
 
 .fest-sub {
-  font-size: $text-t5;
+  font-size: 26rpx;
   color: $color-ink-secondary;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .fest-card.is-active .fest-sub {
@@ -294,7 +289,7 @@
 
 .fest-status {
   margin-top: 8rpx;
-  font-size: $text-t5;
+  font-size: 26rpx;
   color: $color-crimson;
   font-weight: 600;
 }
@@ -307,21 +302,21 @@
   background-color: $color-surface;
   border: 2rpx solid $color-border;
   border-radius: $radius-xl;
-  padding: 28rpx;
+  padding: 30rpx;
   display: flex;
   flex-direction: column;
-  gap: 12rpx;
+  gap: 14rpx;
 }
 
 .promo-title {
   font-family: $font-serif;
-  font-size: $text-t3;
+  font-size: 32rpx;
   font-weight: 600;
   color: $color-ink-primary;
 }
 
 .promo-desc {
-  font-size: $text-t4;
+  font-size: 28rpx;
   color: $color-ink-secondary;
   line-height: 1.65;
 }
@@ -329,5 +324,5 @@
 .promo-btn {
   margin-top: 8rpx;
   width: 100%;
-  height: 84rpx;
+  height: 96rpx;
 }
