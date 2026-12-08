@@ -12,7 +12,7 @@ import { getSceneService } from './sceneService';
  * 正式上线前：在微信开发者工具「云开发」开通环境并填入环境 ID（例如 'prod-xxxx'）
  * 保持空字符串时自动使用 LocalMockRepository（支持完整本地试玩与单测）
  */
-export const CLOUD_ENV_ID = '';
+export const CLOUD_ENV_ID = 'cloud1-d4gbojpk7ea95b283';
 
 export function isCloudEnabled(): boolean {
   return Boolean(CLOUD_ENV_ID && typeof wx !== 'undefined' && wx.cloud);
