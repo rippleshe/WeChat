@@ -1,0 +1,11 @@
+{
+  "description": "Local seasonal interaction smoke test",
+  "appid": "touristappid",
+  "projectname": "festival-smoke-test",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "setting": {
+    "es6": true,
+    "urlCheck": true
+  }
+}

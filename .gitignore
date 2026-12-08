@@ -1,0 +1,17 @@
+# Dependencies & upstream clones
+node_modules/
+.upstream-skills/
+
+# WeChat Mini Program local/private configs & secrets
+project.private.config.json
+miniprogram_npm/
+.env
+.env.*
+!.env.example
+*.pem
+private.*.key
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

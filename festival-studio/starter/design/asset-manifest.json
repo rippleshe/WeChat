@@ -1,0 +1,32 @@
+[
+  {
+    "id": "tree",
+    "source": "source/tree.svg",
+    "export": "../miniprogram/assets/tree.png",
+    "license": "Original example asset created for this pack",
+    "anchor": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "id": "gift",
+    "source": "source/gift.svg",
+    "export": "../miniprogram/assets/gift.png",
+    "license": "Original example asset created for this pack",
+    "anchor": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "id": "star",
+    "source": "source/star.svg",
+    "export": "../miniprogram/assets/star.png",
+    "license": "Original example asset created for this pack",
+    "anchor": [
+      0.5,
+      0.5
+    ]
+  }
+]

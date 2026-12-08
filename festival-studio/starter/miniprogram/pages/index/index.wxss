@@ -1,0 +1,15 @@
+.page { padding: 36rpx 40rpx 80rpx; display: flex; flex-direction: column; align-items: center; }
+.eyebrow { color: #6f7468; font-size: 23rpx; }
+.title { font-size: 42rpx; font-weight: 600; margin: 24rpx 0 12rpx; }
+.scene { width: 580rpx; height: 660rpx; position: relative; }
+.tree { width: 100%; height: 100%; }
+.slot { position: absolute; width: 88rpx; height: 88rpx; padding: 0; margin: 0; transform: translate(-50%,-50%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36rpx; color: #f8f0e2; background: rgba(22,58,43,.6); }
+.slot::after, .choice::after, .primary::after, .reset::after { border: none; }
+.ornament { width: 74rpx; height: 74rpx; }
+.hint { font-size: 26rpx; color: #566359; margin: 12rpx 0; }
+.editor { width: 100%; }
+.choices { display: flex; gap: 12rpx; }
+.choice { flex: 1; background: #e8ddc8; color: #263b31; font-size: 27rpx; }
+textarea { box-sizing: border-box; width: 100%; height: 160rpx; background: #fffaf0; padding: 20rpx; margin: 16rpx 0; border: 1px solid #d4c5ad; }
+.primary { background: #264b39; color: #fffaf0; font-size: 29rpx; }
+.reset { margin-top: 24rpx; background: transparent; color: #566359; font-size: 24rpx; }

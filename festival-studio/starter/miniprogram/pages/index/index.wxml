@@ -1,0 +1,22 @@
+<view class="page">
+  <text class="eyebrow">本地交互原型 · 不会发送给好友</text>
+  <text class="title">一棵等你装饰的树</text>
+  <view class="scene">
+    <image class="tree" src="/assets/tree.png" mode="scaleToFill" />
+    <button wx:for="{{slots}}" wx:key="id" class="slot" style="left:{{item.x}}%;top:{{item.y}}%;" data-id="{{item.id}}" bindtap="selectSlot" aria-label="{{item.filled ? '查看挂件' : '选择挂件位置'}}">
+      <image wx:if="{{item.filled}}" class="ornament" src="{{item.asset}}" mode="aspectFit" />
+      <text wx:else>+</text>
+    </button>
+  </view>
+  <text class="hint">{{selected === null ? '点一下树上的空位' : '给这份礼物写一句话'}}</text>
+  <view wx:if="{{selected !== null}}" class="editor">
+    <view class="choices">
+      <button class="choice" data-kind="gift" bindtap="chooseKind">礼物</button>
+      <button class="choice" data-kind="star" bindtap="chooseKind">星星</button>
+    </view>
+    <text class="hint">已选：{{kind === 'gift' ? '礼物' : '星星'}}</text>
+    <textarea maxlength="120" value="{{message}}" bindinput="onInput" placeholder="想对朋友说的话…" />
+    <button class="primary" bindtap="hang">挂上去（仅本地）</button>
+  </view>
+  <button class="reset" bindtap="reset">清空原型</button>
+</view>

@@ -1,0 +1,42 @@
+{
+  "entries": [
+    {
+      "path": ".upstream-skills/cloudbase-skills/skills",
+      "include_only": [
+        "miniprogram-development",
+        "cloudbase-document-database-in-wechat-miniprogram",
+        "cloud-functions",
+        "auth-wechat-miniprogram",
+        "cloudbase-wechat-integration"
+      ]
+    },
+    {
+      "path": ".upstream-skills/stitch-skills/plugins/stitch-design/skills",
+      "include_only": [
+        "generate-design",
+        "manage-design-system",
+        "extract-design-md"
+      ]
+    },
+    {
+      "path": ".upstream-skills/stitch-skills/plugins/stitch-utilities/skills",
+      "include_only": [
+        "enhance-prompt",
+        "design-md"
+      ]
+    },
+    {
+      "path": ".upstream-skills/anthropic-skills/skills",
+      "include_only": [
+        "frontend-design",
+        "canvas-design"
+      ]
+    },
+    {
+      "path": ".upstream-skills/ui-ux-pro-max/.claude/skills",
+      "include_only": [
+        "ui-ux-pro-max"
+      ]
+    }
+  ]
+}
