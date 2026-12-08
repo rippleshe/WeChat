@@ -26,9 +26,9 @@ $color-ink-primary: #373C38; // 藍墨茶 Aisumicha（主墨，禁用纯黑）
 $color-ink-secondary: #4D4030;// 淡松烟 Dansongyan（诗句与次墨）
 $color-ink-muted: #8E7F72;   // 素褐灰（时间戳与编号）
 
-// 严格 5 档字阶（诗句用常规衬线绝不加粗；功能交互用细腻无衬线）
-$font-serif: "Songti SC", "Noto Serif SC", "PingFang SC", serif;
-$font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+// 严格 5 档字阶（禁止 Windows 回退为锯齿宋体 SimSun，全端采用顺滑无衬线抗锯齿字体）
+$font-serif: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+$font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 
 $text-t1: 48rpx; // 24px 扉页主标（仅 400 字重）
 $text-t2: 34rpx; // 17px 页面/章节标（500）

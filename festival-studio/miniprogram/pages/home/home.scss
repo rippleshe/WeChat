@@ -12,8 +12,8 @@
 }
 
 .brand-mark {
-  font-family: $font-serif;
   font-size: $text-t3;
+  font-weight: 500;
   color: $color-ink-primary;
   letter-spacing: 3rpx;
 }
@@ -30,87 +30,22 @@
 }
 
 .editorial-body {
-  padding: 12rpx 40rpx 40rpx;
+  padding: 16rpx 36rpx 48rpx;
   display: flex;
   flex-direction: column;
   gap: 28rpx;
 }
 
-.masthead {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 10rpx;
-  padding-top: 8rpx;
-}
-
-.masthead-eyebrow {
-  font-size: 20rpx;
-  color: $color-ink-muted;
-  letter-spacing: 3.5rpx;
-}
-
-.masthead-title {
-  font-family: $font-serif;
-  font-size: $text-t1;
-  font-weight: 400;
-  color: $color-ink-primary;
-  letter-spacing: 10rpx;
-  padding-left: 10rpx;
-}
-
-.masthead-date {
-  font-size: $text-t5;
-  color: $color-crimson;
-  letter-spacing: 1.5rpx;
-}
-
-.pocket-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 18rpx;
-}
-
-.pocket-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 10rpx;
-  padding: 12rpx 24rpx;
-  border-radius: $radius-xs;
-  background-color: $color-paper;
-  border: 1px solid $color-border;
-  transition: background-color 0.14s ease;
-
-  &.is-active {
-    background-color: $color-gold-wash;
-    border-color: #CBB89D;
-  }
-
-  &:active {
-    background-color: $color-subtle;
-  }
-}
-
-.pt-num {
-  font-size: 20rpx;
-  color: $color-crimson;
-  font-weight: 500;
-  letter-spacing: 1rpx;
-}
-
-.pt-txt {
-  font-size: $text-t5;
-  color: $color-ink-primary;
-  letter-spacing: 1rpx;
-}
-
+/* 装裱画框：整洁高级，零杂乱悬浮条 */
 .artwork-mat {
-  padding: 16rpx;
-  background-color: $color-surface;
+  padding: 16rpx 16rpx 20rpx;
+  background-color: #FFFDF8;
   border: 1px solid $color-border;
   border-radius: $radius-md;
   box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
 }
 
 .artwork-window {
@@ -129,7 +64,7 @@
   z-index: 25;
   padding: 14rpx 24rpx;
   border-radius: $radius-xs;
-  background-color: rgba(252, 250, 242, 0.94);
+  background-color: rgba(252, 250, 242, 0.95);
   border: 1px solid $color-border;
   text-align: center;
 }
@@ -137,6 +72,38 @@
 .whisper-txt {
   font-size: $text-t5;
   color: $color-ink-primary;
+}
+
+.mat-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8rpx;
+}
+
+.mat-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.mat-title {
+  font-size: $text-t3;
+  font-weight: 500;
+  color: $color-ink-primary;
+  letter-spacing: 1rpx;
+}
+
+.mat-sub {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+}
+
+.mat-fortune {
+  font-size: $text-t4;
+  color: $color-crimson;
+  font-weight: 500;
+  padding: 8rpx 4rpx;
 }
 
 .hero-cta {
@@ -147,76 +114,216 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-top: 8rpx;
 }
 
 .sec-label {
-  font-size: $text-t4;
-  color: $color-ink-secondary;
+  font-size: $text-t3;
+  color: $color-ink-primary;
   font-weight: 500;
   letter-spacing: 1rpx;
 }
 
 .sec-more {
-  font-size: $text-t5;
-  color: $color-crimson;
+  font-size: $text-t4;
+  color: $color-ink-muted;
 }
 
-.template-grid {
+/* 四大纸品世界：全统一暖白画卡 + 精致视觉缩影 */
+.world-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20rpx;
 }
 
-.tpl-pocket {
-  padding: 24rpx 22rpx;
-  border-radius: $radius-sm;
-  border: 1px solid rgba(208, 194, 170, 0.65);
+.world-card {
+  background-color: #FFFDF8;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 10rpx;
-  transition: transform 0.14s ease;
+  transition: opacity 0.14s ease;
 
   &:active {
-    transform: scale(0.98);
+    opacity: 0.86;
   }
 }
 
-.tpl-top {
+.world-art {
+  position: relative;
+  width: 100%;
+  height: 210rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  &.is-photo {
+    background-color: #1F2C33;
+  }
+
+  &.is-capsule {
+    background-color: #F4EFE4;
+  }
+
+  &.is-envelope {
+    background-color: #F4EFE4;
+  }
+
+  &.is-book {
+    background-color: #F4EFE4;
+  }
+}
+
+.art-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.art-lantern-float {
+  position: relative;
+  z-index: 2;
+  width: 84rpx;
+  height: 138rpx;
+  filter: drop-shadow(0 6rpx 12rpx rgba(20, 12, 10, 0.32));
+}
+
+/* 缩影 2：苍绿漆木胶囊匣 */
+.mini-box {
+  width: 168rpx;
+  height: 126rpx;
+  border-radius: 8rpx;
+  background-color: $color-pine;
+  padding: 12rpx;
+  box-shadow: 0 10rpx 22rpx rgba(34, 62, 54, 0.2);
+}
+
+.mini-box-rule {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(218, 164, 90, 0.65);
+  border-radius: 4rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-wax {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background-color: $color-crimson;
+  border: 1.5rpx solid rgba(252, 250, 242, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-wax-t {
+  font-size: 22rpx;
+  color: $color-paper;
+  font-weight: 500;
+}
+
+/* 缩影 3：牛皮纸外封 + 古金内衬信封 */
+.mini-env {
+  position: relative;
+  width: 176rpx;
+  height: 120rpx;
+  border-radius: 6rpx;
+  background-color: $color-kraft;
+  border: 1px solid rgba(180, 148, 108, 0.55);
+  box-shadow: 0 10rpx 22rpx rgba(77, 64, 48, 0.14);
+  overflow: hidden;
+}
+
+.mini-env-gold {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44rpx;
+  background: linear-gradient(180deg, rgba(218, 164, 90, 0.72) 0%, rgba(218, 164, 90, 0.18) 100%);
+  border-bottom: 1px solid rgba(218, 164, 90, 0.55);
+}
+
+.mini-env-card {
+  position: absolute;
+  top: 16rpx;
+  left: 20rpx;
+  right: 20rpx;
+  height: 62rpx;
+  background-color: $color-paper;
+  border: 1px solid $color-border;
+  border-radius: 3rpx;
+}
+
+.mini-env-seal {
+  position: absolute;
+  left: 50%;
+  top: 58rpx;
+  transform: translateX(-50%);
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  background-color: $color-crimson;
+  border: 2rpx solid rgba(252, 250, 242, 0.5);
+}
+
+/* 缩影 4：宣纸线装手账册 */
+.mini-folio {
+  position: relative;
+  width: 144rpx;
+  height: 152rpx;
+  border-radius: 4rpx 8rpx 8rpx 4rpx;
+  background-color: #FFFDF8;
+  border: 1px solid $color-border;
+  box-shadow: 6rpx 10rpx 22rpx rgba(55, 60, 56, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 16rpx;
+}
+
+.mini-folio-spine {
+  position: absolute;
+  left: 18rpx;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: $color-gold;
+}
+
+.mini-folio-stamp {
+  width: 68rpx;
+  height: 112rpx;
+}
+
+.world-foot {
+  padding: 18rpx 20rpx 20rpx;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.tpl-code {
-  font-size: $text-t4;
+.world-title {
+  font-size: $text-t3;
   font-weight: 500;
-  letter-spacing: 2rpx;
-}
-
-.tpl-icon {
-  width: 36rpx;
-  height: 36rpx;
-}
-
-.tpl-name {
-  font-family: $font-serif;
-  font-size: $text-t2;
-  font-weight: 400;
   color: $color-ink-primary;
-  letter-spacing: 2rpx;
-  margin-top: 4rpx;
 }
 
-.tpl-desc {
-  font-size: $text-t5;
-  color: $color-ink-secondary;
-  line-height: 1.55;
+.world-tag {
+  font-size: 20rpx;
+  color: $color-ink-muted;
 }
 
 .recent-section {
   display: flex;
   flex-direction: column;
-  gap: 14rpx;
+  gap: 12rpx;
 }
 
 .recent-list {
@@ -226,23 +333,14 @@
 .recent-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16rpx;
   padding: 22rpx 4rpx;
-  border-bottom: 1px dashed $color-border;
-}
-
-.recent-tag {
-  font-size: 20rpx;
-  color: $color-crimson;
-  background-color: $color-gold-wash;
-  padding: 4rpx 12rpx;
-  border-radius: $radius-xs;
-  flex-shrink: 0;
+  border-bottom: 1px solid $color-divider;
 }
 
 .recent-title {
   flex: 1;
-  font-family: $font-serif;
   font-size: $text-t3;
   color: $color-ink-primary;
   white-space: nowrap;

@@ -4,11 +4,15 @@ import { getTemplateMeta, getThemeById, TEMPLATE_CATALOG } from '../../themes/re
 import type { SceneMode, TemplateMeta, TemplateType, ThemeStyleVariant } from '../../types/domain';
 import { triggerHaptic } from '../../utils/haptics';
 
+type StudioTab = 'style' | 'plaque' | 'custom';
+
 Page({
   data: {
     templates: TEMPLATE_CATALOG as TemplateMeta[],
     templateType: 'ornament_stage' as TemplateType,
+    templateName: '节日装饰',
     themeId: 'lantern_courtyard_2027',
+    activeTab: 'style' as StudioTab,
     mode: 'personal' as SceneMode,
     title: '我的新春灯院',
     plaque: '灯火可亲',
@@ -19,7 +23,7 @@ Page({
     unlockLabels: UNLOCK_TIME_PRESETS.map((p) => p.label),
     unlockPresetIndex: 0,
     withStarterDemo: true,
-    ctaLabel: '创建并进入',
+    ctaLabel: '就选这幅 · 点亮小院',
   },
 
   onLoad(options: Record<string, string | undefined>) {
@@ -42,9 +46,17 @@ Page({
       inkHex: '#373C38',
     };
     const isImmediateDefault = templateType === 'greeting_card';
+    const ctaMap: Record<TemplateType, string> = {
+      ornament_stage: '就选这幅 · 点亮小院',
+      time_capsule: '封存这枚时光胶囊',
+      greeting_card: '装入这封手写信笺',
+      co_memory_book: '装订这本共同纪念册',
+    };
     this.setData({
       templateType,
+      templateName: tpl.name,
       themeId: theme.id,
+      activeTab: 'style',
       mode: modeOverride || tpl.defaultMode,
       title: `我的${theme.title}`,
       plaque: theme.defaultPlaque,
@@ -53,8 +65,13 @@ Page({
       currentVariant: firstVar,
       plaques: theme.plaques,
       unlockPresetIndex: isImmediateDefault ? UNLOCK_TIME_PRESETS.length - 1 : 0,
-      ctaLabel: templateType === 'ornament_stage' ? '布置并进入小院' : `创建${tpl.name}`,
+      ctaLabel: ctaMap[templateType] || '立即开启',
     });
+  },
+
+  onSwitchTab(e: WechatMiniprogram.TouchEvent) {
+    const tab = (e.currentTarget.dataset.tab as StudioTab) || 'style';
+    this.setData({ activeTab: tab });
   },
 
   onPickTemplate(e: WechatMiniprogram.TouchEvent) {
@@ -68,8 +85,7 @@ Page({
   onPickMode(e: WechatMiniprogram.TouchEvent) {
     const mode = (e.currentTarget.dataset.mode as SceneMode) || 'personal';
     const theme = getThemeById(this.data.themeId);
-    const nextTitle =
-      mode === 'group' ? `我们的${theme.title}` : `我的${theme.title}`;
+    const nextTitle = mode === 'group' ? `我们的${theme.title}` : `我的${theme.title}`;
     this.setData({ mode, title: nextTitle });
   },
 

@@ -1,5 +1,5 @@
 <view class="home-page safe-bottom">
-  <!-- 顶部极简宣纸导航栏（仅 1px 细线与克制文字） -->
+  <!-- 顶部克制宣纸导航 -->
   <nav-bar theme="paper" fixed="{{true}}" placeholder="{{true}}">
     <view slot="left" class="nav-brand">
       <text class="brand-mark">岁时手账</text>
@@ -10,32 +10,13 @@
   </nav-bar>
 
   <view class="editorial-body">
-    <!-- 刊头：极简常规宋体 + 除夕节气倒计时 -->
-    <view class="masthead">
-      <text class="masthead-eyebrow">SEASONAL KEEPSAKE · 2027 丁未</text>
-      <text class="masthead-title">一 院 暖 灯</text>
-      <text class="masthead-date">{{countdownText}}</text>
-    </view>
-
-    <!-- Miu Miu 01/02 手账编号微标签（换画卷 / 求新年签） -->
-    <view class="pocket-tabs">
-      <view class="pocket-tab is-active" bindtap="onCycleDemoSkin">
-        <text class="pt-num">01</text>
-        <text class="pt-txt">{{demoSkinLabel}}</text>
-      </view>
-      <view class="pocket-tab" bindtap="onOpenFortune">
-        <text class="pt-num">02</text>
-        <text class="pt-txt">求支新年签</text>
-      </view>
-    </view>
-
-    <!-- 装裱级当季主推画框（1px 宣纸装裱框 + 真 HD 月洞门） -->
+    <!-- 当季主推：高清月洞门画框（直入画卷，绝不堆满小字） -->
     <view class="artwork-mat">
       <view class="artwork-window">
         <courtyard-stage
           skinImage="{{demoSkinImage}}"
           plaque="{{demoPlaque}}"
-          warmOpacity="{{0.38}}"
+          warmOpacity="{{0.36}}"
           contributions="{{demoLanterns}}"
           pageIndex="{{0}}"
           showEmptyHooks="{{false}}"
@@ -49,44 +30,91 @@
           <text class="whisper-txt">{{selectedDemoTip}}</text>
         </view>
       </view>
+
+      <!-- 画框下方安静落款条：左画卷切换，右求签 -->
+      <view class="mat-caption">
+        <view class="mat-left" bindtap="onCycleDemoSkin">
+          <text class="mat-title">一院暖灯 · {{demoSkinLabel}}</text>
+          <text class="mat-sub">{{countdownText}}</text>
+        </view>
+        <text class="mat-fortune" bindtap="onOpenFortune">求新年签 ›</text>
+      </view>
     </view>
 
-    <!-- 当季主推行动按钮（哑光鹅血石红 8rpx 直边封签） -->
+    <!-- 唯一主行动按钮 -->
     <button class="btn-festive-primary hero-cta" bindtap="onPrimaryAction">
       {{hasMyScene ? '进入我的最近作品' : '布置我的新春灯院'}}
     </button>
 
-    <view class="hairline-rule"></view>
-
-    <!-- 四大首发互动模板编号口袋（01 节日装饰 / 02 时光胶囊 / 03 祝福信笺 / 04 共同纪念册） -->
+    <!-- 四种纸品世界：全统一暖白装裱 + 真实视觉物件缩影（零杂乱色块与说明书废话） -->
     <view class="section-head">
-      <text class="sec-label">选择一种心意容器</text>
+      <text class="sec-label">四季纸品世界</text>
       <text class="sec-more" bindtap="onGoTheme">全部主题 ›</text>
     </view>
 
-    <view class="template-grid">
-      <view
-        wx:for="{{templates}}"
-        wx:key="type"
-        class="tpl-pocket"
-        style="background-color: {{item.paperTintHex}};"
-        data-type="{{item.type}}"
-        bindtap="onPickTemplate"
-      >
-        <view class="tpl-top">
-          <text class="tpl-code" style="color: {{item.accentHex}};">{{item.code}}</text>
-          <image class="tpl-icon" src="{{item.icon}}" mode="aspectFit" />
+    <view class="world-grid">
+      <!-- 01 节日装饰：真实 HD 月洞门 + 花灯缩影 -->
+      <view class="world-card" data-type="ornament_stage" bindtap="onPickTemplate">
+        <view class="world-art is-photo">
+          <image class="art-cover" src="/assets/scenes/scene_plum_courtyard.jpg" mode="aspectFill" />
+          <image class="art-lantern-float" src="/assets/lanterns/lantern_palace.png" mode="aspectFit" />
         </view>
-        <text class="tpl-name">{{item.name}}</text>
-        <text class="tpl-desc">{{item.tagline}}</text>
+        <view class="world-foot">
+          <text class="world-title">一院暖灯</text>
+          <text class="world-tag">共挂花灯</text>
+        </view>
+      </view>
+
+      <!-- 02 时光胶囊：苍绿漆木匣 + 朱砂火漆圆章 -->
+      <view class="world-card" data-type="time_capsule" bindtap="onPickTemplate">
+        <view class="world-art is-capsule">
+          <view class="mini-box">
+            <view class="mini-box-rule">
+              <view class="mini-wax"><text class="mini-wax-t">封</text></view>
+            </view>
+          </view>
+        </view>
+        <view class="world-foot">
+          <text class="world-title">时光胶囊</text>
+          <text class="world-tag">寄给未来</text>
+        </view>
+      </view>
+
+      <!-- 03 手写信笺：鳥の子牛皮信封 + 古金折口 + 火漆 -->
+      <view class="world-card" data-type="greeting_card" bindtap="onPickTemplate">
+        <view class="world-art is-envelope">
+          <view class="mini-env">
+            <view class="mini-env-gold"></view>
+            <view class="mini-env-card"></view>
+            <view class="mini-env-seal"></view>
+          </view>
+        </view>
+        <view class="world-foot">
+          <text class="world-title">手写信笺</text>
+          <text class="world-tag">火漆封缄</text>
+        </view>
+      </view>
+
+      <!-- 04 共同纪念册：宣纸线装手账 + 实绘醒狮印记 -->
+      <view class="world-card" data-type="co_memory_book" bindtap="onPickTemplate">
+        <view class="world-art is-book">
+          <view class="mini-folio">
+            <view class="mini-folio-spine"></view>
+            <image class="mini-folio-stamp" src="/assets/lanterns/lantern_lion.png" mode="aspectFit" />
+          </view>
+        </view>
+        <view class="world-foot">
+          <text class="world-title">共同纪念册</text>
+          <text class="world-tag">多人共写</text>
+        </view>
       </view>
     </view>
 
-    <!-- 我的最近作品（仅当已创建作品时呈现，1px 虚线撕纸口袋） -->
+    <!-- 我的最近作品（仅已建作品时出现，极简 1px 行） -->
     <view wx:if="{{recentWorks.length > 0}}" class="recent-section">
       <view class="section-head">
-        <text class="sec-label">我的最近作品</text>
-        <text class="sec-more" bindtap="onGoKeepsakes">全部管理 ›</text>
+        <text class="sec-label">我的作品</text>
+        <text class="sec-more" bindtap="onGoKeepsakes">全部 ›</text>
       </view>
       <view class="recent-list">
         <view
@@ -96,9 +124,8 @@
           data-id="{{item.id}}"
           bindtap="onOpenRecentWork"
         >
-          <text class="recent-tag">{{item.templateName}}</text>
           <text class="recent-title">{{item.title}}</text>
-          <text class="recent-count">{{item.countText}} ›</text>
+          <text class="recent-count">{{item.templateName}} · {{item.countText}} ›</text>
         </view>
       </view>
     </view>

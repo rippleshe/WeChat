@@ -1,24 +1,23 @@
-<view class="setup-page safe-bottom">
-  <nav-bar title="布置新作品" theme="paper" showBack="{{true}}" fixed="{{true}}" placeholder="{{true}}" />
+<view class="studio-page">
+  <nav-bar title="{{templateName}}" theme="paper" showBack="{{true}}" fixed="{{true}}" placeholder="{{true}}" />
 
-  <view class="setup-body">
-    <!-- 01-04 四大模板顶部切换条 -->
-    <view class="tpl-bar">
+  <!-- 上半 58%：大画幅沉浸实时预览舞台（所见即所得，告别填报表！） -->
+  <view class="live-canvas">
+    <!-- 顶部极简 4 模板轻切换文本条 -->
+    <view class="tpl-switcher">
       <view
         wx:for="{{templates}}"
         wx:key="type"
-        class="tpl-tab {{templateType === item.type ? 'is-active' : ''}}"
+        class="ts-item {{templateType === item.type ? 'is-active' : ''}}"
         data-type="{{item.type}}"
         bindtap="onPickTemplate"
-      >
-        <text class="tb-code">{{item.code}}</text>
-        <text class="tb-name">{{item.name}}</text>
-      </view>
+      >{{item.shortName}}</view>
     </view>
 
-    <!-- 实时装裱预览区（根据模板呈现月洞门画卷 / 牛皮匣 / 信封 / 纪念册） -->
-    <view class="preview-mat">
-      <view wx:if="{{templateType === 'ornament_stage' && currentVariant && currentVariant.image}}" class="preview-stage">
+    <!-- 实时物件大预览 -->
+    <view class="showcase-center">
+      <!-- 01 月洞门实景画卷 -->
+      <view wx:if="{{templateType === 'ornament_stage' && currentVariant && currentVariant.image}}" class="big-courtyard">
         <courtyard-stage
           skinImage="{{currentVariant.image}}"
           plaque="{{plaque}}"
@@ -30,54 +29,85 @@
           enableFireworks="{{true}}"
         />
       </view>
+
+      <!-- 02 时光胶囊大封存匣 -->
       <view
-        wx:else
-        class="preview-paper-box"
+        wx:elif="{{templateType === 'time_capsule'}}"
+        class="big-object is-capsule"
         style="background-color: {{currentVariant ? currentVariant.surfaceHex : '#DAC9A6'}}; color: {{currentVariant ? currentVariant.inkHex : '#373C38'}};"
       >
-        <view class="ppb-inner" style="border-color: {{currentVariant ? currentVariant.accentHex : '#AB372F'}};">
-          <text class="ppb-plaque">{{plaque}}</text>
-          <text class="ppb-title">{{title}}</text>
-          <text class="ppb-sub">{{currentVariant ? currentVariant.label : ''}}</text>
+        <view class="obj-inner" style="border-color: {{currentVariant ? currentVariant.accentHex : '#AB372F'}};">
+          <text class="obj-plaque">{{plaque}}</text>
+          <text class="obj-title">{{title}}</text>
+          <view class="obj-wax" style="background-color: {{currentVariant ? currentVariant.accentHex : '#AB372F'}};">
+            <text class="obj-wax-char">封</text>
+          </view>
+          <text class="obj-sub">{{currentVariant ? currentVariant.label : ''}}</text>
+        </view>
+      </view>
+
+      <!-- 03 实体牛皮信封 + 古金内衬 -->
+      <view
+        wx:elif="{{templateType === 'greeting_card'}}"
+        class="big-object is-envelope"
+        style="background-color: {{currentVariant ? currentVariant.surfaceHex : '#DAC9A6'}};"
+      >
+        <view class="env-gold-liner"></view>
+        <view class="env-inner-card">
+          <text class="env-plaque">{{plaque}}</text>
+          <text class="env-title">{{title}}</text>
+        </view>
+        <view class="env-wax" style="background-color: {{currentVariant ? currentVariant.accentHex : '#AB372F'}};">
+          <text class="obj-wax-char">缄</text>
+        </view>
+      </view>
+
+      <!-- 04 宣纸线装共同纪念册 -->
+      <view
+        wx:else
+        class="big-object is-folio"
+        style="background-color: {{currentVariant ? currentVariant.surfaceHex : '#FCFAF2'}}; color: {{currentVariant ? currentVariant.inkHex : '#373C38'}};"
+      >
+        <view class="folio-spine"></view>
+        <view class="folio-content">
+          <text class="obj-plaque">{{plaque}}</text>
+          <text class="obj-title">{{title}}</text>
+          <image class="folio-stamp" src="/assets/lanterns/lantern_lion.png" mode="aspectFit" />
+          <text class="obj-sub">{{currentVariant ? currentVariant.label : ''}}</text>
         </view>
       </view>
     </view>
+  </view>
 
-    <!-- 个人 vs 多人共创 -->
-    <view class="mode-switch">
-      <view class="mode-pill {{mode === 'personal' ? 'is-active' : ''}}" data-mode="personal" bindtap="onPickMode">个人收藏</view>
-      <view class="mode-pill {{mode === 'group' ? 'is-active' : ''}}" data-mode="group" bindtap="onPickMode">多人共创</view>
+  <!-- 下半紧凑工作台抽屉：仅 3 个轻标签（样式 / 题记 / 定制），绝不平铺表单！ -->
+  <view class="studio-tray safe-bottom">
+    <view class="tray-tabs">
+      <view class="tray-tab {{activeTab === 'style' ? 'is-active' : ''}}" data-tab="style" bindtap="onSwitchTab">画卷样式</view>
+      <view class="tray-tab {{activeTab === 'plaque' ? 'is-active' : ''}}" data-tab="plaque" bindtap="onSwitchTab">题记横批</view>
+      <view class="tray-tab {{activeTab === 'custom' ? 'is-active' : ''}}" data-tab="custom" bindtap="onSwitchTab">名称与时刻</view>
     </view>
 
-    <!-- 作品名称 -->
-    <view class="field-block">
-      <text class="field-label">作品名称</text>
-      <input class="name-input" maxlength="16" value="{{title}}" placeholder="给这份心意起个名字" bindinput="onTitleInput" />
-    </view>
-
-    <!-- 纸品画卷 / 材质选择 -->
-    <view class="field-block">
-      <text class="field-label">{{templateType === 'ornament_stage' ? '真 3x 高清画卷' : '纸张与外封材质'}}</text>
-      <view class="variant-grid">
+    <!-- Tab 1: 视觉样式直接点选 -->
+    <view wx:if="{{activeTab === 'style'}}" class="tray-panel">
+      <view class="style-row">
         <view
           wx:for="{{variants}}"
           wx:key="id"
-          class="variant-card {{variantId === item.id ? 'is-active' : ''}}"
+          class="style-item {{variantId === item.id ? 'is-active' : ''}}"
           data-id="{{item.id}}"
           bindtap="onPickVariant"
         >
-          <image wx:if="{{item.image}}" class="var-thumb" src="{{item.image}}" mode="aspectFill" />
-          <view wx:else class="var-swatch" style="background-color: {{item.surfaceHex}};">
-            <view class="var-accent" style="background-color: {{item.accentHex}};"></view>
+          <image wx:if="{{item.image}}" class="style-img" src="{{item.image}}" mode="aspectFill" />
+          <view wx:else class="style-swatch" style="background-color: {{item.surfaceHex}};">
+            <view class="sw-dot" style="background-color: {{item.accentHex}};"></view>
           </view>
-          <text class="var-name">{{item.label}}</text>
+          <text class="style-label">{{item.label}}</text>
         </view>
       </view>
     </view>
 
-    <!-- 题记 / 门楣横批 -->
-    <view class="field-block">
-      <text class="field-label">{{templateType === 'ornament_stage' ? '门楣横批' : '封签题记'}}</text>
+    <!-- Tab 2: 诗意题记 1 秒点选 -->
+    <view wx:elif="{{activeTab === 'plaque'}}" class="tray-panel">
       <view class="plaque-grid">
         <view
           wx:for="{{plaques}}"
@@ -89,24 +119,33 @@
       </view>
     </view>
 
-    <!-- 启封时刻 -->
-    <picker mode="selector" range="{{unlockLabels}}" value="{{unlockPresetIndex}}" bindchange="onPickUnlockTime">
-      <view class="time-row">
-        <text class="time-label">启封时刻</text>
-        <text class="time-value">{{unlockLabels[unlockPresetIndex]}} ›</text>
+    <!-- Tab 3: 可选精细定制（收纳于此，默认不打扰视觉挑选） -->
+    <view wx:else class="tray-panel is-custom">
+      <view class="custom-line">
+        <text class="cl-k">名称</text>
+        <input class="cl-input" maxlength="16" value="{{title}}" placeholder="输入作品名" bindinput="onTitleInput" />
       </view>
-    </picker>
-
-    <!-- 示范内容开关 -->
-    <view class="seed-row">
-      <text class="seed-title">附带体验示范内容</text>
-      <switch checked="{{withStarterDemo}}" color="#AB372F" bindchange="onToggleSeed" />
+      <view class="custom-line">
+        <text class="cl-k">模式</text>
+        <view class="cl-pills">
+          <text class="cl-pill {{mode === 'personal' ? 'is-on' : ''}}" data-mode="personal" bindtap="onPickMode">个人</text>
+          <text class="cl-pill {{mode === 'group' ? 'is-on' : ''}}" data-mode="group" bindtap="onPickMode">多人共创</text>
+        </view>
+      </view>
+      <picker mode="selector" range="{{unlockLabels}}" value="{{unlockPresetIndex}}" bindchange="onPickUnlockTime">
+        <view class="custom-line">
+          <text class="cl-k">启封</text>
+          <text class="cl-val">{{unlockLabels[unlockPresetIndex]}} ›</text>
+        </view>
+      </picker>
     </view>
 
-    <!-- 底部操作 -->
-    <view class="action-bar">
-      <button class="btn-paper-outline rand-btn" bindtap="onRandomize">换一组</button>
-      <button class="{{templateType === 'time_capsule' || templateType === 'co_memory_book' ? 'btn-pine-primary' : 'btn-festive-primary'}} confirm-btn" bindtap="onConfirmCreate">{{ctaLabel}}</button>
+    <view class="tray-actions">
+      <button class="btn-paper-outline rand-btn" bindtap="onRandomize">换个灵感</button>
+      <button
+        class="{{templateType === 'time_capsule' || templateType === 'co_memory_book' ? 'btn-pine-primary' : 'btn-festive-primary'}} confirm-btn"
+        bindtap="onConfirmCreate"
+      >{{ctaLabel}}</button>
     </view>
   </view>
 </view>

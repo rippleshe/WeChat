@@ -125,15 +125,16 @@
 
 .slot-item.is-filled {
   transform-origin: 50% 0%;
-  animation: lanternSway 4.8s ease-in-out infinite;
+  animation: lanternSway 6.2s ease-in-out infinite;
 }
 
 .is-static .slot-item.is-filled {
   animation: none;
 }
 
-.slot-item.is-selected .lantern-body {
-  transform: scale(1.1);
+/* 选中时不缩放弹跳（避免晃动感），仅轻微点亮灯芯暖晕 */
+.slot-item.is-selected .lantern-glow {
+  opacity: 1;
 }
 
 .slot-item.is-burst .lantern-glow {
@@ -267,8 +268,8 @@
 }
 
 @keyframes lanternSway {
-  0%, 100% { transform: translate(-50%, -18%) rotate(-2.2deg); }
-  50% { transform: translate(-50%, -18%) rotate(2.2deg); }
+  0%, 100% { transform: translate(-50%, -18%) rotate(-1.1deg); }
+  50% { transform: translate(-50%, -18%) rotate(1.1deg); }
 }
 
 @keyframes hookPulse {
