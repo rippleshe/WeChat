@@ -20,10 +20,8 @@ scroll-view {
   box-sizing: border-box;
 }
 
-/* 彻底清除微信 button:not([size='mini']) 默认的 184px 宽度、居中外边距与粗体干扰 */
-button,
-button:not([size='mini']) {
-  width: auto;
+/* 清除微信原生 button 默认边框、背景与粗体（保持 (0,0,1) 低优先级，绝不覆盖任意页面 .class 样式） */
+button {
   min-height: 0;
   margin: 0;
   padding: 0;
@@ -36,6 +34,13 @@ button:not([size='mini']) {
   &::after {
     border: none;
   }
+}
+
+/* 仅用高优先级清掉微信 UA 在 button:not([size='mini']) 上强加的 184px 宽度与左右居中 */
+button:not([size='mini']) {
+  width: auto;
+  margin-left: 0;
+  margin-right: 0;
 }
 
 button.btn-festive-primary,
