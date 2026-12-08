@@ -20,7 +20,7 @@ Component({
     visible: { type: Boolean, value: false },
     title: { type: String, value: '我的新春灯院' },
     plaque: { type: String, value: '灯火可亲' },
-    skinImage: { type: String, value: '/assets/scenes/scene_plum_courtyard.png' },
+    skinImage: { type: String, value: '/assets/scenes/scene_plum_courtyard.jpg' },
     contributions: { type: Array, value: [] },
     pageIndex: { type: Number, value: 0 },
     lanternCount: { type: Number, value: 0 },
@@ -127,38 +127,47 @@ Component({
             if (!slot || !img) return;
             const cx = padX + (slot.x / 100) * sceneW;
             const cy = padTop + (slot.y / 100) * sceneH;
-            const lw = Math.round(44 * slot.scale);
-            const lh = Math.round(54 * slot.scale);
+            const size = Math.round(52 * slot.scale);
 
             // Soft amber lantern glow
-            const lg = ctx.createRadialGradient(cx, cy + lh * 0.3, 2, cx, cy + lh * 0.3, lw * 0.72);
+            const lg = ctx.createRadialGradient(cx, cy + size * 0.34, 2, cx, cy + size * 0.34, size * 0.68);
             lg.addColorStop(0, 'rgba(245, 194, 91, 0.55)');
             lg.addColorStop(1, 'rgba(245, 194, 91, 0)');
             ctx.fillStyle = lg;
             ctx.beginPath();
-            ctx.arc(cx, cy + lh * 0.3, lw * 0.72, 0, Math.PI * 2);
+            ctx.arc(cx, cy + size * 0.34, size * 0.68, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.drawImage(img, cx - lw / 2, cy - lh * 0.16, lw, lh);
+            ctx.drawImage(img, cx - size / 2, cy - size * 0.16, size, size);
             const diyImg = customDrawImgs[idx];
             if (diyImg) {
-              ctx.drawImage(diyImg, cx - lw * 0.22, cy + lh * 0.14, lw * 0.44, lh * 0.34);
+              ctx.drawImage(diyImg, cx - size * 0.22, cy + size * 0.14, size * 0.44, size * 0.36);
             }
           });
 
-          // 5. Plaque & Title inside top of scene
-          ctx.fillStyle = '#FFFBF3';
-          ctx.font = '700 18px serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(this.data.title, w / 2, padTop + 34);
+          // 5. Plaque & Title inside top of scene (crimson-lacquer pill for Moon-Gate readability)
+          const pillW = Math.min(sceneW - 28, 224);
+          const pillH = 44;
+          const pillX = (w - pillW) / 2;
+          const pillY = padTop + 14;
+          ctx.fillStyle = 'rgba(94, 20, 22, 0.88)';
+          ctx.fillRect(pillX, pillY, pillW, pillH);
+          ctx.strokeStyle = '#F5C25B';
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(pillX, pillY, pillW, pillH);
 
           ctx.fillStyle = '#FDE5A8';
-          ctx.font = '500 11px sans-serif';
-          ctx.fillText(`${this.data.atmosphereTitle} · 已亮 ${this.data.lanternCount} 盏花灯`, w / 2, padTop + 54);
+          ctx.font = '700 16px serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(this.data.title, w / 2, pillY + 20);
+
+          ctx.fillStyle = '#FFFBF3';
+          ctx.font = '500 10px sans-serif';
+          ctx.fillText(`${this.data.atmosphereTitle} · 已亮 ${this.data.lanternCount} 盏花灯`, w / 2, pillY + 36);
 
           const pw = 92;
           const ph = 24;
-          const py = padTop + sceneH * 0.25;
+          const py = padTop + sceneH * 0.23;
           ctx.fillStyle = '#9E231D';
           ctx.fillRect((w - pw) / 2, py, pw, ph);
           ctx.strokeStyle = '#F5C25B';

@@ -17,7 +17,7 @@ Page({
     sceneId: '',
     inviteRevoked: false,
     scene: null as SceneRecord | null,
-    skinImage: '/assets/scenes/scene_plum_courtyard.png',
+    skinImage: '/assets/scenes/scene_plum_courtyard.jpg',
     atmosphere: {
       level: 0,
       title: '初暮微光',

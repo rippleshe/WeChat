@@ -151,9 +151,10 @@
       </view>
     </view>
 
-    <!-- 页脚隐私与纯净声明 -->
+    <!-- 页脚品牌徽章与纯净声明 -->
     <view class="about-footer">
-      <text class="about-line">一院暖灯 · 零第三方广告 · 非金融纯心意交互</text>
+      <image class="brand-seal" src="/assets/brand/logo.png" mode="aspectFill" />
+      <text class="about-line">岁时暖灯 · 零第三方广告 · 非金融纯心意交互</text>
       <text class="about-sub">正式接入微信云开发后，所有正文与媒体均经微信官方安全接口审核，仅在约定时刻向授权对象解封。</text>
     </view>
   </view>

@@ -8,7 +8,7 @@ const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 let missing = 0;
 let assetBytes = 0;
 
-for (const group of ['lanterns', 'scenes', 'icons']) {
+for (const group of ['lanterns', 'scenes', 'icons', 'share', 'brand']) {
   for (const item of manifest[group] || []) {
     const full = path.join(ROOT, item.export);
     if (!fs.existsSync(full)) {

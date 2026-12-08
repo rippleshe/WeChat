@@ -15,3 +15,8 @@ private.*.key
 .DS_Store
 Thumbs.db
 *.log
+
+# Heavy unpacked raw art boards (kept locally, optimized runtime assets live in miniprogram/assets/)
+festival-studio/design/kit-unpacked/
+festival-studio/design/incoming/reference/
+*.zip

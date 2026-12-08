@@ -44,11 +44,15 @@
 
 .hero-title {
   font-family: $font-serif;
-  font-size: $text-t1;
+  font-size: $text-t2;
   font-weight: 700;
-  color: $color-surface;
+  color: $color-gold-soft;
   letter-spacing: 4rpx;
-  text-shadow: 0 4rpx 18rpx rgba(36, 13, 18, 0.55);
+  padding: 10rpx 34rpx;
+  border-radius: $radius-pill;
+  background-color: rgba(94, 20, 22, 0.86);
+  border: 2rpx solid rgba(245, 194, 91, 0.68);
+  box-shadow: 0 8rpx 22rpx rgba(36, 13, 18, 0.34);
 }
 
 .countdown-pill {

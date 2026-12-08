@@ -33,8 +33,8 @@ export const COURTYARD_SKINS: CourtyardSkin[] = [
   {
     id: 'scene_plum_courtyard',
     label: '朱檐雪梅院',
-    subtitle: '红梅覆雪，故宫朱檐暖光',
-    image: '/assets/scenes/scene_plum_courtyard.png',
+    subtitle: '红梅覆雪，故宫朱檐月门暖光',
+    image: '/assets/scenes/scene_plum_courtyard.jpg',
     accentHex: '#C8362B',
     skyTopHex: '#240D12',
     warmOverlayRgb: '245, 194, 91',
@@ -42,8 +42,8 @@ export const COURTYARD_SKINS: CourtyardSkin[] = [
   {
     id: 'scene_warm_corridor',
     label: '宫墙暖灯廊',
-    subtitle: '朱墙琥珀灯影，岁岁长安',
-    image: '/assets/scenes/scene_warm_corridor.png',
+    subtitle: '朱墙琥珀灯影，雪夜长廊长安',
+    image: '/assets/scenes/scene_warm_corridor.jpg',
     accentHex: '#D64830',
     skyTopHex: '#2D110F',
     warmOverlayRgb: '253, 212, 134',
@@ -51,8 +51,8 @@ export const COURTYARD_SKINS: CourtyardSkin[] = [
   {
     id: 'scene_moon_river',
     label: '月夜放河灯',
-    subtitle: '绛紫上元夜，流光映月',
-    image: '/assets/scenes/scene_moon_river.png',
+    subtitle: '荷灯映月桥，上元烟火流光',
+    image: '/assets/scenes/scene_moon_river.jpg',
     accentHex: '#B83D52',
     skyTopHex: '#1A1328',
     warmOverlayRgb: '245, 180, 108',
@@ -60,8 +60,8 @@ export const COURTYARD_SKINS: CourtyardSkin[] = [
   {
     id: 'scene_reunion_eaves',
     label: '青瓦团圆窗',
-    subtitle: '松柏青瓦，守岁灯火可亲',
-    image: '/assets/scenes/scene_reunion_eaves.png',
+    subtitle: '雪松暖窗影，守岁灯火可亲',
+    image: '/assets/scenes/scene_reunion_eaves.jpg',
     accentHex: '#C8362B',
     skyTopHex: '#13221E',
     warmOverlayRgb: '246, 200, 110',
@@ -74,26 +74,27 @@ export const LANTERN_ASSETS: LanternAsset[] = [
   { id: 'lantern_persimmon', label: '暖橘柿子灯', category: 'festive', blessing: '柿柿如意，好柿连连', image: '/assets/lanterns/lantern_persimmon.png' },
   { id: 'lantern_tanghulu', label: '冰糖葫芦灯', category: 'festive', blessing: '酸甜顺遂，红红火火', image: '/assets/lanterns/lantern_tanghulu.png' },
   { id: 'lantern_palace', label: '腊梅六角宫灯', category: 'festive', blessing: '灯火可亲，长乐未央', image: '/assets/lanterns/lantern_palace.png' },
-  { id: 'lantern_fu_knot', label: '福字菱花灯', category: 'festive', blessing: '五福临门，岁岁团圆', image: '/assets/lanterns/lantern_fu_knot.png' },
+  { id: 'lantern_double_fish', label: '双鱼莲花灯', category: 'festive', blessing: '连年有余，好事成双', image: '/assets/lanterns/lantern_double_fish.png' },
   { id: 'lantern_hotpot', label: '暖炉小火锅', category: 'vibe', blessing: '热气腾腾，开春约饭', image: '/assets/lanterns/lantern_hotpot.png' },
   { id: 'lantern_koi', label: '摸鱼锦鲤灯', category: 'vibe', blessing: '年年有余，好运连连', image: '/assets/lanterns/lantern_koi.png' },
   { id: 'lantern_teapot', label: '围炉青瓷茶', category: 'vibe', blessing: '围炉煮茶，慢品流年', image: '/assets/lanterns/lantern_teapot.png' },
   { id: 'lantern_ingot', label: '纸折金元宝', category: 'vibe', blessing: '财源广进，暴富暴美', image: '/assets/lanterns/lantern_ingot.png' },
   { id: 'lantern_moon', label: '早睡弯月灯', category: 'vibe', blessing: '好梦安眠，不再熬夜', image: '/assets/lanterns/lantern_moon.png' },
+  { id: 'lantern_rabbit_moon', label: '玉兔抱月灯', category: 'vibe', blessing: '温柔相伴，好梦长明', image: '/assets/lanterns/lantern_rabbit_moon.png' },
   { id: 'lantern_diy', label: '素宣手绘灯', category: 'diy', blessing: '亲手落墨，独一无二', image: '/assets/lanterns/lantern_diy.png' },
 ];
 
-/** 单幕 9 个均衡挂灯槽位（归一化坐标 %，对齐三层梅枝） */
+/** 单幕 9 个均衡挂灯槽位（归一化坐标 %，精准落在月洞门内景） */
 export const COURTYARD_SLOTS: SceneSlot[] = [
-  { slotIndex: 0, x: 22, y: 40, scale: 0.94, swayDelayMs: 0 },
-  { slotIndex: 1, x: 50, y: 39, scale: 1.0, swayDelayMs: 650 },
-  { slotIndex: 2, x: 78, y: 40, scale: 0.94, swayDelayMs: 1200 },
-  { slotIndex: 3, x: 26, y: 56, scale: 0.98, swayDelayMs: 400 },
-  { slotIndex: 4, x: 54, y: 57, scale: 1.02, swayDelayMs: 950 },
-  { slotIndex: 5, x: 80, y: 55, scale: 0.94, swayDelayMs: 1500 },
-  { slotIndex: 6, x: 24, y: 71, scale: 0.92, swayDelayMs: 300 },
-  { slotIndex: 7, x: 51, y: 72, scale: 0.96, swayDelayMs: 800 },
-  { slotIndex: 8, x: 77, y: 71, scale: 0.92, swayDelayMs: 1350 },
+  { slotIndex: 0, x: 25, y: 36, scale: 0.96, swayDelayMs: 0 },
+  { slotIndex: 1, x: 50, y: 35, scale: 1.0, swayDelayMs: 650 },
+  { slotIndex: 2, x: 75, y: 36, scale: 0.96, swayDelayMs: 1200 },
+  { slotIndex: 3, x: 26, y: 52, scale: 0.98, swayDelayMs: 400 },
+  { slotIndex: 4, x: 50, y: 51, scale: 1.02, swayDelayMs: 950 },
+  { slotIndex: 5, x: 74, y: 52, scale: 0.98, swayDelayMs: 1500 },
+  { slotIndex: 6, x: 28, y: 68, scale: 0.94, swayDelayMs: 300 },
+  { slotIndex: 7, x: 50, y: 67, scale: 0.98, swayDelayMs: 800 },
+  { slotIndex: 8, x: 72, y: 68, scale: 0.94, swayDelayMs: 1350 },
 ];
 
 export const VOUCHER_PRESETS: VoucherPreset[] = [

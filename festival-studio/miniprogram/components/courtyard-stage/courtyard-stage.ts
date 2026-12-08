@@ -8,7 +8,7 @@ interface RenderedSlot extends SceneSlot {
 
 Component({
   properties: {
-    skinImage: { type: String, value: '/assets/scenes/scene_plum_courtyard.png' },
+    skinImage: { type: String, value: '/assets/scenes/scene_plum_courtyard.jpg' },
     plaque: { type: String, value: '灯火可亲' },
     warmOpacity: { type: Number, value: 0.32 },
     contributions: { type: Array, value: [] },

@@ -1,17 +1,85 @@
 {
-  "version": "0.2.0",
+  "version": "1.0.0",
   "themeId": "lantern_courtyard_2027",
-  "themeName": "一院暖灯（2027 丁未新春·元宵喜庆纸艺版）",
-  "generatedAt": "2026-12-08T09:19:48.454Z",
+  "themeName": "岁时暖灯 · 一院暖灯（2027 丁未新春·月洞门高定纸艺版）",
+  "updatedAt": "2026-12-08T10:37:39.757262+00:00",
+  "brand": [
+    {
+      "id": "app_logo",
+      "label": "小程序折纸暖灯 Logo",
+      "source": "design/incoming/brand/app_logo_master.jpg",
+      "mpUpload512": "design/brand/app_logo_512.png",
+      "mpUpload144": "design/brand/app_logo_144.png",
+      "export": "miniprogram/assets/brand/logo.png",
+      "bytes": 3316,
+      "tier": "hd_master",
+      "status": "ready"
+    }
+  ],
+  "share": [
+    {
+      "id": "share_cover_5x4",
+      "label": "微信转发 5:4 封面图（Canva 精修）",
+      "source": "design/incoming/share/share_cover.jpg",
+      "export": "miniprogram/assets/share/share_cover.jpg",
+      "bytes": 58046,
+      "tier": "hd_master",
+      "status": "ready"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_plum_courtyard",
+      "label": "朱檐雪梅院",
+      "subtitle": "红梅覆雪，故宫朱檐月门暖光",
+      "source": "design/incoming/scenes/scene_plum_courtyard.jpg",
+      "export": "miniprogram/assets/scenes/scene_plum_courtyard.jpg",
+      "bytes": 198637,
+      "tier": "hd_master",
+      "status": "ready"
+    },
+    {
+      "id": "scene_warm_corridor",
+      "label": "宫墙暖灯廊",
+      "subtitle": "朱墙琥珀灯影，雪夜长廊长安",
+      "source": "design/incoming/scenes/scene_warm_corridor.png",
+      "export": "miniprogram/assets/scenes/scene_warm_corridor.jpg",
+      "bytes": 231581,
+      "tier": "hd_master",
+      "status": "ready"
+    },
+    {
+      "id": "scene_moon_river",
+      "label": "月夜放河灯",
+      "subtitle": "荷灯映月桥，上元烟火流光",
+      "source": "design/incoming/scenes/scene_moon_river.png",
+      "export": "miniprogram/assets/scenes/scene_moon_river.jpg",
+      "bytes": 177576,
+      "tier": "concept_upscaled",
+      "note": "来自概念展板高清锐化放大（291x481->750x1240），后续生成 9:16 独立母版可直接热替换",
+      "status": "ready"
+    },
+    {
+      "id": "scene_reunion_eaves",
+      "label": "青瓦团圆窗",
+      "subtitle": "雪松暖窗影，守岁灯火可亲",
+      "source": "design/incoming/scenes/scene_reunion_eaves.png",
+      "export": "miniprogram/assets/scenes/scene_reunion_eaves.jpg",
+      "bytes": 186432,
+      "tier": "concept_upscaled",
+      "note": "来自概念展板高清锐化放大（291x481->750x1240），后续生成 9:16 独立母版可直接热替换",
+      "status": "ready"
+    }
+  ],
   "lanterns": [
     {
       "id": "lantern_lion",
       "label": "醒狮小花灯",
       "category": "festive",
-      "blessing": "瑞狮纳福，岁岁安康",
-      "source": "design/source/lanterns/lantern_lion.svg",
+      "tier": "illustrated_rgba",
+      "source": "design/incoming/lanterns/lantern_lion.png",
       "export": "miniprogram/assets/lanterns/lantern_lion.png",
-      "bytes": 7303,
+      "bytes": 11747,
       "anchor": [
         0.5,
         0.05
@@ -22,10 +90,10 @@
       "id": "lantern_sheep_2027",
       "label": "丁未小羊灯",
       "category": "festive",
-      "blessing": "2027 丁未限定 · 喜气洋洋",
-      "source": "design/source/lanterns/lantern_sheep_2027.svg",
+      "tier": "illustrated_rgba",
+      "source": "design/incoming/lanterns/lantern_sheep_2027.png",
       "export": "miniprogram/assets/lanterns/lantern_sheep_2027.png",
-      "bytes": 8143,
+      "bytes": 10993,
       "anchor": [
         0.5,
         0.05
@@ -36,10 +104,10 @@
       "id": "lantern_persimmon",
       "label": "暖橘柿子灯",
       "category": "festive",
-      "blessing": "柿柿如意，好柿连连",
-      "source": "design/source/lanterns/lantern_persimmon.svg",
+      "tier": "illustrated_rgba",
+      "source": "design/incoming/lanterns/lantern_persimmon.png",
       "export": "miniprogram/assets/lanterns/lantern_persimmon.png",
-      "bytes": 6893,
+      "bytes": 11559,
       "anchor": [
         0.5,
         0.05
@@ -50,10 +118,10 @@
       "id": "lantern_tanghulu",
       "label": "冰糖葫芦灯",
       "category": "festive",
-      "blessing": "酸甜顺遂，红红火火",
-      "source": "design/source/lanterns/lantern_tanghulu.svg",
+      "tier": "illustrated_rgba",
+      "source": "design/incoming/lanterns/lantern_tanghulu.png",
       "export": "miniprogram/assets/lanterns/lantern_tanghulu.png",
-      "bytes": 5661,
+      "bytes": 10790,
       "anchor": [
         0.5,
         0.05
@@ -64,10 +132,10 @@
       "id": "lantern_palace",
       "label": "腊梅六角宫灯",
       "category": "festive",
-      "blessing": "灯火可亲，长乐未央",
-      "source": "design/source/lanterns/lantern_palace.svg",
+      "tier": "hd_master_rgba",
+      "source": "design/incoming/lanterns/lantern_palace.png",
       "export": "miniprogram/assets/lanterns/lantern_palace.png",
-      "bytes": 4869,
+      "bytes": 11460,
       "anchor": [
         0.5,
         0.05
@@ -75,13 +143,13 @@
       "status": "ready"
     },
     {
-      "id": "lantern_fu_knot",
-      "label": "福字菱花灯",
+      "id": "lantern_double_fish",
+      "label": "双鱼莲花灯",
       "category": "festive",
-      "blessing": "五福临门，岁岁团圆",
-      "source": "design/source/lanterns/lantern_fu_knot.svg",
-      "export": "miniprogram/assets/lanterns/lantern_fu_knot.png",
-      "bytes": 4838,
+      "tier": "illustrated_rgba",
+      "source": "design/incoming/lanterns/lantern_double_fish.png",
+      "export": "miniprogram/assets/lanterns/lantern_double_fish.png",
+      "bytes": 10804,
       "anchor": [
         0.5,
         0.05
@@ -92,10 +160,10 @@
       "id": "lantern_hotpot",
       "label": "暖炉小火锅",
       "category": "vibe",
-      "blessing": "热气腾腾，开春约饭",
-      "source": "design/source/lanterns/lantern_hotpot.svg",
+      "tier": "illustrated_rgba",
+      "source": "design/incoming/lanterns/lantern_hotpot.png",
       "export": "miniprogram/assets/lanterns/lantern_hotpot.png",
-      "bytes": 5607,
+      "bytes": 11679,
       "anchor": [
         0.5,
         0.05
@@ -106,10 +174,10 @@
       "id": "lantern_koi",
       "label": "摸鱼锦鲤灯",
       "category": "vibe",
-      "blessing": "年年有余，好运连连",
-      "source": "design/source/lanterns/lantern_koi.svg",
+      "tier": "hd_master_rgba",
+      "source": "design/incoming/lanterns/lantern_koi.png",
       "export": "miniprogram/assets/lanterns/lantern_koi.png",
-      "bytes": 5122,
+      "bytes": 12540,
       "anchor": [
         0.5,
         0.05
@@ -120,10 +188,10 @@
       "id": "lantern_teapot",
       "label": "围炉青瓷茶",
       "category": "vibe",
-      "blessing": "围炉煮茶，慢品流年",
-      "source": "design/source/lanterns/lantern_teapot.svg",
+      "tier": "illustrated_rgba",
+      "source": "design/incoming/lanterns/lantern_teapot.png",
       "export": "miniprogram/assets/lanterns/lantern_teapot.png",
-      "bytes": 5891,
+      "bytes": 11439,
       "anchor": [
         0.5,
         0.05
@@ -134,10 +202,10 @@
       "id": "lantern_ingot",
       "label": "纸折金元宝",
       "category": "vibe",
-      "blessing": "财源广进，暴富暴美",
-      "source": "design/source/lanterns/lantern_ingot.svg",
+      "tier": "illustrated_rgba",
+      "source": "design/incoming/lanterns/lantern_ingot.png",
       "export": "miniprogram/assets/lanterns/lantern_ingot.png",
-      "bytes": 5314,
+      "bytes": 9936,
       "anchor": [
         0.5,
         0.05
@@ -148,10 +216,24 @@
       "id": "lantern_moon",
       "label": "早睡弯月灯",
       "category": "vibe",
-      "blessing": "好梦安眠，不再熬夜",
-      "source": "design/source/lanterns/lantern_moon.svg",
+      "tier": "illustrated_rgba",
+      "source": "design/incoming/lanterns/lantern_moon.png",
       "export": "miniprogram/assets/lanterns/lantern_moon.png",
-      "bytes": 4671,
+      "bytes": 9803,
+      "anchor": [
+        0.5,
+        0.05
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "lantern_rabbit_moon",
+      "label": "玉兔抱月灯",
+      "category": "vibe",
+      "tier": "illustrated_rgba",
+      "source": "design/incoming/lanterns/lantern_rabbit_moon.png",
+      "export": "miniprogram/assets/lanterns/lantern_rabbit_moon.png",
+      "bytes": 11079,
       "anchor": [
         0.5,
         0.05
@@ -162,7 +244,7 @@
       "id": "lantern_diy",
       "label": "素宣手绘灯",
       "category": "diy",
-      "blessing": "亲手落墨，独一无二",
+      "tier": "vector_canvas_frame",
       "source": "design/source/lanterns/lantern_diy.svg",
       "export": "miniprogram/assets/lanterns/lantern_diy.png",
       "bytes": 6116,
@@ -173,71 +255,40 @@
       "status": "ready"
     }
   ],
-  "scenes": [
-    {
-      "id": "scene_plum_courtyard",
-      "label": "朱檐雪梅院",
-      "subtitle": "红梅覆雪，故宫朱檐暖光",
-      "source": "design/source/scenes/scene_plum_courtyard.svg",
-      "export": "miniprogram/assets/scenes/scene_plum_courtyard.png",
-      "bytes": 42804,
-      "status": "ready"
-    },
-    {
-      "id": "scene_warm_corridor",
-      "label": "宫墙暖灯廊",
-      "subtitle": "朱墙琥珀灯影，岁岁长安",
-      "source": "design/source/scenes/scene_warm_corridor.svg",
-      "export": "miniprogram/assets/scenes/scene_warm_corridor.png",
-      "bytes": 43770,
-      "status": "ready"
-    },
-    {
-      "id": "scene_moon_river",
-      "label": "月夜放河灯",
-      "subtitle": "绛紫上元夜，流光映月",
-      "source": "design/source/scenes/scene_moon_river.svg",
-      "export": "miniprogram/assets/scenes/scene_moon_river.png",
-      "bytes": 44087,
-      "status": "ready"
-    },
-    {
-      "id": "scene_reunion_eaves",
-      "label": "青瓦团圆窗",
-      "subtitle": "松柏青瓦，守岁灯火可亲",
-      "source": "design/source/scenes/scene_reunion_eaves.svg",
-      "export": "miniprogram/assets/scenes/scene_reunion_eaves.png",
-      "bytes": 44720,
-      "status": "ready"
-    }
-  ],
   "icons": [
     {
       "id": "keepsake",
-      "source": "design/source/icons/keepsake.svg",
+      "source": "design/incoming/icons/keepsake.png",
       "export": "miniprogram/assets/icons/keepsake.png",
-      "bytes": 911,
+      "bytes": 3462,
       "status": "ready"
     },
     {
       "id": "settings",
-      "source": "design/source/icons/settings.svg",
+      "source": "design/incoming/icons/settings.png",
       "export": "miniprogram/assets/icons/settings.png",
-      "bytes": 1077,
+      "bytes": 4036,
       "status": "ready"
     },
     {
       "id": "fortune",
-      "source": "design/source/icons/fortune.svg",
+      "source": "design/incoming/icons/fortune.png",
       "export": "miniprogram/assets/icons/fortune.png",
-      "bytes": 729,
+      "bytes": 3011,
       "status": "ready"
     },
     {
       "id": "poster",
-      "source": "design/source/icons/poster.svg",
+      "source": "design/incoming/icons/poster.png",
       "export": "miniprogram/assets/icons/poster.png",
-      "bytes": 1053,
+      "bytes": 2777,
+      "status": "ready"
+    },
+    {
+      "id": "lock",
+      "source": "design/incoming/icons/lock.png",
+      "export": "miniprogram/assets/icons/lock.png",
+      "bytes": 3775,
       "status": "ready"
     },
     {
@@ -259,13 +310,6 @@
       "source": "design/source/icons/back_dark.svg",
       "export": "miniprogram/assets/icons/back_dark.png",
       "bytes": 380,
-      "status": "ready"
-    },
-    {
-      "id": "lock",
-      "source": "design/source/icons/lock.svg",
-      "export": "miniprogram/assets/icons/lock.png",
-      "bytes": 783,
       "status": "ready"
     }
   ]

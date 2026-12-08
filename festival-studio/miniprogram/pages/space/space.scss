@@ -72,14 +72,19 @@
   display: flex;
   align-items: center;
   gap: 12rpx;
+  padding: 8rpx 30rpx;
+  border-radius: $radius-pill;
+  background-color: rgba(94, 20, 22, 0.86);
+  border: 2rpx solid rgba(245, 194, 91, 0.68);
+  box-shadow: 0 8rpx 22rpx rgba(36, 13, 18, 0.32);
 }
 
 .space-title {
   font-family: $font-serif;
-  font-size: $text-t1;
+  font-size: $text-t2;
   font-weight: 700;
-  color: $color-surface;
-  text-shadow: 0 4rpx 16rpx rgba(28, 7, 9, 0.55);
+  color: $color-gold-soft;
+  letter-spacing: 2rpx;
 }
 
 .group-tag {

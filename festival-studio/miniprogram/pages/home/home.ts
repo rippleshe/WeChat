@@ -14,14 +14,14 @@ const DEMO_LANTERNS: PublicContributionView[] = [
   { id: 'd2', pageIndex: 0, slotIndex: 2, lanternId: 'lantern_tanghulu', lanternLabel: '冰糖葫芦灯', lanternImage: '/assets/lanterns/lantern_tanghulu.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
   { id: 'd3', pageIndex: 0, slotIndex: 3, lanternId: 'lantern_hotpot', lanternLabel: '暖炉小火锅', lanternImage: '/assets/lanterns/lantern_hotpot.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: true, isLocked: true, message: null, voucher: null, createdAt: 0 },
   { id: 'd4', pageIndex: 0, slotIndex: 5, lanternId: 'lantern_persimmon', lanternLabel: '暖橘柿子灯', lanternImage: '/assets/lanterns/lantern_persimmon.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
-  { id: 'd5', pageIndex: 0, slotIndex: 7, lanternId: 'lantern_fu_knot', lanternLabel: '福字菱花灯', lanternImage: '/assets/lanterns/lantern_fu_knot.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'd5', pageIndex: 0, slotIndex: 7, lanternId: 'lantern_double_fish', lanternLabel: '双鱼莲花灯', lanternImage: '/assets/lanterns/lantern_double_fish.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
 ];
 
 Page({
   data: {
     headTopPx: 98,
     hasMyScene: false,
-    demoSkinImage: '/assets/scenes/scene_plum_courtyard.png',
+    demoSkinImage: '/assets/scenes/scene_plum_courtyard.jpg',
     demoPlaque: '灯火可亲',
     demoLanterns: DEMO_LANTERNS,
     selectedDemoId: '',
