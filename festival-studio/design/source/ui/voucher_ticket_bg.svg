@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="104" viewBox="0 0 360 104" fill="none">
+  <defs>
+    <linearGradient id="ticketPaper" x1="180" y1="6" x2="180" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="55%" stop-color="#FCF3DF"/>
+      <stop offset="100%" stop-color="#F6E5C1"/>
+    </linearGradient>
+    <linearGradient id="ticketGold" x1="12" y1="8" x2="348" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFAA4D"/>
+      <stop offset="50%" stop-color="#C88E35"/>
+      <stop offset="100%" stop-color="#E2B25C"/>
+    </linearGradient>
+    <filter id="ticketShadow" x="-4%" y="-10%" width="108%" height="128%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#5E3C16" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- 两侧半圆咬口 + 撕票位上下微咬口 实体约定票底 -->
+  <g id="ticket-body" filter="url(#ticketShadow)">
+    <path d="M 18 6
+             L 238 6 A 6 6 0 0 0 250 6 L 342 6
+             Q 354 6 354 18
+             L 354 43 A 9 9 0 0 0 354 61 L 354 86
+             Q 354 98 342 98
+             L 250 98 A 6 6 0 0 0 238 98 L 18 98
+             Q 6 98 6 86
+             L 6 61 A 9 9 0 0 0 6 43 L 6 18
+             Q 6 6 18 6 Z"
+          fill="url(#ticketPaper)" stroke="url(#ticketGold)" stroke-width="1.5"/>
+  </g>
+
+  <!-- 票面内框鎏金发丝线与四角云纹 -->
+  <g id="ticket-filigree" stroke="#D39D47" fill="none">
+    <!-- 主票区精细内框 -->
+    <rect x="14" y="13" width="222" height="78" rx="6" stroke-width="0.85" stroke-opacity="0.65"/>
+    <!-- 主票四角迷你回纹 -->
+    <path d="M 19 22 L 19 17.5 L 24 17.5" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M 231 22 L 231 17.5 L 226 17.5" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M 19 82 L 19 86.5 L 24 86.5" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M 231 82 L 231 86.5 L 226 86.5" stroke-width="1.1" stroke-linecap="round"/>
+    <!-- 副券撕票虚线齿孔 -->
+    <line x1="244" y1="16" x2="244" y2="88" stroke="#C88E35" stroke-width="1.2" stroke-dasharray="3.5 4" stroke-linecap="round" stroke-opacity="0.72"/>
+    <!-- 副券区极细内框 -->
+    <rect x="252" y="13" width="94" height="78" rx="6" stroke-width="0.75" stroke-opacity="0.45"/>
+  </g>
+</svg>

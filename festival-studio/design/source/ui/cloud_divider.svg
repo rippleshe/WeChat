@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="24" viewBox="0 0 260 24" fill="none">
+  <defs>
+    <linearGradient id="divLeft" x1="8" y1="12" x2="112" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8A657" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#D8A657" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#C88E35" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="divRight" x1="252" y1="12" x2="148" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8A657" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#D8A657" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#C88E35" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 左右渐隐金丝长翼 -->
+  <line x1="8" y1="12" x2="108" y2="12" stroke="url(#divLeft)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="152" y1="12" x2="252" y2="12" stroke="url(#divRight)" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- 对称如意小卷云 -->
+  <path d="M 104 12 C 109 12, 111 7.5, 115.5 8.5 C 118.5 9.2, 119 12, 116 13.5" stroke="#CF973E" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M 156 12 C 151 12, 149 7.5, 144.5 8.5 C 141.5 9.2, 141 12, 144 13.5" stroke="#CF973E" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- 中央四瓣梅花菱心 -->
+  <g id="center-rosette">
+    <path d="M 130 5 L 136 12 L 130 19 L 124 12 Z" fill="#FBF1DC" stroke="#C88E35" stroke-width="1.2"/>
+    <path d="M 130 8.5 L 133 12 L 130 15.5 L 127 12 Z" fill="#B42D26"/>
+    <circle cx="118.5" cy="12" r="1.4" fill="#D8A657"/>
+    <circle cx="141.5" cy="12" r="1.4" fill="#D8A657"/>
+  </g>
+</svg>

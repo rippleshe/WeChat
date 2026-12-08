@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84" fill="none">
+  <defs>
+    <radialGradient id="hookHalo" cx="42" cy="42" r="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE7AE" stop-opacity="0.46"/>
+      <stop offset="48%" stop-color="#E8A94E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#E8A94E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="starGold" x1="22" y1="22" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7DC"/>
+      <stop offset="50%" stop-color="#F2C872"/>
+      <stop offset="100%" stop-color="#CE9238"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 柔暖琥珀星晕 -->
+  <circle cx="42" cy="42" r="39" fill="url(#hookHalo)"/>
+
+  <!-- 顶部悬丝微环 -->
+  <g id="top-loop" stroke="#F4D188" stroke-width="1.2" opacity="0.72">
+    <line x1="42" y1="4" x2="42" y2="13" stroke-linecap="round"/>
+    <circle cx="42" cy="14.5" r="2.2" fill="#3B1419"/>
+  </g>
+
+  <!-- 外层虚线金丝圆环与四向星珠 -->
+  <g id="outer-ring">
+    <circle cx="42" cy="42" r="26" stroke="#F6D794" stroke-width="1.2" stroke-dasharray="3.5 4.2" stroke-linecap="round" opacity="0.78"/>
+    <circle cx="42" cy="42" r="21" stroke="#F8E2AF" stroke-width="0.75" opacity="0.45"/>
+    <!-- 四方位菱珠 -->
+    <path d="M 42 13.5 L 44.2 16 L 42 18.5 L 39.8 16 Z" fill="#FBE6B4"/>
+    <path d="M 42 65.5 L 44.2 68 L 42 70.5 L 39.8 68 Z" fill="#FBE6B4"/>
+    <path d="M 13.5 42 L 16 39.8 L 18.5 42 L 16 44.2 Z" fill="#FBE6B4"/>
+    <path d="M 65.5 42 L 68 39.8 L 70.5 42 L 68 44.2 Z" fill="#FBE6B4"/>
+  </g>
+
+  <!-- 中心四角弧芒星 -->
+  <g id="center-star">
+    <path d="M 42 27.5 Q 43.4 39.6 56.5 42 Q 43.4 44.4 42 56.5 Q 40.6 44.4 27.5 42 Q 40.6 39.6 42 27.5 Z"
+          fill="url(#starGold)"/>
+    <circle cx="42" cy="42" r="2.8" fill="#FFFDF5"/>
+  </g>
+</svg>

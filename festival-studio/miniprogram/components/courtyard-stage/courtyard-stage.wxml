@@ -18,8 +18,9 @@
     <view class="gold-flake gf-4"></view>
   </view>
 
-  <!-- 门楣四字春联横批 -->
+  <!-- 门楣四字春联横批（故宫朱漆鎏金矢量匾额框） -->
   <view wx:if="{{plaque}}" class="plaque-badge">
+    <image class="plaque-frame-img" src="/assets/ui/plaque_frame.png" mode="scaleToFill" />
     <text class="plaque-text">{{plaque}}</text>
   </view>
 
@@ -48,14 +49,17 @@
             src="{{item.contribution.customDrawingPath}}"
             mode="aspectFit"
           />
-          <view wx:if="{{item.contribution.hasVoucher}}" class="voucher-dot" aria-label="附带小约定卡">券</view>
+          <view wx:if="{{item.contribution.hasVoucher}}" class="voucher-dot" aria-label="附带小约定卡">
+            <image class="voucher-badge-img" src="/assets/ui/voucher_badge.png" mode="aspectFit" />
+            <text class="voucher-dot-text">券</text>
+          </view>
         </view>
         <view wx:if="{{!compact && showTags}}" class="lantern-tag">
           <text class="lantern-tag-text">{{showSenderTag ? item.contribution.senderDisplay : item.contribution.lanternLabel}}</text>
         </view>
       </view>
 
-      <!-- 柔和金星挂钩空位（拒绝黑色虫洞） -->
+      <!-- 柔和鎏金星钩空位（Figma 矢量挂钩组件） -->
       <view
         wx:elif="{{showEmptyHooks}}"
         class="slot-item is-empty"
@@ -64,7 +68,7 @@
         bindtap="onTapEmptySlot"
       >
         <view class="star-hook">
-          <view class="star-core"></view>
+          <image class="star-hook-img" src="/assets/ui/hook_star.png" mode="aspectFit" />
         </view>
       </view>
     </block>

@@ -44,7 +44,14 @@
             <text class="item-sender">{{item.senderDisplay}}</text>
             <text class="item-status">{{item.lanternLabel}}</text>
           </view>
-          <view class="seal-pill">{{item.isLocked ? '待拆' : '已拆'}}</view>
+          <view class="seal-pill {{item.isLocked ? 'is-wax' : ''}}">
+            <image
+              class="seal-pill-bg"
+              src="{{item.isLocked ? '/assets/ui/seal_frame_locked.png' : '/assets/ui/seal_frame_open.png'}}"
+              mode="aspectFit"
+            />
+            <text class="seal-pill-text">{{item.isLocked ? '待拆' : '已拆'}}</text>
+          </view>
         </view>
 
         <text wx:if="{{!item.isLocked}}" class="item-excerpt">“{{item.message}}”</text>
@@ -66,17 +73,24 @@
         wx:key="contributionId"
         class="voucher-card {{item.status === 'redeemed' ? 'is-redeemed' : ''}}"
       >
+        <image
+          class="voucher-card-bg"
+          src="{{item.status === 'redeemed' ? '/assets/ui/voucher_ticket_redeemed_bg.png' : '/assets/ui/voucher_ticket_bg.png'}}"
+          mode="scaleToFill"
+        />
         <view class="v-left">
           <text class="v-from">来自 {{item.senderDisplay}}</text>
           <text class="v-title">{{item.title}}</text>
         </view>
-        <button
-          wx:if="{{item.status === 'active'}}"
-          class="tear-cta"
-          data-id="{{item.contributionId}}"
-          bindtap="onTearVoucher"
-        >撕票核销</button>
-        <view wx:else class="done-stamp">已兑现</view>
+        <view class="v-right">
+          <button
+            wx:if="{{item.status === 'active'}}"
+            class="tear-cta"
+            data-id="{{item.contributionId}}"
+            bindtap="onTearVoucher"
+          >撕票核销</button>
+          <view wx:else class="done-stamp">已兑现</view>
+        </view>
       </view>
     </view>
 

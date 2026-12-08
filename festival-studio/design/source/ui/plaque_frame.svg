@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="78" viewBox="0 0 260 78" fill="none">
+  <defs>
+    <!-- 故宫朱漆主体渐层 -->
+    <linearGradient id="lacquerFill" x1="130" y1="8" x2="130" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C43229"/>
+      <stop offset="48%" stop-color="#A1221B"/>
+      <stop offset="100%" stop-color="#781511"/>
+    </linearGradient>
+    <!-- 顶部漆面微光 -->
+    <linearGradient id="lacquerSheen" x1="130" y1="10" x2="130" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE6C2" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFE6C2" stop-opacity="0"/>
+    </linearGradient>
+    <!-- 鎏金边框渐层 -->
+    <linearGradient id="goldRim" x1="18" y1="10" x2="242" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7DC9C"/>
+      <stop offset="35%" stop-color="#DDA64C"/>
+      <stop offset="68%" stop-color="#FAE5B2"/>
+      <stop offset="100%" stop-color="#C58B34"/>
+    </linearGradient>
+    <!-- 铜环挂扣渐层 -->
+    <linearGradient id="ringGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBE6B4"/>
+      <stop offset="100%" stop-color="#B97F2B"/>
+    </linearGradient>
+    <filter id="plaqueShadow" x="-6%" y="-10%" width="112%" height="132%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1E0608" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <!-- 顶部悬匾铜环 -->
+  <g id="suspension-rings">
+    <circle cx="76" cy="9" r="5" stroke="url(#ringGold)" stroke-width="2" fill="none"/>
+    <circle cx="184" cy="9" r="5" stroke="url(#ringGold)" stroke-width="2" fill="none"/>
+    <rect x="73" y="9" width="6" height="5" rx="1.5" fill="url(#ringGold)"/>
+    <rect x="181" y="9" width="6" height="5" rx="1.5" fill="url(#ringGold)"/>
+  </g>
+
+  <!-- 匾额主体（海棠内凹切角） -->
+  <g id="plaque-body" filter="url(#plaqueShadow)">
+    <path d="M 24 12 L 236 12 A 10 10 0 0 0 246 22 L 246 56 A 10 10 0 0 0 236 66 L 24 66 A 10 10 0 0 0 14 56 L 14 22 A 10 10 0 0 0 24 12 Z"
+          fill="url(#lacquerFill)" stroke="url(#goldRim)" stroke-width="2.2"/>
+    <!-- 顶部微光泽 -->
+    <path d="M 25 14 L 235 14 A 11 11 0 0 0 244 23 L 244 36 L 16 36 L 16 23 A 11 11 0 0 0 25 14 Z"
+          fill="url(#lacquerSheen)"/>
+  </g>
+
+  <!-- 双层鎏金内框与海棠角回纹（与外框海棠切角同心等距） -->
+  <g id="gold-filigree" stroke="url(#goldRim)" fill="none">
+    <path d="M 29.5 17.5 L 230.5 17.5 A 15.5 15.5 0 0 0 240.5 27.5 L 240.5 50.5 A 15.5 15.5 0 0 0 230.5 60.5 L 29.5 60.5 A 15.5 15.5 0 0 0 19.5 50.5 L 19.5 27.5 A 15.5 15.5 0 0 0 29.5 17.5 Z"
+          stroke-width="1.15" stroke-opacity="0.94"/>
+    <!-- 左上/右上/左下/右下极细回纹角饰 -->
+    <path d="M 32 22.5 L 40 22.5 L 40 25.5 L 35.5 25.5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.82"/>
+    <path d="M 228 22.5 L 220 22.5 L 220 25.5 L 224.5 25.5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.82"/>
+    <path d="M 32 55.5 L 40 55.5 L 40 52.5 L 35.5 52.5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.82"/>
+    <path d="M 228 55.5 L 220 55.5 L 220 52.5 L 224.5 52.5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.82"/>
+  </g>
+
+  <!-- 左右对称菱花云扣 -->
+  <g id="side-clasps" fill="#F6D997">
+    <path d="M 29 39 L 33 35.5 L 37 39 L 33 42.5 Z" opacity="0.9"/>
+    <circle cx="24.5" cy="39" r="1.5" opacity="0.85"/>
+    <path d="M 231 39 L 227 35.5 L 223 39 L 227 42.5 Z" opacity="0.9"/>
+    <circle cx="235.5" cy="39" r="1.5" opacity="0.85"/>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <radialGradient id="waxBody" cx="34" cy="28" r="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C9392F"/>
+      <stop offset="58%" stop-color="#A1221B"/>
+      <stop offset="100%" stop-color="#761410"/>
+    </radialGradient>
+    <linearGradient id="waxRimGold" x1="16" y1="16" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBE5B2"/>
+      <stop offset="55%" stop-color="#D89E44"/>
+      <stop offset="100%" stop-color="#F6D58F"/>
+    </linearGradient>
+    <filter id="waxShadow" x="-12%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#28090B" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <!-- 手压花边朱砂火漆封缄章 -->
+  <g id="wax-seal" filter="url(#waxShadow)">
+    <!-- 12瓣温润手压蜡边 -->
+    <path d="M 40 7
+             C 45 7, 48 10.5, 53 10.5
+             C 58 10.5, 61.5 14.5, 64.5 18.5
+             C 67.5 22.5, 71 26, 71.5 31.5
+             C 72 37, 74 40, 72 45.5
+             C 70 51, 70 56, 65.5 60
+             C 61 64, 58 69, 52.5 70.5
+             C 47 72, 44.5 73.5, 39.5 73
+             C 34.5 72.5, 30 71.5, 25.5 68.5
+             C 21 65.5, 16 63, 13.5 58
+             C 11 53, 8.5 49, 8.5 43
+             C 8.5 37, 7 33, 9.5 27.5
+             C 12 22, 14 17, 18.5 13.5
+             C 23 10, 27 8.5, 32.5 8
+             C 36 7.7, 37.5 7, 40 7 Z"
+          fill="url(#waxBody)"/>
+    <!-- 凹陷内压圆槽与鎏金细边 -->
+    <circle cx="40" cy="40" r="24.5" fill="#8D1B16" fill-opacity="0.55" stroke="url(#waxRimGold)" stroke-width="1.5"/>
+    <circle cx="40" cy="40" r="20.5" stroke="#FBE5B2" stroke-width="0.7" stroke-dasharray="2.5 3" stroke-opacity="0.75"/>
+  </g>
+</svg>

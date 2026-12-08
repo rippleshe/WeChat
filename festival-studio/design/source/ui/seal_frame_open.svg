@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="cinnabarInk" x1="12" y1="10" x2="68" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C6352B"/>
+      <stop offset="100%" stop-color="#9A201A"/>
+    </linearGradient>
+    <linearGradient id="sealWash" x1="40" y1="10" x2="40" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF8F2"/>
+      <stop offset="100%" stop-color="#FCECE2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 故宫朱砂阳文海棠方印框（预留中央动态文字位） -->
+  <g id="seal-outer">
+    <!-- 海棠切角方章外廓 -->
+    <path d="M 18 8 L 62 8 A 10 10 0 0 0 72 18 L 72 62 A 10 10 0 0 0 62 72 L 18 72 A 10 10 0 0 0 8 62 L 8 18 A 10 10 0 0 0 18 8 Z"
+          fill="url(#sealWash)" stroke="url(#cinnabarInk)" stroke-width="2.6"/>
+    <!-- 内层发丝印框（与外海棠切角同心等距） -->
+    <path d="M 23 13.5 L 57 13.5 A 15.5 15.5 0 0 0 66.5 23 L 66.5 57 A 15.5 15.5 0 0 0 57 66.5 L 23 66.5 A 15.5 15.5 0 0 0 13.5 57 L 13.5 23 A 15.5 15.5 0 0 0 23 13.5 Z"
+          stroke="url(#cinnabarInk)" stroke-width="0.95" stroke-opacity="0.72"/>
+  </g>
+
+  <!-- 四角极简金石点印 -->
+  <g id="seal-corners" fill="#B42D26" opacity="0.72">
+    <circle cx="21" cy="21" r="1.2"/>
+    <circle cx="59" cy="21" r="1.2"/>
+    <circle cx="21" cy="59" r="1.2"/>
+    <circle cx="59" cy="59" r="1.2"/>
+  </g>
+</svg>

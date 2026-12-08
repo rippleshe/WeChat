@@ -6,11 +6,12 @@
     </view>
 
     <view class="slip-paper {{shaking ? 'is-shaking' : ''}}">
-      <view class="slip-border">
+      <image class="slip-frame-bg" src="/assets/ui/fortune_slip_frame.png" mode="scaleToFill" />
+      <view class="slip-content">
         <view class="rank-seal">{{slip.rank}}</view>
         <text class="slip-title">{{slip.title}}</text>
         <text class="slip-poem">{{slip.poem}}</text>
-        <view class="slip-divider"></view>
+        <image class="slip-divider-img" src="/assets/ui/cloud_divider.png" mode="aspectFit" />
         <text class="slip-good">{{slip.goodFor}}</text>
       </view>
     </view>

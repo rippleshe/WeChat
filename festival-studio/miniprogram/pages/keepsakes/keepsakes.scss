@@ -125,13 +125,34 @@
 }
 
 .seal-pill {
-  padding: 6rpx 14rpx;
-  border-radius: 10rpx;
-  border: 2rpx solid $color-crimson;
+  position: relative;
+  width: 78rpx;
+  height: 78rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.seal-pill-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.seal-pill-text {
+  position: relative;
+  z-index: 2;
   color: $color-crimson;
   font-family: $font-serif;
-  font-size: $text-t5;
+  font-size: 22rpx;
   font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.seal-pill.is-wax .seal-pill-text {
+  color: #FFF7DF;
 }
 
 .item-excerpt {
@@ -147,36 +168,51 @@
 }
 
 .voucher-card {
-  padding: 24rpx;
-  border-radius: $radius-lg;
-  background-color: $color-gold-wash;
-  border: 2rpx dashed #D19645;
+  position: relative;
+  min-height: 184rpx;
+  padding: 26rpx 24rpx 26rpx 36rpx;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18rpx;
+}
 
-  &.is-redeemed {
-    background-color: #EEF5F1;
-    border-color: rgba(41, 86, 65, 0.45);
-  }
+.voucher-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .v-left {
+  position: relative;
+  z-index: 2;
   flex: 1;
+  min-width: 0;
+  padding-right: 18rpx;
   display: flex;
   flex-direction: column;
   gap: 6rpx;
 }
 
+.v-right {
+  position: relative;
+  z-index: 2;
+  width: 184rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .v-from {
-  font-size: $text-t5;
+  font-size: 22rpx;
   color: $color-crimson;
 }
 
 .v-title {
   font-family: $font-serif;
-  font-size: $text-t3;
+  font-size: 28rpx;
   font-weight: 600;
   color: $color-ink-primary;
 }
@@ -187,21 +223,21 @@
 }
 
 .tear-cta {
-  padding: 12rpx 22rpx;
+  padding: 12rpx 20rpx;
   border-radius: $radius-sm;
   background-color: $color-pine;
   color: $color-surface;
-  font-size: $text-t5;
+  font-size: 22rpx;
   font-weight: 600;
   flex-shrink: 0;
 }
 
 .done-stamp {
-  padding: 8rpx 16rpx;
+  padding: 6rpx 14rpx;
   border-radius: $radius-sm;
   border: 2rpx solid $color-pine;
   color: $color-pine;
-  font-size: $text-t5;
+  font-size: 22rpx;
   font-weight: 600;
 }
 

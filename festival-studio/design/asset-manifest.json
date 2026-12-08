@@ -290,5 +290,70 @@
       "status": "ready",
       "bytes": 702
     }
+  ],
+  "ui": [
+    {
+      "id": "plaque_frame",
+      "label": "故宫朱漆鎏金门楣匾额框",
+      "source": "design/source/ui/plaque_frame.svg",
+      "export": "miniprogram/assets/ui/plaque_frame.png",
+      "status": "ready"
+    },
+    {
+      "id": "hook_star",
+      "label": "月洞门鎏金挂灯星钩",
+      "source": "design/source/ui/hook_star.svg",
+      "export": "miniprogram/assets/ui/hook_star.png",
+      "status": "ready"
+    },
+    {
+      "id": "voucher_badge",
+      "label": "鎏金心意券徽标",
+      "source": "design/source/ui/voucher_badge.svg",
+      "export": "miniprogram/assets/ui/voucher_badge.png",
+      "status": "ready"
+    },
+    {
+      "id": "seal_frame_open",
+      "label": "朱砂海棠方印框（已拆/吉印）",
+      "source": "design/source/ui/seal_frame_open.svg",
+      "export": "miniprogram/assets/ui/seal_frame_open.png",
+      "status": "ready"
+    },
+    {
+      "id": "seal_frame_locked",
+      "label": "朱砂火漆封缄章（待拆/封缄）",
+      "source": "design/source/ui/seal_frame_locked.svg",
+      "export": "miniprogram/assets/ui/seal_frame_locked.png",
+      "status": "ready"
+    },
+    {
+      "id": "voucher_ticket_bg",
+      "label": "鎏金齿孔约定票底",
+      "source": "design/source/ui/voucher_ticket_bg.svg",
+      "export": "miniprogram/assets/ui/voucher_ticket_bg.png",
+      "status": "ready"
+    },
+    {
+      "id": "voucher_ticket_redeemed_bg",
+      "label": "松绿齿孔约定票底（已兑现）",
+      "source": "design/source/ui/voucher_ticket_redeemed_bg.svg",
+      "export": "miniprogram/assets/ui/voucher_ticket_redeemed_bg.png",
+      "status": "ready"
+    },
+    {
+      "id": "fortune_slip_frame",
+      "label": "丁未上签宣纸金框",
+      "source": "design/source/ui/fortune_slip_frame.svg",
+      "export": "miniprogram/assets/ui/fortune_slip_frame.png",
+      "status": "ready"
+    },
+    {
+      "id": "cloud_divider",
+      "label": "如意云纹鎏金分割饰条",
+      "source": "design/source/ui/cloud_divider.svg",
+      "export": "miniprogram/assets/ui/cloud_divider.png",
+      "status": "ready"
+    }
   ]
 }

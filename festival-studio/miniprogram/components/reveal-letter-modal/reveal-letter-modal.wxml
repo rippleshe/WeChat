@@ -15,8 +15,17 @@
         <text class="sender-title">{{currentItem.senderDisplay}}</text>
         <text class="unlock-sub">{{currentItem.lanternLabel}}</text>
       </view>
-      <view class="red-seal">{{currentItem.isLocked ? '封缄' : '吉印'}}</view>
+      <view class="red-seal {{currentItem.isLocked ? 'is-wax' : ''}}">
+        <image
+          class="seal-bg"
+          src="{{currentItem.isLocked ? '/assets/ui/seal_frame_locked.png' : '/assets/ui/seal_frame_open.png'}}"
+          mode="aspectFit"
+        />
+        <text class="seal-text">{{currentItem.isLocked ? '封缄' : '吉印'}}</text>
+      </view>
     </view>
+
+    <image class="cloud-divider-img" src="/assets/ui/cloud_divider.png" mode="aspectFit" />
 
     <!-- 锁定态：严禁展示正文 -->
     <view wx:if="{{currentItem.isLocked}}" class="locked-panel">
@@ -35,18 +44,25 @@
         wx:if="{{currentItem.voucher}}"
         class="voucher-stub {{currentItem.voucher.status === 'redeemed' ? 'is-redeemed' : ''}} {{tearing ? 'is-tearing' : ''}}"
       >
+        <image
+          class="voucher-bg"
+          src="{{currentItem.voucher.status === 'redeemed' ? '/assets/ui/voucher_ticket_redeemed_bg.png' : '/assets/ui/voucher_ticket_bg.png'}}"
+          mode="scaleToFill"
+        />
         <view class="stub-left">
           <text class="stub-title">{{currentItem.voucher.title}}</text>
           <text class="stub-note">
             {{currentItem.voucher.status === 'redeemed' ? '已撕下票根兑现这份美好约定' : currentItem.voucher.note}}
           </text>
         </view>
-        <button
-          wx:if="{{currentItem.voucher.status === 'active'}}"
-          class="tear-btn"
-          bindtap="onRedeem"
-        >撕票核销</button>
-        <view wx:else class="redeemed-stamp">已兑现</view>
+        <view class="stub-right">
+          <button
+            wx:if="{{currentItem.voucher.status === 'active'}}"
+            class="tear-btn"
+            bindtap="onRedeem"
+          >撕票核销</button>
+          <view wx:else class="redeemed-stamp">已兑现</view>
+        </view>
       </view>
     </view>
 

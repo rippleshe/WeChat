@@ -5,6 +5,7 @@
   "description": "一院暖灯 · 原创纸艺风多节日情感互动微信小程序（2027 春节·元宵首发）",
   "scripts": {
     "build:assets": "node scripts/build-assets.mjs",
+    "render:ui": "node scripts/render-ui-svgs.mjs",
     "optimize:assets": "python scripts/optimize-assets.py",
     "typecheck": "tsc --noEmit",
     "check:scss": "node scripts/check-scss.mjs",

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="360" viewBox="0 0 300 360" fill="none">
+  <defs>
+    <linearGradient id="slipPaperBg" x1="150" y1="6" x2="150" y2="354" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="52%" stop-color="#FCF4E2"/>
+      <stop offset="100%" stop-color="#F7E8CB"/>
+    </linearGradient>
+    <linearGradient id="slipGoldLine" x1="18" y1="18" x2="282" y2="342" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5B763"/>
+      <stop offset="50%" stop-color="#C98E34"/>
+      <stop offset="100%" stop-color="#E4B45E"/>
+    </linearGradient>
+    <linearGradient id="slipCrimson" x1="150" y1="16" x2="150" y2="344" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BE3128"/>
+      <stop offset="100%" stop-color="#9A201A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 宣纸签面基底 -->
+  <rect x="4" y="4" width="292" height="352" rx="16" fill="url(#slipPaperBg)" stroke="url(#slipGoldLine)" stroke-width="1.6"/>
+
+  <!-- 外层细金丝框 -->
+  <rect x="11" y="11" width="278" height="338" rx="11" stroke="url(#slipGoldLine)" stroke-width="0.9" stroke-opacity="0.75"/>
+
+  <!-- 内层故宫朱红回纹框（顶部与底部中央留出气口承托云冠与方胜纹） -->
+  <g id="inner-crimson-frame" stroke="url(#slipCrimson)" stroke-width="1.45" stroke-opacity="0.8" stroke-linecap="round" fill="none">
+    <path d="M 104 19 L 27 19 A 8 8 0 0 0 19 27 L 19 333 A 8 8 0 0 0 27 341 L 114 341"/>
+    <path d="M 196 19 L 273 19 A 8 8 0 0 0 281 27 L 281 333 A 8 8 0 0 0 273 341 L 186 341"/>
+  </g>
+
+  <!-- 四角传统回纹角花 -->
+  <g id="corner-frets" stroke="#B42D26" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" fill="none">
+    <!-- 左上 -->
+    <path d="M 27 25 L 40 25 L 40 31 L 33 31 L 33 28"/>
+    <path d="M 25 27 L 25 40 L 31 40 L 31 33"/>
+    <!-- 右上 -->
+    <path d="M 273 25 L 260 25 L 260 31 L 267 31 L 267 28"/>
+    <path d="M 275 27 L 275 40 L 269 40 L 269 33"/>
+    <!-- 左下 -->
+    <path d="M 27 335 L 40 335 L 40 329 L 33 329 L 33 332"/>
+    <path d="M 25 333 L 25 320 L 31 320 L 31 327"/>
+    <!-- 右下 -->
+    <path d="M 273 335 L 260 335 L 260 329 L 267 329 L 267 332"/>
+    <path d="M 275 333 L 275 320 L 269 320 L 269 327"/>
+  </g>
+
+  <!-- 顶部对称如意云头顶冠（嵌于朱红顶框气口中，零压线） -->
+  <g id="top-cloud-crown" fill="none" stroke="url(#slipGoldLine)" stroke-width="1.25" stroke-linecap="round">
+    <path d="M 116 21 C 126 21, 133 16, 140.5 16 C 144.5 16, 148 18.2, 150 20.5 C 152 18.2, 155.5 16, 159.5 16 C 167 16, 174 21, 184 21"/>
+    <path d="M 150 13.5 L 154.2 17.7 L 150 21.9 L 145.8 17.7 Z" fill="#C93329" stroke="none"/>
+    <circle cx="110.5" cy="19.5" r="1.5" fill="#D8A045" stroke="none"/>
+    <circle cx="189.5" cy="19.5" r="1.5" fill="#D8A045" stroke="none"/>
+  </g>
+
+  <!-- 底部对称方胜纹饰（嵌于朱红底框气口中，零压线） -->
+  <g id="bottom-knot" fill="none" stroke="url(#slipGoldLine)" stroke-width="1.2" stroke-linecap="round">
+    <path d="M 122 341 L 142 341"/>
+    <path d="M 158 341 L 178 341"/>
+    <path d="M 150 336.5 L 155 341 L 150 345.5 L 145 341 Z" fill="#D8A045" fill-opacity="0.32"/>
+    <circle cx="150" cy="341" r="1.6" fill="#B42D26" stroke="none"/>
+  </g>
+</svg>

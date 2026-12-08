@@ -78,13 +78,41 @@
 }
 
 .red-seal {
-  padding: 8rpx 12rpx;
-  border-radius: 10rpx;
-  border: 2.5rpx solid $color-crimson;
+  position: relative;
+  width: 84rpx;
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.seal-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.seal-text {
+  position: relative;
+  z-index: 2;
   color: $color-crimson;
   font-family: $font-serif;
-  font-size: $text-t5;
-  font-weight: 700;
+  font-size: 22rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.red-seal.is-wax .seal-text {
+  color: #FFF7DF;
+}
+
+.cloud-divider-img {
+  width: 380rpx;
+  height: 32rpx;
+  align-self: center;
+  margin: -8rpx 0;
 }
 
 .locked-panel {
@@ -138,10 +166,9 @@
 }
 
 .voucher-stub {
-  padding: 20rpx 24rpx;
-  border-radius: $radius-md;
-  background-color: $color-gold-wash;
-  border: 2rpx dashed #D19645;
+  position: relative;
+  min-height: 168rpx;
+  padding: 24rpx 22rpx 24rpx 34rpx;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -152,11 +179,13 @@
     transform: translateX(18rpx) rotate(1.5deg);
     opacity: 0.72;
   }
+}
 
-  &.is-redeemed {
-    background-color: #EEF5F1;
-    border-color: rgba(41, 86, 65, 0.45);
-  }
+.voucher-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .book-pager {
@@ -186,40 +215,55 @@
 }
 
 .stub-left {
+  position: relative;
+  z-index: 2;
   flex: 1;
+  min-width: 0;
+  padding-right: 18rpx;
   display: flex;
   flex-direction: column;
   gap: 4rpx;
 }
 
+.stub-right {
+  position: relative;
+  z-index: 2;
+  width: 164rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .stub-title {
   font-family: $font-serif;
-  font-size: $text-t3;
+  font-size: 26rpx;
   font-weight: 600;
   color: $color-ink-primary;
 }
 
 .stub-note {
-  font-size: $text-t5;
+  font-size: 22rpx;
   color: $color-ink-secondary;
+  line-height: 1.4;
 }
 
 .tear-btn {
-  padding: 12rpx 22rpx;
+  padding: 12rpx 18rpx;
   border-radius: $radius-sm;
   background-color: $color-pine;
   color: $color-surface;
-  font-size: $text-t5;
+  font-size: 22rpx;
   font-weight: 600;
   flex-shrink: 0;
 }
 
 .redeemed-stamp {
-  padding: 8rpx 16rpx;
+  padding: 6rpx 14rpx;
   border-radius: $radius-sm;
   border: 2rpx solid $color-pine;
   color: $color-pine;
-  font-size: $text-t5;
+  font-size: 22rpx;
   font-weight: 600;
   flex-shrink: 0;
 }

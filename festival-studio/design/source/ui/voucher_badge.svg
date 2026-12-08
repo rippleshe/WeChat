@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="coinGold" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCE7B4"/>
+      <stop offset="50%" stop-color="#E0A748"/>
+      <stop offset="100%" stop-color="#BE8128"/>
+    </linearGradient>
+    <linearGradient id="coinInner" x1="24" y1="10" x2="24" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BE3128"/>
+      <stop offset="100%" stop-color="#8B1C16"/>
+    </linearGradient>
+    <filter id="coinShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#22090B" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#coinShadow)">
+    <!-- 外鎏金玉环 -->
+    <circle cx="24" cy="24" r="19" fill="url(#coinGold)" stroke="#FFF6DE" stroke-width="1.4"/>
+    <!-- 内朱砂心意印底 -->
+    <circle cx="24" cy="24" r="14.2" fill="url(#coinInner)" stroke="#F9DF9F" stroke-width="1"/>
+    <!-- 四角细星点 -->
+    <circle cx="24" cy="7.4" r="1" fill="#8B1C16" opacity="0.65"/>
+    <circle cx="24" cy="40.6" r="1" fill="#8B1C16" opacity="0.65"/>
+    <circle cx="7.4" cy="24" r="1" fill="#8B1C16" opacity="0.65"/>
+    <circle cx="40.6" cy="24" r="1" fill="#8B1C16" opacity="0.65"/>
+  </g>
+</svg>
