@@ -99,6 +99,16 @@
 
         <view class="setting-row">
           <view class="row-left">
+            <text class="row-label">指尖触觉微震反馈</text>
+            <text class="row-sub">挂灯、撕票核销与摇签时提供细腻震动手感</text>
+          </view>
+          <switch checked="{{prefs.enableHaptics}}" color="#C8362B" bindchange="onToggleHaptics" />
+        </view>
+
+        <view class="row-divider"></view>
+
+        <view class="setting-row">
+          <view class="row-left">
             <text class="row-label">轻柔节日音效</text>
             <text class="row-sub">默认静音，不打扰深夜浏览</text>
           </view>

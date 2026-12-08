@@ -1,4 +1,4 @@
-import { getSceneService } from '../../services/sceneService';
+import { getRepository } from '../../services/repository';
 import {
   COURTYARD_SKINS,
   PLAQUE_PRESETS,
@@ -6,6 +6,7 @@ import {
 } from '../../themes/lantern-2027';
 import type { SceneRecord, UserPreferences, ViewerRole } from '../../types/domain';
 import { formatUnlockDateLabel } from '../../utils/date';
+import { triggerHaptic } from '../../utils/haptics';
 
 Page({
   data: {
@@ -14,6 +15,7 @@ Page({
       enableFireworks: true,
       reduceMotion: false,
       enableSound: false,
+      enableHaptics: true,
       mockViewerRole: 'owner',
       mockForceUnlocked: false,
     } as UserPreferences,
@@ -27,19 +29,18 @@ Page({
   },
 
   onShow() {
-    this.syncState();
+    void this.syncState();
   },
 
-  syncState() {
-    const svc = getSceneService();
-    const prefs = svc.getPreferences();
-    const myId = svc.getMySceneId();
+  async syncState() {
+    const repo = getRepository();
+    const [prefs, myId] = await Promise.all([repo.getPreferences(), repo.getMySceneId()]);
     if (!myId) {
       this.setData({ scene: null, prefs });
       return;
     }
 
-    const view = svc.getSceneView(myId, 'owner');
+    const view = await repo.getSceneView(myId, 'owner');
     const scene = view.scene;
     const plaqueIndex = Math.max(0, PLAQUE_PRESETS.indexOf(scene.plaque));
     const skinIndex = Math.max(0, COURTYARD_SKINS.findIndex((s) => s.id === scene.skinId));
@@ -64,50 +65,50 @@ Page({
       placeholderText: scene.title,
       content: scene.title,
       confirmColor: '#C8362B',
-      success: (res) => {
+      success: async (res) => {
         if (!res.confirm) return;
         const next = (res.content || '').trim();
         if (!next) return;
-        getSceneService().updateSceneSettings(scene.id, { title: next.slice(0, 14) });
-        this.syncState();
+        await getRepository().updateSceneSettings(scene.id, { title: next.slice(0, 14) });
+        await this.syncState();
         wx.showToast({ title: '已更新院名', icon: 'success' });
       },
     });
   },
 
-  onChangePlaque(e: WechatMiniprogram.PickerChange) {
+  async onChangePlaque(e: WechatMiniprogram.PickerChange) {
     const scene = this.data.scene;
     if (!scene) return;
     const idx = Number(e.detail.value) || 0;
-    getSceneService().updateSceneSettings(scene.id, { plaque: PLAQUE_PRESETS[idx] });
-    this.syncState();
+    await getRepository().updateSceneSettings(scene.id, { plaque: PLAQUE_PRESETS[idx] });
+    await this.syncState();
     wx.showToast({ title: '门楣横批已换新', icon: 'success' });
   },
 
-  onChangeSkin(e: WechatMiniprogram.PickerChange) {
+  async onChangeSkin(e: WechatMiniprogram.PickerChange) {
     const scene = this.data.scene;
     if (!scene) return;
     const idx = Number(e.detail.value) || 0;
-    getSceneService().updateSceneSettings(scene.id, { skinId: COURTYARD_SKINS[idx].id });
-    this.syncState();
+    await getRepository().updateSceneSettings(scene.id, { skinId: COURTYARD_SKINS[idx].id });
+    await this.syncState();
     wx.showToast({ title: '庭院主题已切换', icon: 'success' });
   },
 
-  onChangeUnlockTime(e: WechatMiniprogram.PickerChange) {
+  async onChangeUnlockTime(e: WechatMiniprogram.PickerChange) {
     const scene = this.data.scene;
     if (!scene) return;
     const idx = Number(e.detail.value) || 0;
     const preset = UNLOCK_TIME_PRESETS[idx] || UNLOCK_TIME_PRESETS[0];
-    getSceneService().updateSceneSettings(scene.id, { revealAt: preset.timestamp });
-    this.syncState();
+    await getRepository().updateSceneSettings(scene.id, { revealAt: preset.timestamp });
+    await this.syncState();
     wx.showToast({ title: '拆签时刻已更新', icon: 'success' });
   },
 
-  onToggleAllowAnon(e: WechatMiniprogram.SwitchChange) {
+  async onToggleAllowAnon(e: WechatMiniprogram.SwitchChange) {
     const scene = this.data.scene;
     if (!scene) return;
-    getSceneService().updateSceneSettings(scene.id, { allowAnonymous: Boolean(e.detail.value) });
-    this.syncState();
+    await getRepository().updateSceneSettings(scene.id, { allowAnonymous: Boolean(e.detail.value) });
+    await this.syncState();
   },
 
   onRevokeInvite() {
@@ -117,43 +118,51 @@ Page({
       title: '撤销旧分享链接',
       content: '重置后，之前发出的小程序卡片将无法再进入小院挂灯，但已收到的灯签完整保留。确定重置吗？',
       confirmColor: '#C8362B',
-      success: (res) => {
+      success: async (res) => {
         if (!res.confirm) return;
-        getSceneService().revokeInviteToken(scene.id);
-        this.syncState();
+        triggerHaptic('medium');
+        await getRepository().revokeInviteToken(scene.id);
+        await this.syncState();
         wx.showToast({ title: '已生成新分享凭证', icon: 'success' });
       },
     });
   },
 
-  onToggleFireworks(e: WechatMiniprogram.SwitchChange) {
-    getSceneService().updatePreferences({ enableFireworks: Boolean(e.detail.value) });
-    this.syncState();
+  async onToggleFireworks(e: WechatMiniprogram.SwitchChange) {
+    await getRepository().updatePreferences({ enableFireworks: Boolean(e.detail.value) });
+    await this.syncState();
   },
 
-  onToggleReduceMotion(e: WechatMiniprogram.SwitchChange) {
-    getSceneService().updatePreferences({ reduceMotion: Boolean(e.detail.value) });
-    this.syncState();
+  async onToggleReduceMotion(e: WechatMiniprogram.SwitchChange) {
+    await getRepository().updatePreferences({ reduceMotion: Boolean(e.detail.value) });
+    await this.syncState();
   },
 
-  onToggleSound(e: WechatMiniprogram.SwitchChange) {
-    getSceneService().updatePreferences({ enableSound: Boolean(e.detail.value) });
-    this.syncState();
+  async onToggleHaptics(e: WechatMiniprogram.SwitchChange) {
+    await getRepository().updatePreferences({ enableHaptics: Boolean(e.detail.value) });
+    await this.syncState();
   },
 
-  onToggleViewerRole() {
+  async onToggleSound(e: WechatMiniprogram.SwitchChange) {
+    await getRepository().updatePreferences({ enableSound: Boolean(e.detail.value) });
+    await this.syncState();
+  },
+
+  async onToggleViewerRole() {
+    triggerHaptic('light');
     const next: ViewerRole = this.data.prefs.mockViewerRole === 'owner' ? 'visitor' : 'owner';
-    getSceneService().updatePreferences({ mockViewerRole: next });
-    this.syncState();
+    await getRepository().updatePreferences({ mockViewerRole: next });
+    await this.syncState();
     wx.showToast({
-      title: next === 'owner' ? '已切至院主视角' : '已切至好友视角',
+      title: next === 'visitor' ? '已切至好友视角，返回小院查看' : '已切回院主视角',
       icon: 'none',
     });
   },
 
-  onToggleMockUnlock(e: WechatMiniprogram.SwitchChange) {
-    getSceneService().updatePreferences({ mockForceUnlocked: Boolean(e.detail.value) });
-    this.syncState();
+  async onToggleMockUnlock(e: WechatMiniprogram.SwitchChange) {
+    triggerHaptic('light');
+    await getRepository().updatePreferences({ mockForceUnlocked: Boolean(e.detail.value) });
+    await this.syncState();
     wx.showToast({
       title: e.detail.value ? '已模拟除夕解封态' : '已恢复时间锁封缄态',
       icon: 'none',
@@ -165,9 +174,9 @@ Page({
       title: '清空本地演示数据',
       content: '确定清空当前小院与灯签，回到初始状态重新体验吗？',
       confirmColor: '#C8362B',
-      success: (res) => {
+      success: async (res) => {
         if (!res.confirm) return;
-        getSceneService().resetDemoState();
+        await getRepository().resetDemoState();
         wx.reLaunch({ url: '/pages/home/home' });
       },
     });

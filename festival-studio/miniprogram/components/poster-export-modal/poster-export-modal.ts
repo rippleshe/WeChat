@@ -1,8 +1,28 @@
+import { COURTYARD_SLOTS } from '../../themes/lantern-2027';
+import type { PublicContributionView } from '../../types/domain';
+import { triggerHaptic } from '../../utils/haptics';
+
+function loadCanvasImage(canvas: WechatMiniprogram.Canvas, src: string): Promise<WechatMiniprogram.Image | null> {
+  return new Promise((resolve) => {
+    if (!src) {
+      resolve(null);
+      return;
+    }
+    const img = canvas.createImage();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
 Component({
   properties: {
     visible: { type: Boolean, value: false },
     title: { type: String, value: '我的新春灯院' },
     plaque: { type: String, value: '灯火可亲' },
+    skinImage: { type: String, value: '/assets/scenes/scene_plum_courtyard.png' },
+    contributions: { type: Array, value: [] },
+    pageIndex: { type: Number, value: 0 },
     lanternCount: { type: Number, value: 0 },
     atmosphereTitle: { type: String, value: '万家灯火' },
     unlockDateLabel: { type: String, value: '2027.02.05 20:00' },
@@ -39,7 +59,7 @@ Component({
       query
         .select('#courtyardPosterCanvas')
         .fields({ node: true, size: true })
-        .exec((res) => {
+        .exec(async (res) => {
           const item = res && res[0];
           if (!item || !item.node) {
             this.setData({ rendering: false });
@@ -47,7 +67,7 @@ Component({
           }
           const canvas = item.node as WechatMiniprogram.Canvas;
           const ctx = canvas.getContext('2d');
-          const dpr = wx.getWindowInfo().pixelRatio || 2;
+          const dpr = (typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo().pixelRatio : 2) || 2;
           const w = item.width;
           const h = item.height;
           canvas.width = Math.round(w * dpr);
@@ -55,104 +75,125 @@ Component({
           ctx.scale(dpr, dpr);
           (this as unknown as Record<string, unknown>)._canvas = canvas;
 
-          // 1. Palace red-gold night sky gradient
-          const grad = ctx.createLinearGradient(0, 0, 0, h * 0.78);
-          grad.addColorStop(0, '#240D12');
-          grad.addColorStop(0.55, '#4A1820');
-          grad.addColorStop(1, '#712527');
-          ctx.fillStyle = grad;
+          // 1. Warm Xuan-paper outer scroll background
+          ctx.fillStyle = '#FAF3E6';
           ctx.fillRect(0, 0, w, h);
 
-          // 2. Warm Xuan paper bottom footer
-          ctx.fillStyle = '#FAF3E6';
-          ctx.fillRect(0, h * 0.74, w, h * 0.26);
+          // 2. Load real courtyard skin + real lit lantern PNGs in parallel!
+          const list = ((this.data.contributions as PublicContributionView[]) || []).filter(
+            (c) => c.pageIndex === this.data.pageIndex
+          );
+          const [bgImg, ...lanternImgs] = await Promise.all([
+            loadCanvasImage(canvas, this.data.skinImage),
+            ...list.map((c) => loadCanvasImage(canvas, c.lanternImage)),
+          ]);
+          const customDrawImgs = await Promise.all(
+            list.map((c) => loadCanvasImage(canvas, c.customDrawingPath || ''))
+          );
 
-          // 3. Outer subtle gold border frame
-          ctx.strokeStyle = 'rgba(245, 194, 91, 0.72)';
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(12, 12, w - 24, h - 24);
+          // 3. Draw framed courtyard scene inside a refined paper-scroll window
+          const padX = 14;
+          const padTop = 14;
+          const sceneW = w - padX * 2;
+          const sceneH = Math.round(h * 0.74);
 
-          // 4. Moon & warm lantern glow circles
-          ctx.fillStyle = '#FDE5A8';
+          ctx.save();
           ctx.beginPath();
-          ctx.arc(w * 0.8, h * 0.14, 18, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.rect(padX, padTop, sceneW, sceneH);
+          ctx.clip();
 
-          const lanternCoords = [
-            [w * 0.28, h * 0.44, '#E36E3D'],
-            [w * 0.5, h * 0.41, '#F5C25B'],
-            [w * 0.72, h * 0.45, '#C8362B'],
-            [w * 0.39, h * 0.57, '#F4BD68'],
-            [w * 0.62, h * 0.58, '#DF5641'],
-          ] as Array<[number, number, string]>;
-
-          // Curved red eaves
-          ctx.strokeStyle = '#F5C25B';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(14, h * 0.28);
-          ctx.quadraticCurveTo(w * 0.5, h * 0.34, w - 14, h * 0.28);
-          ctx.stroke();
-
-          // Plaque box
-          const pw = 108;
-          const ph = 30;
-          ctx.fillStyle = '#9E231D';
-          ctx.fillRect((w - pw) / 2, h * 0.27, pw, ph);
-          ctx.strokeStyle = '#F5C25B';
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect((w - pw) / 2, h * 0.27, pw, ph);
-          ctx.fillStyle = '#FDE5A8';
-          ctx.font = '600 15px serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(this.data.plaque, w / 2, h * 0.27 + 20);
-
-          // Stylized glowing paper lanterns
-          for (const [lx, ly, col] of lanternCoords) {
-            ctx.fillStyle = 'rgba(245, 194, 91, 0.22)';
-            ctx.beginPath();
-            ctx.arc(lx, ly, 28, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = col;
-            ctx.beginPath();
-            ctx.arc(lx, ly, 15, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.strokeStyle = '#F5C25B';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.moveTo(lx, ly + 15);
-            ctx.lineTo(lx, ly + 28);
-            ctx.stroke();
+          if (bgImg) {
+            ctx.drawImage(bgImg, padX, padTop, sceneW, sceneH);
+          } else {
+            const grad = ctx.createLinearGradient(0, padTop, 0, padTop + sceneH);
+            grad.addColorStop(0, '#240D12');
+            grad.addColorStop(0.6, '#4A1820');
+            grad.addColorStop(1, '#712527');
+            ctx.fillStyle = grad;
+            ctx.fillRect(padX, padTop, sceneW, sceneH);
           }
 
-          // Top title
+          // Subtle warm lantern ambiance overlay
+          const warm = ctx.createRadialGradient(w / 2, padTop + sceneH * 0.5, 10, w / 2, padTop + sceneH * 0.5, sceneW * 0.65);
+          warm.addColorStop(0, 'rgba(245, 194, 91, 0.28)');
+          warm.addColorStop(1, 'rgba(245, 194, 91, 0)');
+          ctx.fillStyle = warm;
+          ctx.fillRect(padX, padTop, sceneW, sceneH);
+
+          // 4. Draw EVERY real lit lantern at its exact normalized slot coordinates!
+          list.forEach((c, idx) => {
+            const slot = COURTYARD_SLOTS[c.slotIndex];
+            const img = lanternImgs[idx];
+            if (!slot || !img) return;
+            const cx = padX + (slot.x / 100) * sceneW;
+            const cy = padTop + (slot.y / 100) * sceneH;
+            const lw = Math.round(44 * slot.scale);
+            const lh = Math.round(54 * slot.scale);
+
+            // Soft amber lantern glow
+            const lg = ctx.createRadialGradient(cx, cy + lh * 0.3, 2, cx, cy + lh * 0.3, lw * 0.72);
+            lg.addColorStop(0, 'rgba(245, 194, 91, 0.55)');
+            lg.addColorStop(1, 'rgba(245, 194, 91, 0)');
+            ctx.fillStyle = lg;
+            ctx.beginPath();
+            ctx.arc(cx, cy + lh * 0.3, lw * 0.72, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.drawImage(img, cx - lw / 2, cy - lh * 0.16, lw, lh);
+            const diyImg = customDrawImgs[idx];
+            if (diyImg) {
+              ctx.drawImage(diyImg, cx - lw * 0.22, cy + lh * 0.14, lw * 0.44, lh * 0.34);
+            }
+          });
+
+          // 5. Plaque & Title inside top of scene
           ctx.fillStyle = '#FFFBF3';
-          ctx.font = '700 20px serif';
+          ctx.font = '700 18px serif';
           ctx.textAlign = 'center';
-          ctx.fillText(this.data.title, w / 2, h * 0.14);
+          ctx.fillText(this.data.title, w / 2, padTop + 34);
 
           ctx.fillStyle = '#FDE5A8';
-          ctx.font = '500 12px sans-serif';
-          ctx.fillText(`${this.data.atmosphereTitle} · 已亮 ${this.data.lanternCount} 盏花灯`, w / 2, h * 0.2);
+          ctx.font = '500 11px sans-serif';
+          ctx.fillText(`${this.data.atmosphereTitle} · 已亮 ${this.data.lanternCount} 盏花灯`, w / 2, padTop + 54);
 
-          // Footer invitation text on Xuan paper
+          const pw = 92;
+          const ph = 24;
+          const py = padTop + sceneH * 0.25;
+          ctx.fillStyle = '#9E231D';
+          ctx.fillRect((w - pw) / 2, py, pw, ph);
+          ctx.strokeStyle = '#F5C25B';
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect((w - pw) / 2, py, pw, ph);
+          ctx.fillStyle = '#FDE5A8';
+          ctx.font = '600 13px serif';
+          ctx.fillText(this.data.plaque, w / 2, py + 17);
+
+          ctx.restore();
+
+          // Gold inner frame border around courtyard window
+          ctx.strokeStyle = '#D8A762';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(padX, padTop, sceneW, sceneH);
+
+          // 6. Refined Xuan-paper footer with seal stamp
+          const footY = padTop + sceneH;
           ctx.fillStyle = '#2B1E1A';
           ctx.font = '600 15px serif';
-          ctx.fillText('邀你来点亮一盏新春花灯', w / 2, h * 0.82);
+          ctx.textAlign = 'left';
+          ctx.fillText('邀你来点亮一盏新春花灯', 22, footY + 34);
 
           ctx.fillStyle = '#6B5248';
           ctx.font = '400 11px sans-serif';
-          ctx.fillText(`约定 ${this.data.unlockDateLabel} 一起拆灯签`, w / 2, h * 0.88);
+          ctx.fillText(`约定 ${this.data.unlockDateLabel} 一同拆灯签`, 22, footY + 56);
 
           // Red seal stamp on bottom right
           ctx.strokeStyle = '#C8362B';
           ctx.lineWidth = 1.5;
-          ctx.strokeRect(w - 54, h * 0.81, 30, 30);
+          ctx.strokeRect(w - 54, footY + 22, 32, 32);
           ctx.fillStyle = '#C8362B';
           ctx.font = '600 11px serif';
-          ctx.fillText('丁未', w - 39, h * 0.81 + 19);
+          ctx.textAlign = 'center';
+          ctx.fillText('丁未', w - 38, footY + 42);
 
           this.setData({ rendering: false });
         });
@@ -161,6 +202,7 @@ Component({
     onSaveAlbum() {
       const canvas = (this as unknown as Record<string, unknown>)._canvas as WechatMiniprogram.Canvas | null;
       if (!canvas) return;
+      triggerHaptic('light');
       wx.canvasToTempFilePath({
         canvas,
         fileType: 'png',
@@ -168,13 +210,13 @@ Component({
           wx.saveImageToPhotosAlbum({
             filePath: res.tempFilePath,
             success: () => {
-              wx.showToast({ title: '已保存到相册', icon: 'success' });
+              wx.showToast({ title: '年画海报已存入相册', icon: 'success' });
               this.triggerEvent('close');
             },
             fail: () => {
               wx.showModal({
                 title: '需要相册权限',
-                content: '请在小程序设置中允许保存到相册，或先预览截图保存。',
+                content: '请在设置中允许保存到相册，或先全屏预览长按保存。',
                 confirmText: '预览海报',
                 confirmColor: '#C8362B',
                 success: (m) => {

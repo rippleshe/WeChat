@@ -1,7 +1,8 @@
-import { getSceneService } from '../../services/sceneService';
+import { getRepository } from '../../services/repository';
 import { CROSS_FESTIVAL_CATALOG } from '../../themes/lantern-2027';
 import type { PublicContributionView } from '../../types/domain';
 import { formatUnlockDateLabel } from '../../utils/date';
+import { triggerHaptic } from '../../utils/haptics';
 
 interface VoucherListItem {
   contributionId: string;
@@ -21,22 +22,22 @@ Page({
     vouchers: [] as VoucherListItem[],
     festivals: CROSS_FESTIVAL_CATALOG,
     showReveal: false,
-    selectedLetter: null as PublicContributionView | null,
+    activeRevealId: '',
   },
 
   onShow() {
-    this.loadData();
+    void this.loadData();
   },
 
-  loadData() {
-    const svc = getSceneService();
-    const sceneId = svc.getMySceneId();
+  async loadData() {
+    const repo = getRepository();
+    const sceneId = await repo.getMySceneId();
     if (!sceneId) {
       this.setData({ sceneId: '', letters: [], vouchers: [], isUnlocked: false });
       return;
     }
 
-    const view = svc.getSceneView(sceneId, 'owner');
+    const view = await repo.getSceneView(sceneId, 'owner');
     const vouchers: VoucherListItem[] = [];
     for (const c of view.contributions) {
       if (!c.isLocked && c.voucher) {
@@ -61,14 +62,15 @@ Page({
 
   onSwitchTab(e: WechatMiniprogram.TouchEvent) {
     const tab = String(e.currentTarget.dataset.tab || 'letters') as 'letters' | 'vouchers' | 'festivals';
+    triggerHaptic('light');
     this.setData({ activeTab: tab });
   },
 
   onTapLetter(e: WechatMiniprogram.TouchEvent) {
     const id = String(e.currentTarget.dataset.id || '');
-    const found = this.data.letters.find((l) => l.id === id) || null;
-    if (!found) return;
-    this.setData({ selectedLetter: found, showReveal: true });
+    if (!id) return;
+    triggerHaptic('light');
+    this.setData({ activeRevealId: id, showReveal: true });
   },
 
   onCloseReveal() {
@@ -77,34 +79,33 @@ Page({
 
   onTearVoucher(e: WechatMiniprogram.TouchEvent) {
     const id = String(e.currentTarget.dataset.id || '');
-    this.redeemById(id);
+    triggerHaptic('medium');
+    void this.redeemById(id);
   },
 
   onRedeemFromModal(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
-    this.redeemById(e.detail.id);
+    void this.redeemById(e.detail.id);
   },
 
-  redeemById(contributionId: string) {
-    const res = getSceneService().redeemVoucher(this.data.sceneId, contributionId);
+  async redeemById(contributionId: string) {
+    const res = await getRepository().redeemVoucher(this.data.sceneId, contributionId);
     if (!res.ok) {
       wx.showToast({ title: res.error || '核销失败', icon: 'none' });
       return;
     }
-    this.loadData();
-    const updated = this.data.letters.find((l) => l.id === contributionId) || null;
-    this.setData({ selectedLetter: updated });
+    await this.loadData();
     wx.showToast({ title: '已撕票兑现这份约定', icon: 'success' });
   },
 
-  onDeleteFromModal(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
-    getSceneService().deleteContribution(this.data.sceneId, e.detail.id);
-    this.setData({ showReveal: false, selectedLetter: null });
-    this.loadData();
+  async onDeleteFromModal(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
+    await getRepository().deleteContribution(this.data.sceneId, e.detail.id);
+    this.setData({ showReveal: false, activeRevealId: '' });
+    await this.loadData();
     wx.showToast({ title: '已收起', icon: 'none' });
   },
 
-  onReportFromModal(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
-    getSceneService().reportContribution(this.data.sceneId, e.detail.id);
+  async onReportFromModal(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
+    await getRepository().reportContribution(this.data.sceneId, e.detail.id);
     wx.showToast({ title: '已记录举报', icon: 'none' });
   },
 

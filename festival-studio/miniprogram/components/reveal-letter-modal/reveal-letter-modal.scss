@@ -142,11 +142,43 @@
   align-items: center;
   justify-content: space-between;
   gap: 16rpx;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+
+  &.is-tearing {
+    transform: translateX(18rpx) rotate(1.5deg);
+    opacity: 0.72;
+  }
 
   &.is-redeemed {
     background-color: #EEF5F1;
     border-color: rgba(41, 86, 65, 0.45);
   }
+}
+
+.book-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6rpx 8rpx;
+}
+
+.book-nav {
+  padding: 10rpx 20rpx;
+  border-radius: $radius-sm;
+  background-color: $color-paper;
+  border: 2rpx solid $color-border;
+  font-size: $text-t5;
+  color: $color-ink-primary;
+
+  &.is-disabled {
+    opacity: 0.36;
+  }
+}
+
+.book-counter {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  font-weight: 500;
 }
 
 .stub-left {

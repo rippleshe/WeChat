@@ -14,16 +14,27 @@ export interface IAppOption {
 
 function measureNavMetrics(): NavMetrics {
   try {
-    const win = wx.getWindowInfo();
+    let statusBarHeight = 44;
+    let windowWidth = 390;
+
+    if (typeof wx.getWindowInfo === 'function') {
+      const win = wx.getWindowInfo();
+      statusBarHeight = win.statusBarHeight || 44;
+      windowWidth = win.windowWidth || 390;
+    } else if (typeof wx.getSystemInfoSync === 'function') {
+      const sys = wx.getSystemInfoSync();
+      statusBarHeight = sys.statusBarHeight || 44;
+      windowWidth = sys.windowWidth || 390;
+    }
+
     const menu = wx.getMenuButtonBoundingClientRect();
-    const statusBarHeight = win.statusBarHeight || 44;
     const gap = Math.max(4, menu.top - statusBarHeight);
     const navBarHeight = menu.height + gap * 2;
     return {
       statusBarHeight,
       navBarHeight,
       totalHeight: statusBarHeight + navBarHeight,
-      capsuleRightGap: win.windowWidth - menu.left + 8,
+      capsuleRightGap: Math.max(96, windowWidth - menu.left + 8),
     };
   } catch {
     return {

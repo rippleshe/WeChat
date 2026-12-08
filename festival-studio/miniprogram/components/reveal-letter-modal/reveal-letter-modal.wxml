@@ -1,46 +1,52 @@
-<view wx:if="{{visible && item && item.id}}" class="modal-mask" bindtap="onClose">
+<view wx:if="{{visible && currentItem}}" class="modal-mask" bindtap="onClose">
   <view class="letter-card" catchtap="noop">
-    <!-- 顶部纸灯与落款 -->
+    <!-- 顶部纸灯与落款 + 翻阅页码 -->
     <view class="card-head">
       <view class="lantern-badge">
-        <image class="badge-img" src="{{item.lanternImage}}" mode="aspectFit" />
+        <image class="badge-img" src="{{currentItem.lanternImage}}" mode="aspectFit" />
         <image
-          wx:if="{{item.customDrawingPath}}"
+          wx:if="{{currentItem.customDrawingPath}}"
           class="badge-diy"
-          src="{{item.customDrawingPath}}"
+          src="{{currentItem.customDrawingPath}}"
           mode="aspectFit"
         />
       </view>
       <view class="head-meta">
-        <text class="sender-title">{{item.senderDisplay}} · {{item.lanternLabel}}</text>
-        <text class="unlock-sub">{{item.isLocked ? '灯签已火漆封缄 · 到点解封' : '灯签已解封 · 珍藏此份暖意'}}</text>
+        <text class="sender-title">{{currentItem.senderDisplay}} · {{currentItem.lanternLabel}}</text>
+        <text class="unlock-sub">
+          {{currentItem.isLocked ? '灯签已火漆封缄，到点解封' : '岁夜灯签簿 · 已解封珍藏'}}
+        </text>
       </view>
-      <view class="red-seal">吉印</view>
+      <view class="red-seal">{{currentItem.isLocked ? '封缄' : '吉印'}}</view>
     </view>
 
-    <!-- 锁定态：严格不展示正文，强化期待感 -->
-    <view wx:if="{{item.isLocked}}" class="locked-panel">
+    <!-- 锁定态：严禁展示正文 -->
+    <view wx:if="{{currentItem.isLocked}}" class="locked-panel">
       <image class="lock-icon" src="/assets/icons/lock.png" mode="aspectFit" />
-      <text class="locked-title">将在 {{unlockDateLabel}} 一同拆开</text>
+      <text class="locked-title">将于 {{unlockDateLabel}} 一同拆开</text>
       <text class="locked-desc">
-        {{item.hasVoucher ? '这盏灯里还悄悄夹了一张「开春小约定卡」，等约定时刻一起揭晓。' : '为守护仪式感，灯签正文在约定时刻前严格封存。'}}
+        {{currentItem.hasVoucher ? '这盏灯里还悄悄夹了一张「开春小约定卡」，等约定时刻一起揭晓。' : '为守护仪式感，灯签正文在约定时刻前严格封存。'}}
       </text>
     </view>
 
-    <!-- 已解锁态：展开宣纸正文与约定卡 -->
+    <!-- 已解锁态：展开宣纸正文与撕票核销约定卡 -->
     <view wx:else class="unlocked-panel">
       <view class="quote-paper">
-        <text class="quote-text">“{{item.message}}”</text>
+        <text class="quote-text">“{{currentItem.message}}”</text>
       </view>
 
-      <!-- 可撕票核销的开春小约定卡 -->
-      <view wx:if="{{item.voucher}}" class="voucher-stub {{item.voucher.status === 'redeemed' ? 'is-redeemed' : ''}}">
+      <view
+        wx:if="{{currentItem.voucher}}"
+        class="voucher-stub {{currentItem.voucher.status === 'redeemed' ? 'is-redeemed' : ''}} {{tearing ? 'is-tearing' : ''}}"
+      >
         <view class="stub-left">
-          <text class="stub-title">{{item.voucher.title}}</text>
-          <text class="stub-note">{{item.voucher.status === 'redeemed' ? '已撕下票根兑现这份约定' : item.voucher.note}}</text>
+          <text class="stub-title">{{currentItem.voucher.title}}</text>
+          <text class="stub-note">
+            {{currentItem.voucher.status === 'redeemed' ? '已撕下票根兑现这份美好约定' : currentItem.voucher.note}}
+          </text>
         </view>
         <button
-          wx:if="{{item.voucher.status === 'active'}}"
+          wx:if="{{currentItem.voucher.status === 'active'}}"
           class="tear-btn"
           bindtap="onRedeem"
         >撕票核销</button>
@@ -48,10 +54,17 @@
       </view>
     </view>
 
+    <!-- 左右翻阅「岁夜灯签簿」导航条（当有多盏灯时出现） -->
+    <view wx:if="{{totalCount > 1}}" class="book-pager">
+      <button class="book-nav {{currentIndex <= 0 ? 'is-disabled' : ''}}" bindtap="onPrev">‹ 上一盏</button>
+      <text class="book-counter">第 {{currentIndex + 1}} / {{totalCount}} 盏</text>
+      <button class="book-nav {{currentIndex >= totalCount - 1 ? 'is-disabled' : ''}}" bindtap="onNext">下一盏 ›</button>
+    </view>
+
     <!-- 底部操作与治理入口 -->
     <view class="card-actions">
       <button class="btn-festive-primary primary-act" bindtap="onClose">
-        {{item.isLocked ? '静候拆灯签' : '收进小收藏'}}
+        {{currentItem.isLocked ? '静候拆灯签' : '收进小收藏'}}
       </button>
       <view class="gov-row">
         <button wx:if="{{isOwner}}" class="gov-link is-danger" bindtap="onDelete">收起这盏灯</button>

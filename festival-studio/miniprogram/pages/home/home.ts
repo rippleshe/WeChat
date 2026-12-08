@@ -1,11 +1,12 @@
 import type { IAppOption } from '../../app';
-import { getSceneService } from '../../services/sceneService';
+import { getRepository } from '../../services/repository';
 import {
   DEFAULT_REVEAL_AT_MS,
   getLanternById,
 } from '../../themes/lantern-2027';
 import type { PublicContributionView } from '../../types/domain';
 import { formatCountdownText } from '../../utils/date';
+import { triggerHaptic } from '../../utils/haptics';
 
 const DEMO_LANTERNS: PublicContributionView[] = [
   { id: 'd0', pageIndex: 0, slotIndex: 0, lanternId: 'lantern_lion', lanternLabel: '醒狮小花灯', lanternImage: '/assets/lanterns/lantern_lion.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
@@ -24,7 +25,7 @@ Page({
     demoPlaque: '灯火可亲',
     demoLanterns: DEMO_LANTERNS,
     selectedDemoId: '',
-    selectedDemoTip: '示例小院 · 轻点枝头花灯可看寓意',
+    selectedDemoTip: '轻点枝头花灯，看看每盏灯藏着的祝福寓意',
     countdownText: formatCountdownText(DEFAULT_REVEAL_AT_MS),
     showFortune: false,
     enableFireworks: true,
@@ -32,17 +33,25 @@ Page({
   },
 
   onLoad() {
+    try {
+      wx.showShareMenu({
+        withShareTicket: true,
+        menus: ['shareAppMessage', 'shareTimeline'],
+      });
+    } catch {
+      // ignore
+    }
     const app = getApp<IAppOption>();
     if (app && app.globalData && app.globalData.navMetrics) {
       this.setData({ headTopPx: app.globalData.navMetrics.totalHeight + 10 });
     }
   },
 
-  onShow() {
-    const svc = getSceneService();
-    const prefs = svc.getPreferences();
+  async onShow() {
+    const repo = getRepository();
+    const [myId, prefs] = await Promise.all([repo.getMySceneId(), repo.getPreferences()]);
     this.setData({
-      hasMyScene: Boolean(svc.getMySceneId()),
+      hasMyScene: Boolean(myId),
       countdownText: formatCountdownText(DEFAULT_REVEAL_AT_MS),
       enableFireworks: prefs.enableFireworks,
       reduceMotion: prefs.reduceMotion,
@@ -56,11 +65,12 @@ Page({
     const asset = getLanternById(item.lanternId);
     this.setData({
       selectedDemoId: id,
-      selectedDemoTip: `${asset.label} · ${asset.blessing}`,
+      selectedDemoTip: `${asset.label}：${asset.blessing}`,
     });
   },
 
   onPrimaryAction() {
+    triggerHaptic('light');
     if (this.data.hasMyScene) {
       wx.navigateTo({ url: '/pages/space/space' });
     } else {
@@ -81,6 +91,7 @@ Page({
   },
 
   onOpenFortune() {
+    triggerHaptic('light');
     this.setData({ showFortune: true });
   },
 
@@ -92,6 +103,14 @@ Page({
     return {
       title: '邀你一起点亮 2027 一院暖灯，除夕夜拆灯签',
       path: '/pages/home/home',
+      imageUrl: '/assets/share/share_cover.jpg',
+    };
+  },
+
+  onShareTimeline() {
+    return {
+      title: '2027 一院暖灯：和在乎的人一起点亮新春花灯',
+      imageUrl: '/assets/share/share_cover.jpg',
     };
   },
 });

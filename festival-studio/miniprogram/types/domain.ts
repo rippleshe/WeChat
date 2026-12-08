@@ -110,6 +110,7 @@ export interface UserPreferences {
   enableFireworks: boolean;
   reduceMotion: boolean;
   enableSound: boolean; // 默认 false，遵循 DESIGN.md
+  enableHaptics: boolean; // 物理触觉微震反馈
   mockViewerRole: ViewerRole;
   mockForceUnlocked: boolean;
 }

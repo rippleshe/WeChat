@@ -1,5 +1,5 @@
 import type { IAppOption } from '../../app';
-import { getSceneService } from '../../services/sceneService';
+import { getRepository } from '../../services/repository';
 import { getSkinById } from '../../themes/lantern-2027';
 import type {
   AtmosphereInfo,
@@ -9,11 +9,13 @@ import type {
   ViewerRole,
 } from '../../types/domain';
 import { formatUnlockDateLabel } from '../../utils/date';
+import { triggerHaptic } from '../../utils/haptics';
 
 Page({
   data: {
     headTopPx: 98,
     sceneId: '',
+    inviteRevoked: false,
     scene: null as SceneRecord | null,
     skinImage: '/assets/scenes/scene_plum_courtyard.png',
     atmosphere: {
@@ -28,14 +30,16 @@ Page({
     currentPage: 0,
     totalPages: 1,
     viewerRole: 'owner' as ViewerRole,
+    visitorJustLit: false,
     prefs: {
       enableFireworks: true,
       reduceMotion: false,
       enableSound: false,
+      enableHaptics: true,
       mockViewerRole: 'owner',
       mockForceUnlocked: false,
     } as UserPreferences,
-    statusMessage: '院子刚支好，等第一位朋友来点灯。',
+    recentHint: '院子刚支好，等第一位朋友来点灯。',
     unlockDateLabel: '2027.02.05 20:00',
     justLitSlot: -1,
     pendingSlotIndex: -1,
@@ -45,57 +49,73 @@ Page({
     showReveal: false,
     showFortune: false,
     showPoster: false,
-    selectedContribution: null as PublicContributionView | null,
+    activeRevealId: '',
   },
 
-  onLoad(options: Record<string, string | undefined>) {
+  async onLoad(options: Record<string, string | undefined>) {
+    try {
+      wx.showShareMenu({
+        withShareTicket: true,
+        menus: ['shareAppMessage', 'shareTimeline'],
+      });
+    } catch {
+      // ignore in unsupported env
+    }
+
     const app = getApp<IAppOption>();
     if (app && app.globalData && app.globalData.navMetrics) {
       this.setData({ headTopPx: app.globalData.navMetrics.totalHeight + 6 });
     }
-    const svc = getSceneService();
-    const incomingId = options.sceneId || svc.getMySceneId() || '';
+
+    const repo = getRepository();
+    const incomingId = options.sceneId || (await repo.getMySceneId()) || '';
     this.setData({ sceneId: incomingId });
 
-    // If opened via invite link token, validate token and enter visitor mode
     if (options.sceneId && options.inviteToken) {
-      const valid = svc.validateInvite(options.sceneId, options.inviteToken);
+      const valid = await repo.validateInvite(options.sceneId, options.inviteToken);
       if (!valid) {
-        wx.showToast({ title: '该邀请链接已由院主撤销', icon: 'none' });
-      } else {
-        svc.updatePreferences({ mockViewerRole: 'visitor' });
+        this.setData({ inviteRevoked: true, scene: null });
+        return;
       }
+      await repo.updatePreferences({ mockViewerRole: 'visitor' });
     }
   },
 
   onShow() {
-    this.refreshScene();
+    if (!this.data.inviteRevoked) {
+      void this.refreshScene();
+    }
   },
 
-  refreshScene() {
-    const svc = getSceneService();
-    const prefs = svc.getPreferences();
-    const targetId = this.data.sceneId || svc.getMySceneId() || '';
+  async refreshScene() {
+    const repo = getRepository();
+    const prefs = await repo.getPreferences();
+    const targetId = this.data.sceneId || (await repo.getMySceneId()) || '';
     if (!targetId) {
       this.setData({ scene: null, prefs });
       return;
     }
 
     try {
-      const view = svc.getSceneView(targetId, prefs.mockViewerRole);
+      const view = await repo.getSceneView(targetId, prefs.mockViewerRole);
       const skin = getSkinById(view.scene.skinId);
       const unlockLabel = formatUnlockDateLabel(view.scene.revealAt);
       const safePage = Math.min(this.data.currentPage, Math.max(0, view.totalPages - 1));
 
-      let statusMessage = '院子刚支好，等第一位朋友来点灯。';
+      let recentHint = '院子刚支好，等第一位朋友来点灯。';
       if (view.contributions.length > 0) {
-        statusMessage = view.isUnlocked
-          ? `灯签已解封，轻点 ${view.contributions.length} 盏花灯读心里话。`
-          : `已有 ${view.contributions.length} 位朋友点亮灯火 · ${unlockLabel} 拆签`;
+        const latest = view.contributions[view.contributions.length - 1];
+        if (view.isUnlocked) {
+          recentHint = `灯签已解封，轻点枝头花灯可翻阅全部 ${view.contributions.length} 份心意。`;
+        } else {
+          const voucherTail = latest.hasVoucher ? '，还藏了一张小约定卡' : '';
+          recentHint = `最新一盏：${latest.senderDisplay}点亮了${latest.lanternLabel}${voucherTail}（${unlockLabel} 拆签）`;
+        }
       }
 
       this.setData({
         sceneId: targetId,
+        inviteRevoked: false,
         scene: view.scene,
         skinImage: skin.image,
         atmosphere: view.atmosphere,
@@ -104,7 +124,7 @@ Page({
         currentPage: safePage,
         viewerRole: prefs.mockViewerRole,
         prefs,
-        statusMessage,
+        recentHint,
         unlockDateLabel: unlockLabel,
       });
     } catch {
@@ -114,10 +134,9 @@ Page({
 
   onSelectLantern(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
     const id = e.detail.id;
-    const found = this.data.contributions.find((c) => c.id === id) || null;
-    if (!found) return;
+    if (!id) return;
     this.setData({
-      selectedContribution: found,
+      activeRevealId: id,
       showReveal: true,
     });
   },
@@ -136,14 +155,6 @@ Page({
     });
   },
 
-  onTapSubAction() {
-    if (this.data.viewerRole === 'visitor') {
-      wx.navigateTo({ url: '/pages/setup/setup' });
-      return;
-    }
-    this.onOpenComposer();
-  },
-
   onCloseComposer() {
     this.setData({ showComposer: false });
   },
@@ -157,6 +168,7 @@ Page({
   },
 
   onCompleteHandDraw(e: WechatMiniprogram.CustomEvent<{ tempFilePath: string }>) {
+    triggerHaptic('light');
     this.setData({
       pendingDrawingPath: e.detail.tempFilePath,
       showHandDraw: false,
@@ -164,7 +176,7 @@ Page({
     wx.showToast({ title: '已印上素宣灯面', icon: 'success' });
   },
 
-  onSubmitLantern(
+  async onSubmitLantern(
     e: WechatMiniprogram.CustomEvent<{
       lanternId: string;
       message: string;
@@ -175,8 +187,8 @@ Page({
       idempotencyKey: string;
     }>
   ) {
-    const svc = getSceneService();
-    const res = svc.addContribution({
+    const repo = getRepository();
+    const res = await repo.addContribution({
       sceneId: this.data.sceneId,
       lanternId: e.detail.lanternId,
       message: e.detail.message,
@@ -189,20 +201,22 @@ Page({
       idempotencyKey: e.detail.idempotencyKey,
     });
 
-    if (!res.ok || !res.contribution) {
+    if (!res.ok || !res.data) {
       wx.showToast({ title: res.error || '挂灯失败，请重试', icon: 'none' });
       return;
     }
 
-    const litSlot = res.contribution.slotIndex;
-    const litPage = res.contribution.pageIndex;
+    triggerHaptic('medium');
+    const litSlot = res.data.slotIndex;
+    const litPage = res.data.pageIndex;
     this.setData({
       showComposer: false,
       pendingDrawingPath: '',
       currentPage: litPage,
       justLitSlot: litSlot,
+      visitorJustLit: this.data.viewerRole === 'visitor',
     });
-    this.refreshScene();
+    await this.refreshScene();
     wx.showToast({ title: '灯亮啦，暖意已留小院', icon: 'success' });
 
     setTimeout(() => {
@@ -214,16 +228,13 @@ Page({
     this.setData({ showReveal: false });
   },
 
-  onRedeemVoucher(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
-    const svc = getSceneService();
-    const res = svc.redeemVoucher(this.data.sceneId, e.detail.id);
+  async onRedeemVoucher(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
+    const res = await getRepository().redeemVoucher(this.data.sceneId, e.detail.id);
     if (!res.ok) {
       wx.showToast({ title: res.error || '核销失败', icon: 'none' });
       return;
     }
-    this.refreshScene();
-    const updated = this.data.contributions.find((c) => c.id === e.detail.id) || null;
-    this.setData({ selectedContribution: updated });
+    await this.refreshScene();
     wx.showToast({ title: '已撕下票根兑现约定', icon: 'success' });
   },
 
@@ -232,39 +243,31 @@ Page({
       title: '收起这盏灯',
       content: '收起后将不再展示于小院中，确定收起吗？',
       confirmColor: '#C8362B',
-      success: (res) => {
+      success: async (res) => {
         if (!res.confirm) return;
-        getSceneService().deleteContribution(this.data.sceneId, e.detail.id);
-        this.setData({ showReveal: false, selectedContribution: null });
-        this.refreshScene();
+        await getRepository().deleteContribution(this.data.sceneId, e.detail.id);
+        this.setData({ showReveal: false, activeRevealId: '' });
+        await this.refreshScene();
         wx.showToast({ title: '已收进纸盒', icon: 'none' });
       },
     });
   },
 
-  onReportContribution(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
-    getSceneService().reportContribution(this.data.sceneId, e.detail.id);
+  async onReportContribution(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
+    await getRepository().reportContribution(this.data.sceneId, e.detail.id);
     wx.showToast({ title: '已记录举报，感谢维护小院净土', icon: 'none' });
   },
 
   onPrevPage() {
     if (this.data.currentPage <= 0) return;
+    triggerHaptic('light');
     this.setData({ currentPage: this.data.currentPage - 1 });
   },
 
   onNextPage() {
     if (this.data.currentPage >= this.data.totalPages - 1) return;
+    triggerHaptic('light');
     this.setData({ currentPage: this.data.currentPage + 1 });
-  },
-
-  onQuickToggleRole() {
-    const nextRole: ViewerRole = this.data.viewerRole === 'owner' ? 'visitor' : 'owner';
-    getSceneService().updatePreferences({ mockViewerRole: nextRole });
-    this.refreshScene();
-    wx.showToast({
-      title: nextRole === 'visitor' ? '已切至好友点灯视角' : '已切回院主视角',
-      icon: 'none',
-    });
   },
 
   onOpenFortune() {
@@ -301,11 +304,22 @@ Page({
       return {
         title: '邀你一起点亮 2027 一院暖灯',
         path: '/pages/home/home',
+        imageUrl: '/assets/share/share_cover.jpg',
       };
     }
     return {
       title: `快来帮「${scene.title}」点亮一盏新春花灯吧`,
       path: `/pages/space/space?sceneId=${encodeURIComponent(scene.id)}&inviteToken=${encodeURIComponent(scene.inviteToken)}`,
+      imageUrl: '/assets/share/share_cover.jpg',
+    };
+  },
+
+  onShareTimeline() {
+    const scene = this.data.scene;
+    return {
+      title: scene ? `我的「${scene.title}」已亮起 ${this.data.atmosphere.count} 盏花灯，来挂一盏吧` : '2027 一院暖灯 · 邀你点亮新春花灯',
+      query: scene ? `sceneId=${encodeURIComponent(scene.id)}&inviteToken=${encodeURIComponent(scene.inviteToken)}` : '',
+      imageUrl: '/assets/share/share_cover.jpg',
     };
   },
 });

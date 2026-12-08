@@ -39,6 +39,7 @@ function makeDefaultPreferences(): UserPreferences {
     enableFireworks: true,
     reduceMotion: false,
     enableSound: false,
+    enableHaptics: true,
     mockViewerRole: 'owner',
     mockForceUnlocked: false,
   };

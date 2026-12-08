@@ -1,5 +1,6 @@
 import { FORTUNE_SLIPS } from '../../themes/lantern-2027';
 import type { FortuneSlip } from '../../types/domain';
+import { triggerHaptic } from '../../utils/haptics';
 
 Component({
   properties: {
@@ -15,15 +16,65 @@ Component({
     visible(v: boolean) {
       if (v) {
         this.drawRandomSlip();
+        this.startShakeWatch();
+      } else {
+        this.stopShakeWatch();
       }
+    },
+  },
+
+  lifetimes: {
+    created() {
+      (this as unknown as Record<string, unknown>)._lastShakeAt = 0;
+      (this as unknown as Record<string, unknown>)._accelHandler = null;
+    },
+    detached() {
+      this.stopShakeWatch();
     },
   },
 
   methods: {
     noop() {},
 
+    startShakeWatch() {
+      try {
+        const self = this as unknown as Record<string, unknown>;
+        if (self._accelHandler) return;
+        const handler = (res: WechatMiniprogram.OnAccelerometerChangeListenerResult) => {
+          const force = Math.abs(res.x) + Math.abs(res.y) + Math.abs(res.z);
+          const now = Date.now();
+          const last = Number(self._lastShakeAt) || 0;
+          if (force > 2.6 && now - last > 1200) {
+            self._lastShakeAt = now;
+            this.drawRandomSlip();
+          }
+        };
+        self._accelHandler = handler;
+        wx.onAccelerometerChange(handler);
+        wx.startAccelerometer({ interval: 'normal' });
+      } catch {
+        // Simulator without accelerometer: gracefully ignore
+      }
+    },
+
+    stopShakeWatch() {
+      try {
+        const self = this as unknown as Record<string, unknown>;
+        if (self._accelHandler) {
+          wx.offAccelerometerChange(
+            self._accelHandler as unknown as WechatMiniprogram.OffAccelerometerChangeCallback
+          );
+          self._accelHandler = null;
+          wx.stopAccelerometer({});
+        }
+      } catch {
+        // ignore
+      }
+    },
+
     drawRandomSlip() {
       const idx = Math.floor(Math.random() * FORTUNE_SLIPS.length);
+      triggerHaptic('medium');
       this.setData({ shaking: true });
       setTimeout(() => {
         this.setData({
@@ -38,6 +89,7 @@ Component({
     },
 
     onAccept() {
+      triggerHaptic('light');
       wx.showToast({ title: `已收下「${this.data.slip.title}」`, icon: 'success' });
       this.triggerEvent('close');
     },

@@ -109,7 +109,8 @@
 
   <reveal-letter-modal
     visible="{{showReveal}}"
-    item="{{selectedLetter}}"
+    items="{{letters}}"
+    activeId="{{activeRevealId}}"
     unlockDateLabel="{{unlockDateLabel}}"
     isOwner="{{true}}"
     bind:close="onCloseReveal"

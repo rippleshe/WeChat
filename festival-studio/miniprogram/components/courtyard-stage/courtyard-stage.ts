@@ -1,5 +1,6 @@
 import { COURTYARD_SLOTS } from '../../themes/lantern-2027';
 import type { PublicContributionView, SceneSlot } from '../../types/domain';
+import { triggerHaptic } from '../../utils/haptics';
 
 interface RenderedSlot extends SceneSlot {
   contribution: PublicContributionView | null;
@@ -53,11 +54,13 @@ Component({
     onTapLantern(e: WechatMiniprogram.TouchEvent) {
       const id = String(e.currentTarget.dataset.id || '');
       if (!id) return;
+      triggerHaptic('light');
       this.triggerEvent('selectlantern', { id });
     },
 
     onTapEmptySlot(e: WechatMiniprogram.TouchEvent) {
       const slotIndex = Number(e.currentTarget.dataset.slot);
+      triggerHaptic('light');
       this.triggerEvent('selectempty', { slotIndex });
     },
   },

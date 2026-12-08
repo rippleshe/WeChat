@@ -1,4 +1,4 @@
-import { getSceneService } from '../../services/sceneService';
+import { getRepository } from '../../services/repository';
 import {
   COURTYARD_SKINS,
   getSkinById,
@@ -6,6 +6,7 @@ import {
   UNLOCK_TIME_PRESETS,
 } from '../../themes/lantern-2027';
 import type { SceneMode } from '../../types/domain';
+import { triggerHaptic } from '../../utils/haptics';
 
 Page({
   data: {
@@ -78,10 +79,11 @@ Page({
     });
   },
 
-  onConfirmCreate() {
-    const svc = getSceneService();
+  async onConfirmCreate() {
+    triggerHaptic('medium');
+    const repo = getRepository();
     const preset = UNLOCK_TIME_PRESETS[this.data.unlockPresetIndex] || UNLOCK_TIME_PRESETS[0];
-    svc.createScene({
+    await repo.createScene({
       title: this.data.title.trim() || '我的新春灯院',
       plaque: this.data.plaque,
       skinId: this.data.skinId,
