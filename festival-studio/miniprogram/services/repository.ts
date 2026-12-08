@@ -86,6 +86,9 @@ export interface ISceneRepository {
   redeemVoucher(sceneId: string, contributionId: string): Promise<ActionResult>;
   deleteContribution(sceneId: string, contributionId: string): Promise<boolean>;
   reportContribution(sceneId: string, contributionId: string): Promise<boolean>;
+  markContributionOpened(sceneId: string, contributionId: string): Promise<boolean>;
+  getAllMyScenes(): Promise<Array<SceneRecord & { count: number }>>;
+  switchMyScene(sceneId: string): Promise<boolean>;
   resetDemoState(): Promise<void>;
 }
 
@@ -150,6 +153,18 @@ class LocalMockRepository implements ISceneRepository {
 
   async reportContribution(sceneId: string, contributionId: string): Promise<boolean> {
     return getSceneService().reportContribution(sceneId, contributionId);
+  }
+
+  async markContributionOpened(sceneId: string, contributionId: string): Promise<boolean> {
+    return getSceneService().markContributionOpened(sceneId, contributionId);
+  }
+
+  async getAllMyScenes(): Promise<Array<SceneRecord & { count: number }>> {
+    return getSceneService().getAllMyScenes();
+  }
+
+  async switchMyScene(sceneId: string): Promise<boolean> {
+    return getSceneService().switchMyScene(sceneId);
   }
 
   async resetDemoState(): Promise<void> {
@@ -234,6 +249,19 @@ class CloudBaseRepository implements ISceneRepository {
   }
   reportContribution(sceneId: string, contributionId: string) {
     return this.callGateway<boolean>('reportContribution', { sceneId, contributionId });
+  }
+  async markContributionOpened(sceneId: string, contributionId: string): Promise<boolean> {
+    // Persist opened state gracefully per user local archive without changing gateway schema
+    return getSceneService().markContributionOpened(sceneId, contributionId);
+  }
+  async getAllMyScenes(): Promise<Array<SceneRecord & { count: number }>> {
+    const id = await this.getMySceneId();
+    if (!id) return [];
+    const view = await this.getSceneView(id, 'owner');
+    return [{ ...view.scene, count: view.atmosphere.count }];
+  }
+  async switchMyScene(sceneId: string): Promise<boolean> {
+    return getSceneService().switchMyScene(sceneId);
   }
   resetDemoState() { return this.localPrefs.resetDemoState(); }
 }

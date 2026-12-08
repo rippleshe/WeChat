@@ -1,25 +1,40 @@
 <view class="space-page">
   <nav-bar theme="night" fixed="{{true}}" placeholder="{{false}}">
     <view slot="left" class="top-pills">
-      <button class="pill-btn" bindtap="onGoKeepsakes">收藏</button>
-      <button wx:if="{{viewerRole === 'owner'}}" class="pill-btn" bindtap="onOpenPoster">海报</button>
-      <button wx:if="{{viewerRole === 'owner'}}" class="pill-btn" bindtap="onGoSettings">设置</button>
+      <block wx:if="{{viewerRole === 'owner' && !inviteRevoked && scene}}">
+        <button class="pill-btn" bindtap="onGoKeepsakes">
+          <image class="pill-icon" src="/assets/icons/keepsake.png" mode="aspectFit" />
+          <text>收藏 {{atmosphere.count}}</text>
+        </button>
+        <button class="pill-btn" bindtap="onOpenFortune">
+          <image class="pill-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
+          <text>求签</text>
+        </button>
+        <button class="pill-btn" bindtap="onGoSettings">
+          <image class="pill-icon" src="/assets/icons/settings.png" mode="aspectFit" />
+          <text>设置</text>
+        </button>
+      </block>
+      <button wx:else class="pill-btn" bindtap="onOpenFortune">
+        <image class="pill-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
+        <text>求新年签</text>
+      </button>
     </view>
   </nav-bar>
 
   <!-- 链接被撤销或小院不存在的友好空态 -->
   <view wx:if="{{inviteRevoked || !scene}}" class="empty-guard">
+    <image class="revoked-seal" src="/assets/ui/seal_frame_locked.png" mode="aspectFit" />
     <text class="empty-title">{{inviteRevoked ? '这方小院已轻轻掩上门' : '这方小院尚未布置'}}</text>
     <text class="empty-sub">
-      {{inviteRevoked ? '院主已重置分享链接，不妨去布置一扇属于自己的月洞门吧。' : '挑一套喜欢的纸艺庭院与门楣横批，邀好友来点亮灯火。'}}
+      {{inviteRevoked ? '院主已重置分享链接，不妨去布置一方属于自己的新春暖灯小院。' : '挑一套喜欢的纸艺庭院与门楣横批，邀好友来点亮灯火。'}}
     </text>
     <button class="btn-festive-primary empty-btn" bindtap="onGoSetup">布置我的新春灯院</button>
   </view>
 
-  <!-- 共享灯院主舞台 -->
+  <!-- 共享灯院主舞台（画幅顶拱零浮标遮挡） -->
   <block wx:else>
     <view class="stage-wrap">
-      <!-- 无限多进院落原生左右滑动舞台（自动按需渲染邻近 3 进，百人挂灯依然 60fps） -->
       <swiper
         class="stage-swiper"
         current="{{currentPage}}"
@@ -47,7 +62,6 @@
         </swiper-item>
       </swiper>
 
-      <!-- 多进院落左右轻触箭头提示（仅 >1 进时轻盈浮现，随时可滑可点） -->
       <button
         wx:if="{{totalPages > 1 && currentPage > 0}}"
         class="swipe-arrow is-left"
@@ -58,45 +72,53 @@
         class="swipe-arrow is-right"
         bindtap="onNextPage"
       >›</button>
-
-      <!-- 顶部单行极简院名与灯数胶囊（画幅下方零浮标遮挡，极致克制） -->
-      <view class="space-header" style="top: {{headTopPx}}px;">
-        <view class="title-line">
-          <text class="space-title">{{scene.title}}</text>
-          <text class="count-dot">· {{atmosphere.count}} 盏</text>
-          <text wx:if="{{totalPages > 1}}" class="page-tag">{{currentPage + 1}}/{{totalPages}}进</text>
-        </view>
-      </view>
     </view>
 
-    <!-- 底部宣纸操作坞：一句大白话 + 宽大主次按钮 -->
+    <!-- 底部宣纸操作坞：单行院名/灯数/解锁倒计时 + 宽大主次按钮 + 轻巧辅链 -->
     <view class="space-dock safe-bottom">
-      <view wx:if="{{totalPages > 1}}" class="pager-strip">
-        <button class="pager-btn" bindtap="onPrevPage">‹</button>
-        <text class="pager-label">第 {{currentPage + 1}} / {{totalPages}} 进</text>
-        <button class="pager-btn" bindtap="onNextPage">›</button>
+      <view class="dock-head-strip">
+        <view class="dock-scene-title">
+          <text class="dock-title-txt">{{scene.title}}</text>
+          <text class="dock-lamp-badge">{{atmosphere.count}} 盏{{totalPages > 1 ? ' · ' + (currentPage + 1) + '/' + totalPages + '进' : ''}}</text>
+        </view>
+        <text class="dock-countdown-tag">{{isUnlocked ? '已解封' : dockUnlockShort + ' 拆'}}</text>
       </view>
 
-      <text class="dock-guide">{{recentHint}}</text>
-
-      <!-- 院主视角操作坞 -->
       <block wx:if="{{viewerRole === 'owner'}}">
         <view class="dock-row">
-          <button class="btn-paper-outline self-hang-btn" bindtap="onOpenComposer">挂一盏</button>
-          <button class="btn-festive-primary dock-main" open-type="share">邀请好友</button>
+          <button class="btn-paper-outline self-hang-btn" bindtap="onOpenComposer">自己挂一盏</button>
+          <button class="btn-festive-primary dock-main" open-type="share">邀请好友来挂灯</button>
+        </view>
+        <view class="dock-sub-links">
+          <text class="sub-link" bindtap="onOpenPoster">生成年画海报</text>
+          <text class="sub-dot">·</text>
+          <text class="sub-link" bindtap="onOpenEditSetup">换装点匾额</text>
         </view>
       </block>
 
-      <!-- 好友视角操作坞 -->
       <block wx:else>
-        <button class="btn-festive-primary visitor-cta" bindtap="onOpenComposer">为 TA 挂一盏灯</button>
-        <view wx:if="{{visitorJustLit}}" class="visitor-return-card">
-          <text class="return-text">已挂上枝头</text>
-          <button class="return-btn" bindtap="onGoSetup">我也要建</button>
+        <button class="btn-festive-primary visitor-cta" bindtap="onOpenComposer">为 TA 挂一盏花灯</button>
+        <view class="dock-sub-links">
+          <text class="sub-muted">{{recentHint}}</text>
+          <text class="sub-dot">·</text>
+          <text class="sub-link" bindtap="onGoSetup">我也要建 ›</text>
         </view>
       </block>
     </view>
   </block>
+
+  <courtyard-setup-sheet
+    visible="{{showEditSetup}}"
+    editingSceneId="{{scene ? scene.id : ''}}"
+    initialMode="{{scene ? scene.mode : 'personal'}}"
+    initialTitle="{{scene ? scene.title : '我的新春灯院'}}"
+    initialSkinId="{{scene ? scene.skinId : 'scene_plum_courtyard'}}"
+    initialPlaque="{{scene ? scene.plaque : '灯火可亲'}}"
+    initialUnlockAt="{{scene ? scene.revealAt : 0}}"
+    bind:preview="onPreviewEditSetup"
+    bind:close="onCloseEditSetup"
+    bind:created="onEditSetupSaved"
+  />
 
   <lantern-picker-sheet
     visible="{{showComposer}}"
@@ -124,6 +146,7 @@
     unlockDateLabel="{{unlockDateLabel}}"
     isOwner="{{viewerRole === 'owner'}}"
     bind:close="onCloseReveal"
+    bind:unseal="onUnsealContribution"
     bind:redeem="onRedeemVoucher"
     bind:delete="onDeleteContribution"
     bind:report="onReportContribution"

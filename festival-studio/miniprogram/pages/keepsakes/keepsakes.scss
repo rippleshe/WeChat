@@ -45,12 +45,17 @@
   background-color: $color-surface;
   border: 2rpx solid $color-border;
   border-radius: $radius-xl;
-  padding: 56rpx 36rpx;
+  padding: 48rpx 36rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 14rpx;
+}
+
+.empty-illu {
+  width: 340rpx;
+  height: 246rpx;
 }
 
 .empty-title {
@@ -170,7 +175,7 @@
 .voucher-card {
   position: relative;
   min-height: 184rpx;
-  padding: 26rpx 24rpx 26rpx 36rpx;
+  padding: 26rpx 24rpx 26rpx 52rpx;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -325,4 +330,77 @@
   margin-top: 8rpx;
   width: 100%;
   height: 96rpx;
+}
+
+.archive-note {
+  font-size: 25rpx;
+  color: $color-ink-secondary;
+  line-height: 1.5;
+}
+
+.archive-card {
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-xl;
+  padding: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+
+  &.is-current {
+    border-color: $color-crimson;
+    background-color: #FFF9EF;
+  }
+}
+
+.archive-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.archive-title {
+  font-family: $font-serif;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: $color-ink-primary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.archive-sub {
+  font-size: 24rpx;
+  color: $color-ink-muted;
+}
+
+.archive-current-tag {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: $color-crimson;
+  flex-shrink: 0;
+}
+
+.archive-enter-btn {
+  padding: 12rpx 26rpx;
+  border-radius: $radius-sm;
+  background-color: $color-paper;
+  border: 1.5rpx solid $color-border;
+  font-size: 25rpx;
+  color: $color-ink-primary;
+  flex-shrink: 0;
+}
+
+.new-archive-btn {
+  width: 100%;
+  height: 92rpx;
+}
+
+.archive-subtitle {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  color: $color-ink-muted;
 }

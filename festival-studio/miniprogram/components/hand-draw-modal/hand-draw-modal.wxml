@@ -10,6 +10,7 @@
 
     <!-- Canvas 2D 宣纸灯面画板 -->
     <view class="canvas-frame">
+      <image class="draw-lantern-silhouette" src="/assets/lanterns/lantern_diy.png" mode="aspectFit" />
       <canvas
         id="lanternDrawCanvas"
         type="2d"
@@ -21,7 +22,7 @@
         bindtouchcancel="onTouchEnd"
       />
       <view wx:if="{{strokeCount === 0}}" class="canvas-guide">
-        <text class="guide-text">用手指在宣纸上落墨</text>
+        <text class="guide-text">在灯面写字画一笔</text>
       </view>
     </view>
 
@@ -57,6 +58,6 @@
       </view>
     </view>
 
-    <button class="btn-festive-primary save-btn" bindtap="onConfirmDraw">完成落墨，印上素灯</button>
+    <button class="btn-festive-primary save-btn" bindtap="onConfirmDraw">印上素宣灯面</button>
   </view>
 </view>

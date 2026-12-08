@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一院暖灯 · 1:1 微信小程序设计仿真实验室</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Studio Shell Layout: Phone Stage Left + Testing Inspector Panel Right -->
+  <div class="studio-shell">
+    <!-- Left / Center: True 1:1 WeChat Mini Program Phone Frame -->
+    <div class="phone-column">
+      <div class="device-frame" id="deviceFrame" data-device="iphone14">
+        <div class="wx-screen" id="wxScreen">
+          <!-- Authentic WeChat Top Bar Overlay (Cornice SVG + Status Bar + Capsule) -->
+          <div class="wx-status-bar" id="wxStatusBar">
+            <span class="status-time">20:48</span>
+            <div class="dynamic-island" id="dynamicIsland"></div>
+            <div class="status-icons">
+              <span class="sig-bars"><i></i><i></i><i></i><i></i></span>
+              <span class="wifi-dot">5G</span>
+              <span class="battery"></span>
+            </div>
+          </div>
+
+          <!-- WeChat Mini Program Fixed Header Row (Matches capsule clearance) -->
+          <div class="wx-nav-row" id="wxNavRow">
+            <div class="nav-left-slot" id="navLeftSlot"></div>
+            <div class="wx-capsule" title="微信原生胶囊">
+              <button class="cap-btn" id="btnShareTrigger" title="模拟右上角转发">•••</button>
+              <span class="cap-sep"></span>
+              <button class="cap-btn" id="btnCapsuleHome" title="回到当前主屏">◎</button>
+            </div>
+          </div>
+
+          <!-- Active Page Mount -->
+          <div class="page-viewport" id="pageViewport"></div>
+
+          <!-- Native WeChat Polyfill Layers (Half-sheets, Modals, Pickers, Toasts, Share Card) -->
+          <div class="layer-host" id="sheetHost"></div>
+          <div class="layer-host" id="modalHost"></div>
+          <div class="layer-host" id="wxDialogHost"></div>
+          <div class="wx-toast" id="wxToast" hidden></div>
+
+          <!-- iPhone Safe Area Home Bar -->
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Simulator & QA Inspector Drawer (Strictly outside mobile viewport!) -->
+    <aside class="inspector-panel">
+      <div class="insp-head">
+        <div>
+          <h1>一院暖灯 · 1:1 小程序仿真台</h1>
+          <p class="insp-sub">OpenPencil + SVG 迭代直连实验场（右侧控制不进包）</p>
+        </div>
+        <span class="iter-badge" id="iterBadge">Iter 5 · 终版定稿 · 视觉交互零瑕疵</span>
+      </div>
+
+      <section class="insp-group">
+        <h2>机型视口切换</h2>
+        <div class="insp-btn-row">
+          <button class="insp-chip is-active" data-set-device="iphone14">iPhone 14 (390×844)</button>
+          <button class="insp-chip" data-set-device="iphonese">iPhone SE (375×667)</button>
+          <button class="insp-chip" data-set-device="android">Android (414×896)</button>
+        </div>
+      </section>
+
+      <section class="insp-group">
+        <h2>双账号 / 时间锁实况切换</h2>
+        <div class="insp-btn-row">
+          <button class="insp-chip" id="btnSimVisitor">切为好友打开分享卡片</button>
+          <button class="insp-chip" id="btnSimOwner">切回院主视角</button>
+        </div>
+        <div class="insp-btn-row">
+          <button class="insp-chip" id="btnSimLock">未到拆信日（封缄态）</button>
+          <button class="insp-chip" id="btnSimUnlock">除夕 20:00（解封拆信）</button>
+        </div>
+      </section>
+
+      <section class="insp-group">
+        <h2>快捷场景与压测脚本态</h2>
+        <div class="insp-btn-row">
+          <button class="insp-chip" id="btnSimFill9">加挂 9 盏（触发第 2 进）</button>
+          <button class="insp-chip" id="btnSimEmpty">空院态（0 盏灯）</button>
+          <button class="insp-chip" id="btnSimRevoke">模拟撤销旧分享链接</button>
+          <button class="insp-chip is-danger" id="btnSimReset">清空重回首次新用户</button>
+        </div>
+      </section>
+
+      <section class="insp-group">
+        <h2>当前实时状态诊断</h2>
+        <pre class="insp-log" id="inspStateLog"></pre>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

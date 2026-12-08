@@ -44,9 +44,12 @@ Page({
     } as UserPreferences,
     recentHint: '院子刚支好，等第一位朋友来点灯。',
     unlockDateLabel: '2027.02.05 20:00',
+    dockUnlockShort: '2027.02.05',
+    isUnlocked: false,
     justLitSlot: -1,
     pendingSlotIndex: -1,
     pendingDrawingPath: '',
+    showEditSetup: false,
     showComposer: false,
     composerSubmitting: false,
     composerResetSeq: 0,
@@ -157,6 +160,8 @@ Page({
         prefs,
         recentHint,
         unlockDateLabel: unlockLabel,
+        dockUnlockShort: unlockLabel.replace(' 20:00', '').replace(' 00:00', ''),
+        isUnlocked: view.isUnlocked,
       });
     } catch (err) {
       if (err instanceof GatewayError && err.code === 'INVITE_REVOKED') {
@@ -269,6 +274,35 @@ Page({
     } finally {
       this.setData({ composerSubmitting: false });
     }
+  },
+
+  onOpenEditSetup() {
+    triggerHaptic('light');
+    this.setData({ showEditSetup: true });
+  },
+
+  onCloseEditSetup() {
+    this.setData({ showEditSetup: false });
+    void this.refreshScene();
+  },
+
+  onPreviewEditSetup(e: WechatMiniprogram.CustomEvent<{ skinId: string; skinImage: string; plaque: string }>) {
+    if (!this.data.scene) return;
+    this.setData({
+      skinImage: e.detail.skinImage,
+      'scene.plaque': e.detail.plaque,
+    });
+  },
+
+  async onEditSetupSaved() {
+    this.setData({ showEditSetup: false });
+    await this.refreshScene();
+  },
+
+  async onUnsealContribution(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
+    if (!this.data.sceneId) return;
+    await getRepository().markContributionOpened(this.data.sceneId, e.detail.id);
+    await this.refreshScene();
   },
 
   onCloseReveal() {

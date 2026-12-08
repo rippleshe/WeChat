@@ -2,6 +2,7 @@
   "usingComponents": {
     "nav-bar": "/components/nav-bar/nav-bar",
     "courtyard-stage": "/components/courtyard-stage/courtyard-stage",
+    "courtyard-setup-sheet": "/components/courtyard-setup-sheet/courtyard-setup-sheet",
     "lantern-picker-sheet": "/components/lantern-picker-sheet/lantern-picker-sheet",
     "hand-draw-modal": "/components/hand-draw-modal/hand-draw-modal",
     "reveal-letter-modal": "/components/reveal-letter-modal/reveal-letter-modal",

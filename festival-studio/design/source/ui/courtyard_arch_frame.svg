@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="112" viewBox="0 0 390 112" preserveAspectRatio="none" fill="none">
+  <defs>
+    <!-- 顶部暖宣纸渐变帘（完美保证顶栏与状态栏高对比清晰度） -->
+    <linearGradient id="cornicePaper" x1="195" y1="0" x2="195" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBF5E9" stop-opacity="0.98"/>
+      <stop offset="68%" stop-color="#F9F0DF" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#F9F0DF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="corniceGold" x1="20" y1="88" x2="370" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D79F47" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#D79F47" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#C88D32" stop-opacity="0.9"/>
+      <stop offset="78%" stop-color="#D79F47" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#D79F47" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 宣纸渐隐天檐底色 -->
+  <rect x="0" y="0" width="390" height="112" fill="url(#cornicePaper)"/>
+
+  <!-- 细朱砂+鎏金双线门楣饰条 -->
+  <g id="cornice-lines">
+    <line x1="20" y1="88" x2="370" y2="88" stroke="url(#corniceGold)" stroke-width="1.2"/>
+    <line x1="68" y1="92" x2="322" y2="92" stroke="#B42D26" stroke-width="0.7" stroke-opacity="0.28"/>
+  </g>
+
+  <!-- 左上与右上对称浅金祥云线稿 -->
+  <g id="corner-clouds" stroke="#CF9B49" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round" fill="none">
+    <path d="M 12 44 C 24 44, 28 34, 40 34 C 48 34, 52 40, 58 40"/>
+    <path d="M 378 44 C 366 44, 362 34, 350 34 C 342 34, 338 40, 332 40"/>
+  </g>
+</svg>

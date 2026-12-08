@@ -1,17 +1,23 @@
 <view class="home-page">
   <nav-bar theme="night" fixed="{{true}}" placeholder="{{false}}">
     <view slot="left" class="top-actions">
-      <button class="top-pill" bindtap="onGoKeepsakes">收藏</button>
-      <button class="top-pill" bindtap="onOpenFortune">新年签</button>
+      <button class="top-pill" bindtap="onGoKeepsakes">
+        <image class="pill-icon" src="/assets/icons/keepsake.png" mode="aspectFit" />
+        <text>收藏</text>
+      </button>
+      <button class="top-pill" bindtap="onOpenFortune">
+        <image class="pill-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
+        <text>新年签</text>
+      </button>
     </view>
   </nav-bar>
 
-  <!-- 全屏沉浸月洞门示范小院（画幅零浮标遮挡，视觉极致克制） -->
+  <!-- 全屏沉浸月洞门示范小院（宣纸云纹天檐，顶部零浮标遮挡） -->
   <view class="hero-stage-wrap">
     <courtyard-stage
       skinImage="{{demoSkinImage}}"
       plaque="{{demoPlaque}}"
-      warmOpacity="{{0.42}}"
+      warmOpacity="{{0.36}}"
       contributions="{{demoLanterns}}"
       pageIndex="{{0}}"
       showEmptyHooks="{{false}}"
@@ -22,13 +28,6 @@
       bind:selectlantern="onTapDemoLantern"
     />
 
-    <!-- 顶部极简短标 -->
-    <view class="hero-overlay-head" style="top: {{headTopPx}}px;">
-      <view class="countdown-pill">
-        <text class="countdown-text">{{countdownText}}</text>
-      </view>
-    </view>
-
     <!-- 仅在轻触花灯时浮现一句灯语 -->
     <view wx:if="{{!showSetupSheet && selectedDemoTip}}" class="stage-float-bar">
       <view class="demo-tip-card" bindtap="onDismissDemoTip">
@@ -37,20 +36,25 @@
     </view>
   </view>
 
-  <!-- 底部纯净宣纸主行动坞：一句大白话 + 宽大主按钮 -->
+  <!-- 底部纯净宣纸行动坞：单行紧凑抬头 + 宽大主行动钮 -->
   <view class="home-dock safe-bottom">
-    <text class="dock-tagline">挂盏花灯留句话，除夕一起拆</text>
+    <view class="dock-head-strip">
+      <view class="dock-scene-title">
+        <text class="dock-title-txt">一院暖灯</text>
+        <text class="dock-lamp-badge">{{countdownText}}</text>
+      </view>
+      <text class="dock-countdown-tag">邀友留灯 · 除夕同拆</text>
+    </view>
 
     <view wx:if="{{hasMyScene}}" class="home-cta-row">
       <button class="btn-paper-outline recreate-btn" bindtap="onGoSetup">新建</button>
-      <button class="btn-festive-primary main-cta-flex" bindtap="onPrimaryAction">进入我的灯院</button>
+      <button class="btn-festive-primary main-cta-flex" bindtap="onPrimaryAction">进入我的新春灯院</button>
     </view>
     <button wx:else class="btn-festive-primary main-cta" bindtap="onPrimaryAction">
-      布置我的灯院
+      布置我的新春灯院
     </button>
   </view>
 
-  <!-- 半栏实时布置抽屉：直接浮在全屏夜院下方，切画卷/横批实时联动，零跳转填表 -->
   <courtyard-setup-sheet
     visible="{{showSetupSheet}}"
     initialMode="{{setupInitialMode}}"

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="44" viewBox="0 0 36 44" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="cordFade" x1="18" y1="0" x2="18" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7B35A" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#E7B35A" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FCE4AD" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <line x1="18" y1="0" x2="18" y2="39" stroke="url(#cordFade)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M 18 22 L 21.5 26.5 L 18 31 L 14.5 26.5 Z" fill="#B42D26" stroke="#F6D58D" stroke-width="0.9"/>
+  <circle cx="18" cy="39" r="2.6" fill="#F9E0A4" stroke="#B42D26" stroke-width="1"/>
+</svg>

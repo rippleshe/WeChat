@@ -1,6 +1,6 @@
 import { getRepository } from '../../services/repository';
 import { CROSS_FESTIVAL_CATALOG } from '../../themes/lantern-2027';
-import type { PublicContributionView } from '../../types/domain';
+import type { PublicContributionView, SceneRecord } from '../../types/domain';
 import { formatUnlockDateLabel } from '../../utils/date';
 import { triggerHaptic } from '../../utils/haptics';
 
@@ -14,12 +14,13 @@ interface VoucherListItem {
 
 Page({
   data: {
-    activeTab: 'letters' as 'letters' | 'vouchers' | 'festivals',
+    activeTab: 'letters' as 'letters' | 'vouchers' | 'archives',
     sceneId: '',
     isUnlocked: false,
     unlockDateLabel: '2027.02.05 20:00',
     letters: [] as PublicContributionView[],
     vouchers: [] as VoucherListItem[],
+    myScenes: [] as Array<SceneRecord & { count: number }>,
     festivals: CROSS_FESTIVAL_CATALOG,
     showReveal: false,
     activeRevealId: '',
@@ -32,9 +33,9 @@ Page({
   async loadData() {
     try {
       const repo = getRepository();
-      const sceneId = await repo.getMySceneId();
+      const [sceneId, myScenes] = await Promise.all([repo.getMySceneId(), repo.getAllMyScenes()]);
       if (!sceneId) {
-        this.setData({ sceneId: '', letters: [], vouchers: [], isUnlocked: false });
+        this.setData({ sceneId: '', letters: [], vouchers: [], myScenes, isUnlocked: false });
         return;
       }
 
@@ -58,6 +59,7 @@ Page({
         unlockDateLabel: formatUnlockDateLabel(view.scene.revealAt),
         letters: view.contributions,
         vouchers,
+        myScenes,
       });
     } catch {
       wx.showToast({ title: '加载收藏失败，请稍后重试', icon: 'none' });
@@ -65,16 +67,26 @@ Page({
   },
 
   onSwitchTab(e: WechatMiniprogram.TouchEvent) {
-    const tab = String(e.currentTarget.dataset.tab || 'letters') as 'letters' | 'vouchers' | 'festivals';
+    const tab = String(e.currentTarget.dataset.tab || 'letters') as 'letters' | 'vouchers' | 'archives';
     triggerHaptic('light');
     this.setData({ activeTab: tab });
   },
 
-  onTapLetter(e: WechatMiniprogram.TouchEvent) {
+  async onTapLetter(e: WechatMiniprogram.TouchEvent) {
     const id = String(e.currentTarget.dataset.id || '');
     if (!id) return;
     triggerHaptic('light');
+    if (this.data.isUnlocked && this.data.sceneId) {
+      await getRepository().markContributionOpened(this.data.sceneId, id);
+      await this.loadData();
+    }
     this.setData({ activeRevealId: id, showReveal: true });
+  },
+
+  async onUnsealFromModal(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
+    if (!this.data.sceneId) return;
+    await getRepository().markContributionOpened(this.data.sceneId, e.detail.id);
+    await this.loadData();
   },
 
   onCloseReveal() {
@@ -133,6 +145,18 @@ Page({
     } else {
       wx.showToast({ title: `「${title}」随节气档期开放`, icon: 'none' });
     }
+  },
+
+  async onSwitchArchive(e: WechatMiniprogram.TouchEvent) {
+    const id = String(e.currentTarget.dataset.id || '');
+    if (!id) return;
+    triggerHaptic('light');
+    await getRepository().switchMyScene(id);
+    wx.reLaunch({ url: '/pages/space/space' });
+  },
+
+  onCreateNewArchive() {
+    wx.reLaunch({ url: '/pages/home/home?openSetup=1' });
   },
 
   onGoSpace() {

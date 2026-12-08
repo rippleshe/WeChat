@@ -30,6 +30,7 @@ export interface CourtyardSkin {
 
 export interface VoucherPreset {
   id: string;
+  shortTitle?: string;
   title: string;
   note: string;
 }
@@ -37,6 +38,7 @@ export interface VoucherPreset {
 export interface FortuneSlip {
   id: string;
   rank: string;
+  numLabel?: string;
   title: string;
   poem: string;
   goodFor: string;
@@ -69,6 +71,7 @@ export interface StoredContribution {
   moderationStatus: 'approved' | 'rejected';
   reported?: boolean;
   deleted?: boolean;
+  opened?: boolean;
   createdAt: number;
 }
 
@@ -85,6 +88,7 @@ export interface PublicContributionView {
   isAnonymous: boolean;
   hasVoucher: boolean;
   isLocked: boolean;
+  isUnsealed?: boolean;
   message: string | null;
   voucher: HeartfeltVoucher | null;
   createdAt: number;

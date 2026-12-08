@@ -44,18 +44,20 @@
 .poster-stage {
   position: relative;
   width: 100%;
-  height: 760rpx;
+  height: 792rpx;
   border-radius: $radius-lg;
   overflow: hidden;
   background-color: $color-sky-top;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 16rpx;
 }
 
 .poster-canvas {
-  width: 500rpx;
+  width: 506rpx;
   height: 760rpx;
+  border-radius: 16rpx;
 }
 
 .poster-loading {

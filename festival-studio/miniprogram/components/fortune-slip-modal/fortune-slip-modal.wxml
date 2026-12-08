@@ -1,24 +1,43 @@
 <view wx:if="{{visible}}" class="fortune-mask" bindtap="onClose">
   <view class="fortune-card" catchtap="noop">
     <view class="card-top">
-      <text class="top-eyebrow">新春上上签</text>
+      <text class="top-eyebrow">2027 丁未新春 · 求新年签</text>
       <button class="close-btn" bindtap="onClose">关闭</button>
     </view>
 
-    <view class="slip-paper {{shaking ? 'is-shaking' : ''}}">
-      <image class="slip-frame-bg" src="/assets/ui/fortune_slip_frame.png" mode="scaleToFill" />
-      <view class="slip-content">
-        <view class="rank-seal">{{slip.rank}}</view>
-        <text class="slip-title">{{slip.title}}</text>
-        <text class="slip-poem">{{slip.poem}}</text>
-        <image class="slip-divider-img" src="/assets/ui/cloud_divider.png" mode="aspectFit" />
-        <text class="slip-good">{{slip.goodFor}}</text>
+    <!-- 第一重：诚心摇签筒仪式 -->
+    <block wx:if="{{!drawn}}">
+      <view class="shaker-stage">
+        <image
+          class="cylinder-img {{shaking ? 'is-shaking' : ''}}"
+          src="/assets/ui/fortune_cylinder.png"
+          mode="aspectFit"
+        />
+        <text class="shaker-title">诚心一摇 · 请支丁未年上签</text>
+        <text class="shaker-sub">心中默念新年心愿，轻触下方按钮落签</text>
       </view>
-    </view>
+      <button class="btn-festive-primary accept-btn" bindtap="onShakeDraw">
+        {{shaking ? '正在起签…' : '摇一摇求上签'}}
+      </button>
+    </block>
 
-    <view class="fortune-actions">
-      <button class="btn-paper-outline again-btn" bindtap="onDrawAgain">再摇一支</button>
-      <button class="btn-festive-primary accept-btn" bindtap="onAccept">收下好运</button>
-    </view>
+    <!-- 第二重：落签展示宜忌框（严守双线金框安全内边距） -->
+    <block wx:else>
+      <view class="slip-paper {{shaking ? 'is-shaking' : ''}}">
+        <image class="slip-frame-bg" src="/assets/ui/fortune_slip_frame.png" mode="scaleToFill" />
+        <view class="slip-content">
+          <view class="rank-seal">{{slip.rank}} · {{slipNumLabel}}</view>
+          <text class="slip-title">{{slip.title}}</text>
+          <text class="slip-poem">{{slip.poem}}</text>
+          <image class="slip-divider-img" src="/assets/ui/cloud_divider.png" mode="aspectFit" />
+          <text class="slip-good">{{slip.goodFor}}</text>
+        </view>
+      </view>
+
+      <view class="fortune-actions">
+        <button class="btn-paper-outline again-btn" bindtap="onDrawAgain">再摇一支</button>
+        <button class="btn-festive-primary accept-btn" bindtap="onAccept">收下这份好运</button>
+      </view>
+    </block>
   </view>
 </view>

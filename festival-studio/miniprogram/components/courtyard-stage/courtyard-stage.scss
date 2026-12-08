@@ -15,6 +15,16 @@
   height: 100%;
 }
 
+.stage-cornice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 216rpx;
+  z-index: 5;
+  pointer-events: none;
+}
+
 .stage-warm-wash {
   position: absolute;
   inset: 0;
@@ -78,11 +88,11 @@
 
 .plaque-badge {
   position: absolute;
-  top: 20%;
+  top: 204rpx;
   left: 50%;
   transform: translateX(-50%);
-  width: 308rpx;
-  height: 92rpx;
+  width: 316rpx;
+  height: 94rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -130,10 +140,25 @@
 
 .slot-item {
   position: absolute;
-  transform: translate(-50%, -18%);
+  transform: translate(-50%, -12%);
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.cord-anchor {
+  position: absolute;
+  bottom: 94%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36rpx;
+  height: 36rpx;
+  pointer-events: none;
+  opacity: 0.92;
+
+  &.is-empty {
+    height: 22rpx;
+  }
 }
 
 .slot-item.is-filled {
@@ -180,8 +205,8 @@
 
 .lantern-body {
   position: relative;
-  width: 132rpx;
-  height: 216rpx;
+  width: 116rpx;
+  height: 188rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -201,11 +226,12 @@
 
 .custom-drawing-overlay {
   position: absolute;
-  top: 28%;
-  left: 27%;
-  width: 46%;
+  top: 30%;
+  left: 28%;
+  width: 44%;
   height: 36%;
-  border-radius: 10rpx;
+  border-radius: 12rpx;
+  mix-blend-mode: multiply;
 }
 
 .voucher-dot {
@@ -252,19 +278,20 @@
 }
 
 .slot-item.is-empty {
-  transform: translate(-50%, -50%);
-  width: 108rpx;
-  height: 108rpx;
-  justify-content: center;
+  transform: translate(-50%, -44%);
+  width: 96rpx;
+  height: 104rpx;
+  justify-content: flex-end;
 }
 
 .star-hook {
-  width: 96rpx;
-  height: 96rpx;
+  width: 78rpx;
+  height: 78rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: hookPulse 3.2s ease-in-out infinite;
+  opacity: 0.86;
+  animation: hookPulse 3.6s ease-in-out infinite;
 }
 
 .star-hook-img {
@@ -282,8 +309,8 @@
 }
 
 @keyframes lanternSway {
-  0%, 100% { transform: translate(-50%, -18%) rotate(-1.2deg); }
-  50% { transform: translate(-50%, -18%) rotate(1.2deg); }
+  0%, 100% { transform: translate(-50%, -12%) rotate(-1.2deg); }
+  50% { transform: translate(-50%, -12%) rotate(1.2deg); }
 }
 
 @keyframes hookPulse {

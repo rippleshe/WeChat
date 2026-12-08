@@ -169,9 +169,14 @@ Component({
         if (s.points.length === 1) {
           ctx.lineTo(s.points[0].x + 0.5, s.points[0].y + 0.5);
         } else {
-          for (let i = 1; i < s.points.length; i++) {
-            ctx.lineTo(s.points[i].x, s.points[i].y);
+          for (let i = 1; i < s.points.length - 1; i++) {
+            const xc = (s.points[i].x + s.points[i + 1].x) / 2;
+            const yc = (s.points[i].y + s.points[i + 1].y) / 2;
+            (ctx as unknown as { quadraticCurveTo(cpx: number, cpy: number, x: number, y: number): void })
+              .quadraticCurveTo(s.points[i].x, s.points[i].y, xc, yc);
           }
+          const last = s.points[s.points.length - 1];
+          ctx.lineTo(last.x, last.y);
         }
         ctx.stroke();
       }
@@ -231,11 +236,22 @@ Component({
         return;
       }
 
+      const rect = (self._rect as { width: number; height: number }) || { width: 320, height: 250 };
+      // Smart center crop onto the rice-paper lantern panel so brush strokes stay vivid & sharp
+      const cropX = Math.round(rect.width * 0.31);
+      const cropY = Math.round(rect.height * 0.27);
+      const cropW = Math.max(40, Math.round(rect.width * 0.38));
+      const cropH = Math.max(40, Math.round(rect.height * 0.44));
+
       wx.canvasToTempFilePath({
         canvas,
+        x: cropX,
+        y: cropY,
+        width: cropW,
+        height: cropH,
         fileType: 'png',
-        destWidth: 640,
-        destHeight: 520,
+        destWidth: 360,
+        destHeight: 344,
         success: (res) => {
           this.triggerEvent('complete', { tempFilePath: res.tempFilePath });
         },

@@ -15,25 +15,37 @@
 }
 
 .pill-btn {
-  height: 70rpx;
-  padding: 0 26rpx;
+  height: 64rpx;
+  padding: 0 22rpx;
   border-radius: $radius-pill;
-  background-color: rgba(255, 253, 248, 0.94);
+  background-color: rgba(255, 253, 248, 0.96);
   backdrop-filter: blur(14px);
-  border: 1.5rpx solid rgba(188, 158, 118, 0.48);
+  border: 1.5rpx solid rgba(180, 45, 38, 0.22);
   color: $color-ink-primary;
-  font-size: 28rpx;
-  font-weight: 500;
-  letter-spacing: 1rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4rpx 14rpx rgba(51, 37, 32, 0.1);
+  gap: 8rpx;
+  box-shadow: 0 4rpx 14rpx rgba(51, 37, 32, 0.12);
   transition: opacity 0.16s ease;
 
   &:active {
     opacity: 0.82;
   }
+}
+
+.pill-icon {
+  width: 30rpx;
+  height: 30rpx;
+  flex-shrink: 0;
+}
+
+.revoked-seal {
+  width: 128rpx;
+  height: 128rpx;
 }
 
 .empty-guard {
@@ -56,6 +68,9 @@
 .empty-sub {
   font-size: $text-t4;
   color: $color-gold-soft;
+  text-align: center;
+  line-height: 1.65;
+  max-width: 504rpx;
 }
 
 .empty-btn {
@@ -172,12 +187,75 @@ button.swipe-arrow,
   gap: 20rpx;
 }
 
-.dock-guide {
-  font-size: 28rpx;
-  color: $color-ink-secondary;
+.dock-head-strip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14rpx;
+}
+
+.dock-scene-title {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.dock-title-txt {
+  font-family: $font-serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: $color-ink-primary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.dock-lamp-badge {
+  padding: 4rpx 16rpx;
+  border-radius: $radius-pill;
+  background-color: $color-gold-wash;
+  border: 1.5rpx solid rgba(216, 166, 87, 0.55);
+  color: $color-crimson;
+  font-size: 23rpx;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dock-countdown-tag {
+  font-size: 24rpx;
   font-weight: 500;
-  text-align: center;
-  line-height: 1.45;
+  color: $color-ink-secondary;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dock-sub-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  padding-top: 2rpx;
+}
+
+.sub-link {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: $color-crimson;
+}
+
+.sub-muted {
+  font-size: 25rpx;
+  color: $color-ink-secondary;
+}
+
+.sub-dot {
+  font-size: 24rpx;
+  color: $color-ink-muted;
 }
 
 .pager-strip {

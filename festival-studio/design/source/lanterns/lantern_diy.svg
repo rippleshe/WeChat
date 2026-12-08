@@ -1,9 +1,98 @@
-<svg width="240" height="290" viewBox="0 0 96 116" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="48" y1="2" x2="48" y2="20" stroke="#F5C25B" stroke-width="2" stroke-linecap="round"/>
-      <rect x="24" y="24" width="48" height="56" rx="16" fill="#FFFBF3" stroke="#E5B96F" stroke-width="2"/>
-      <rect x="34" y="20" width="28" height="6" rx="3" fill="#C8362B"/>
-      <rect x="34" y="78" width="28" height="6" rx="3" fill="#C8362B"/>
-      <path d="M38 47C42 39 54 39 58 47C54 55 44 57 48 64" stroke="#C8362B" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="57" cy="60" r="2.8" fill="#F5C25B"/>
-      <line x1="48" y1="84" x2="48" y2="108" stroke="#C8362B" stroke-width="2.4" stroke-linecap="round"/>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="400" viewBox="0 0 240 400" fill="none">
+  <defs>
+    <!-- 素宣灯芯柔光 -->
+    <radialGradient id="diyInnerGlow" cx="120" cy="184" r="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="52%" stop-color="#FDF4DF"/>
+      <stop offset="86%" stop-color="#F6E2BA"/>
+      <stop offset="100%" stop-color="#E7C68E"/>
+    </radialGradient>
+    <!-- 灯身边缘琥珀暗影 -->
+    <linearGradient id="diyEdgeShade" x1="44" y1="184" x2="196" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8913F" stop-opacity="0.22"/>
+      <stop offset="18%" stop-color="#FFFDF8" stop-opacity="0"/>
+      <stop offset="82%" stop-color="#FFFDF8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#C8913F" stop-opacity="0.22"/>
+    </linearGradient>
+    <!-- 故宫紫檀朱漆木盖 -->
+    <linearGradient id="woodCap" x1="72" y1="0" x2="168" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B1914"/>
+      <stop offset="30%" stop-color="#B93329"/>
+      <stop offset="55%" stop-color="#CC4035"/>
+      <stop offset="82%" stop-color="#A1241D"/>
+      <stop offset="100%" stop-color="#6F1510"/>
+    </linearGradient>
+    <!-- 鎏金金属扣 -->
+    <linearGradient id="brassGold" x1="90" y1="0" x2="150" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4963D"/>
+      <stop offset="45%" stop-color="#FCE5AF"/>
+      <stop offset="100%" stop-color="#BA7E2A"/>
+    </linearGradient>
+    <!-- 朱红流苏束 -->
+    <linearGradient id="tasselSilk" x1="106" y1="308" x2="134" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CE362C"/>
+      <stop offset="60%" stop-color="#AC231B"/>
+      <stop offset="100%" stop-color="#7D1510"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 顶部悬灯金丝 -->
+  <g id="top-cord">
+    <line x1="120" y1="6" x2="120" y2="54" stroke="url(#brassGold)" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="120" cy="60" r="8" stroke="url(#brassGold)" stroke-width="3" fill="none"/>
+    <circle cx="120" cy="70" r="5" fill="url(#brassGold)"/>
+  </g>
+
+  <!-- 温润素宣椭圆形宫灯主身（中央留白区供手绘叠加） -->
+  <g id="lantern-belly">
+    <path d="M 80 86 C 46 108, 42 258, 80 282 L 160 282 C 198 258, 194 108, 160 86 Z"
+          fill="url(#diyInnerGlow)" stroke="#DDA955" stroke-width="2.6"/>
+    <path d="M 80 86 C 46 108, 42 258, 80 282 L 160 282 C 198 258, 194 108, 160 86 Z"
+          fill="url(#diyEdgeShade)"/>
+
+    <!-- 宫灯细竹骨弧线（仅分布于两侧与上下端，中央留洁净宣纸作画） -->
+    <g id="bamboo-ribs" stroke="#DFB164" stroke-width="1.2" stroke-opacity="0.52" fill="none">
+      <path d="M 92 88 C 66 122, 66 246, 92 280"/>
+      <path d="M 148 88 C 174 122, 174 246, 148 280"/>
+      <path d="M 60 132 Q 120 144, 180 132" stroke-opacity="0.28"/>
+      <path d="M 59 236 Q 120 248, 181 236" stroke-opacity="0.28"/>
+    </g>
+
+    <!-- 四角精细小海棠框点缀（界定手绘留墨区） -->
+    <g id="paper-margin" stroke="#CFA15A" stroke-width="1.1" stroke-opacity="0.55" fill="none">
+      <path d="M 84 148 L 84 140 L 92 140"/>
+      <path d="M 156 148 L 156 140 L 148 140"/>
+      <path d="M 84 220 L 84 228 L 92 228"/>
+      <path d="M 156 220 L 156 228 L 148 228"/>
+    </g>
+  </g>
+
+  <!-- 上下朱漆雕花冠托 -->
+  <g id="lantern-collars">
+    <!-- 顶冠 -->
+    <path d="M 76 74 Q 120 68, 164 74 L 168 88 Q 120 93, 72 88 Z" fill="url(#woodCap)" stroke="#EBC172" stroke-width="1.6"/>
+    <rect x="82" y="88" width="76" height="4" rx="2" fill="url(#brassGold)"/>
+    <!-- 底托 -->
+    <path d="M 74 280 Q 120 286, 166 280 L 161 294 Q 120 298, 79 294 Z" fill="url(#woodCap)" stroke="#EBC172" stroke-width="1.6"/>
+    <rect x="84" y="276" width="72" height="4" rx="2" fill="url(#brassGold)"/>
+  </g>
+
+  <!-- 盘长吉祥结 + 金珠 + 飘逸丝绒流苏 -->
+  <g id="bottom-tassel">
+    <line x1="120" y1="295" x2="120" y2="305" stroke="#B42D26" stroke-width="3"/>
+    <!-- 盘长结 -->
+    <rect x="110" y="305" width="20" height="20" rx="5" fill="none" stroke="#C8362B" stroke-width="3.2"/>
+    <circle cx="107" cy="315" r="5.5" fill="none" stroke="#C8362B" stroke-width="2.6"/>
+    <circle cx="133" cy="315" r="5.5" fill="none" stroke="#C8362B" stroke-width="2.6"/>
+    <rect x="114" y="309" width="12" height="12" rx="2.5" fill="#C8362B"/>
+    <!-- 鎏金束珠帽 -->
+    <circle cx="120" cy="333" r="6" fill="url(#brassGold)"/>
+    <!-- 垂坠流苏 -->
+    <path d="M 114 338 L 126 338 L 133 386 Q 120 391, 107 386 Z" fill="url(#tasselSilk)"/>
+    <g stroke="#8E1812" stroke-width="1.1" stroke-opacity="0.55">
+      <line x1="117" y1="341" x2="113" y2="387"/>
+      <line x1="120" y1="341" x2="120" y2="388"/>
+      <line x1="123" y1="341" x2="127" y2="387"/>
+    </g>
+  </g>
+</svg>

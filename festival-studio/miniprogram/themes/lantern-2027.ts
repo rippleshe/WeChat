@@ -40,6 +40,14 @@ export const BLESSING_PROMPTS: string[] = [
   '山海虽远，祝你永远自由热烈',
 ];
 
+export const BLESSING_PROMPT_CHIPS = [
+  { short: '岁岁常欢', text: '岁岁常欢愉，万事皆胜意' },
+  { short: '火锅之约', text: '开春一起吃热火锅，不见不散' },
+  { short: '暴富顺遂', text: '新的一年顺风顺水，烦恼清零' },
+  { short: '早睡安眠', text: '愿你睡个好觉，眼里总有光' },
+  { short: '常来相聚', text: '谢谢这一年的陪伴，以后也要常联系' },
+];
+
 export const COURTYARD_SKINS: CourtyardSkin[] = [
   {
     id: 'scene_plum_courtyard',
@@ -77,28 +85,28 @@ export const LANTERN_ASSETS: LanternAsset[] = [
   { id: 'lantern_diy', label: '素宣手绘灯', category: 'diy', blessing: '亲手落墨，独一无二', image: '/assets/lanterns/lantern_diy.png' },
 ];
 
-/** 单幕 9 个均衡挂灯槽位（归一化坐标 %，精准落在月洞门内景） */
+/** 单幕 9 个均衡挂灯槽位（归一化坐标 %，全机零碰撞且避让牌匾与底坞） */
 export const COURTYARD_SLOTS: SceneSlot[] = [
-  { slotIndex: 0, x: 25, y: 36, scale: 0.96, swayDelayMs: 0 },
-  { slotIndex: 1, x: 50, y: 35, scale: 1.0, swayDelayMs: 650 },
-  { slotIndex: 2, x: 75, y: 36, scale: 0.96, swayDelayMs: 1200 },
-  { slotIndex: 3, x: 26, y: 52, scale: 0.98, swayDelayMs: 400 },
-  { slotIndex: 4, x: 50, y: 51, scale: 1.02, swayDelayMs: 950 },
-  { slotIndex: 5, x: 74, y: 52, scale: 0.98, swayDelayMs: 1500 },
-  { slotIndex: 6, x: 28, y: 68, scale: 0.94, swayDelayMs: 300 },
-  { slotIndex: 7, x: 50, y: 67, scale: 0.98, swayDelayMs: 800 },
-  { slotIndex: 8, x: 72, y: 68, scale: 0.94, swayDelayMs: 1350 },
+  { slotIndex: 0, x: 20, y: 33, scale: 0.94, swayDelayMs: 0 },
+  { slotIndex: 1, x: 50, y: 36, scale: 0.98, swayDelayMs: 650 },
+  { slotIndex: 2, x: 80, y: 33, scale: 0.94, swayDelayMs: 1200 },
+  { slotIndex: 3, x: 21, y: 54, scale: 0.96, swayDelayMs: 400 },
+  { slotIndex: 4, x: 50, y: 56, scale: 1.0, swayDelayMs: 950 },
+  { slotIndex: 5, x: 79, y: 54, scale: 0.96, swayDelayMs: 1500 },
+  { slotIndex: 6, x: 26, y: 74, scale: 0.92, swayDelayMs: 300 },
+  { slotIndex: 7, x: 50, y: 76, scale: 0.96, swayDelayMs: 800 },
+  { slotIndex: 8, x: 74, y: 74, scale: 0.92, swayDelayMs: 1350 },
 ];
 
 export const VOUCHER_PRESETS: VoucherPreset[] = [
-  { id: 'v_hotpot', title: '开春请你吃一顿热火锅', note: '见面时轻点撕下票根兑现，不许推辞' },
-  { id: 'v_tea', title: '请你喝开春第一杯春茶', note: '晒着太阳慢慢聊完今年的新故事' },
-  { id: 'v_movie', title: '陪你看一场想看的电影', note: '爆米花与选片权全归你' },
-  { id: 'v_forgive', title: '免生气一次特权券', note: '亮出此券，立刻和好如初' },
-  { id: 'v_walk', title: '晚风散步倾听券', note: '随时喊我下楼走一圈，专门听你吐槽' },
-  { id: 'v_praise', title: '无条件夸你三分钟券', note: '诚意满满，绝不敷衍' },
-  { id: 'v_call', title: '深夜语音树洞券', note: '睡不着随时拨通，陪你聊到困为止' },
-  { id: 'v_trip', title: '说走就走短途游券', note: '挑一个晴朗周末，去城外看山看海' },
+  { id: 'v_hotpot', shortTitle: '请吃热火锅', title: '开春请你吃一顿热火锅', note: '见面时轻点撕下票根兑现，不许推辞' },
+  { id: 'v_tea', shortTitle: '喝第一杯春茶', title: '请你喝开春第一杯春茶', note: '晒着太阳慢慢聊完今年的新故事' },
+  { id: 'v_movie', shortTitle: '看一场电影', title: '陪你看一场想看的电影', note: '爆米花与选片权全归你' },
+  { id: 'v_forgive', shortTitle: '免生气特权', title: '免生气一次特权券', note: '亮出此券，立刻和好如初' },
+  { id: 'v_walk', shortTitle: '晚风散步', title: '晚风散步倾听券', note: '随时喊我下楼走一圈，专门听你吐槽' },
+  { id: 'v_praise', shortTitle: '夸夸三分钟', title: '无条件夸你三分钟券', note: '诚意满满，绝不敷衍' },
+  { id: 'v_call', shortTitle: '语音树洞', title: '深夜语音树洞券', note: '睡不着随时拨通，陪你聊到困为止' },
+  { id: 'v_trip', shortTitle: '说走就走', title: '说走就走短途游券', note: '挑一个晴朗周末，去城外看山看海' },
 ];
 
 export const FORTUNE_SLIPS: FortuneSlip[] = [

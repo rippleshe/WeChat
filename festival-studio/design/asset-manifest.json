@@ -354,6 +354,41 @@
       "source": "design/source/ui/cloud_divider.svg",
       "export": "miniprogram/assets/ui/cloud_divider.png",
       "status": "ready"
+    },
+    {
+      "id": "courtyard_arch_frame",
+      "label": "宣纸云纹天檐画框",
+      "source": "design/source/ui/courtyard_arch_frame.svg",
+      "export": "miniprogram/assets/ui/courtyard_arch_frame.png",
+      "status": "ready"
+    },
+    {
+      "id": "silk_cord",
+      "label": "鎏金丝绦挂绳",
+      "source": "design/source/ui/silk_cord.svg",
+      "export": "miniprogram/assets/ui/silk_cord.png",
+      "status": "ready"
+    },
+    {
+      "id": "fortune_cylinder",
+      "label": "御制朱漆鎏金求签筒",
+      "source": "design/source/ui/fortune_cylinder.svg",
+      "export": "miniprogram/assets/ui/fortune_cylinder.png",
+      "status": "ready"
+    },
+    {
+      "id": "envelope_sealed",
+      "label": "朱砂火漆封缄信封",
+      "source": "design/source/ui/envelope_sealed.svg",
+      "export": "miniprogram/assets/ui/envelope_sealed.png",
+      "status": "ready"
+    },
+    {
+      "id": "empty_courtyard_illu",
+      "label": "寒梅悬钩空庭院插画",
+      "source": "design/source/ui/empty_courtyard_illu.svg",
+      "export": "miniprogram/assets/ui/empty_courtyard_illu.png",
+      "status": "ready"
     }
   ]
 }

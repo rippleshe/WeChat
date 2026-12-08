@@ -1,6 +1,6 @@
 <view wx:if="{{visible && currentItem}}" class="modal-mask" bindtap="onClose">
   <view class="letter-card" catchtap="noop">
-    <!-- 顶部纸灯与落款 + 翻阅页码 -->
+    <!-- 顶部纸灯与落款 + 朱砂/海棠吉印 -->
     <view class="card-head">
       <view class="lantern-badge">
         <image class="badge-img" src="{{currentItem.lanternImage}}" mode="aspectFit" />
@@ -15,26 +15,33 @@
         <text class="sender-title">{{currentItem.senderDisplay}}</text>
         <text class="unlock-sub">{{currentItem.lanternLabel}}</text>
       </view>
-      <view class="red-seal {{currentItem.isLocked ? 'is-wax' : ''}}">
+      <view class="red-seal {{(currentItem.isLocked || !currentItem.isUnsealed) ? 'is-wax' : ''}}">
         <image
           class="seal-bg"
-          src="{{currentItem.isLocked ? '/assets/ui/seal_frame_locked.png' : '/assets/ui/seal_frame_open.png'}}"
+          src="{{(currentItem.isLocked || !currentItem.isUnsealed) ? '/assets/ui/seal_frame_locked.png' : '/assets/ui/seal_frame_open.png'}}"
           mode="aspectFit"
         />
-        <text class="seal-text">{{currentItem.isLocked ? '封缄' : '吉印'}}</text>
+        <text class="seal-text">{{currentItem.isLocked ? '封缄' : (currentItem.isUnsealed ? '吉印' : '启封')}}</text>
       </view>
     </view>
 
     <image class="cloud-divider-img" src="/assets/ui/cloud_divider.png" mode="aspectFit" />
 
-    <!-- 锁定态：严禁展示正文 -->
+    <!-- 状态 A：未到期火漆信封（严禁提前泄密） -->
     <view wx:if="{{currentItem.isLocked}}" class="locked-panel">
-      <image class="lock-icon" src="/assets/icons/lock.png" mode="aspectFit" />
+      <image class="envelope-img" src="/assets/ui/envelope_sealed.png" mode="aspectFit" />
       <text class="locked-title">{{unlockDateLabel}} 揭晓</text>
       <text wx:if="{{currentItem.hasVoucher}}" class="locked-desc">内附一张开春小约定卡</text>
     </view>
 
-    <!-- 已解锁态：展开宣纸正文与撕票核销约定卡 -->
+    <!-- 状态 B：除夕已至、首次启封点红蜡仪式 -->
+    <view wx:elif="{{!currentItem.isUnsealed}}" class="locked-panel is-ready" bindtap="onUnseal">
+      <image class="envelope-img is-glow" src="/assets/ui/envelope_sealed.png" mode="aspectFit" />
+      <text class="locked-title">除夕夜已至 · 可轻点火漆拆封</text>
+      <text class="locked-desc">来自「{{currentItem.senderDisplay}}」的新春手写心意{{currentItem.hasVoucher ? '（内附约定卡）' : ''}}</text>
+    </view>
+
+    <!-- 状态 C：已启封完整祝福与可撕约定卡 -->
     <view wx:else class="unlocked-panel">
       <view class="quote-paper">
         <text class="quote-text">“{{currentItem.message}}”</text>
@@ -63,7 +70,7 @@
       </view>
     </view>
 
-    <!-- 左右翻阅「岁夜灯签簿」导航条（当有多盏灯时出现） -->
+    <!-- 左右翻阅「岁夜灯签簿」导航条 -->
     <view wx:if="{{totalCount > 1}}" class="book-pager">
       <button class="book-nav {{currentIndex <= 0 ? 'is-disabled' : ''}}" bindtap="onPrev">‹ 上一盏</button>
       <text class="book-counter">第 {{currentIndex + 1}} / {{totalCount}} 盏</text>
@@ -72,12 +79,17 @@
 
     <!-- 底部操作与治理入口 -->
     <view class="card-actions">
-      <button class="btn-festive-primary primary-act" bindtap="onClose">
+      <button
+        wx:if="{{!currentItem.isLocked && !currentItem.isUnsealed}}"
+        class="btn-festive-primary primary-act"
+        bindtap="onUnseal"
+      >轻点朱砂火漆 · 拆看心意</button>
+      <button wx:else class="btn-festive-primary primary-act" bindtap="onClose">
         {{currentItem.isLocked ? '静候拆信' : '收进收藏'}}
       </button>
       <view class="gov-row">
-        <button wx:if="{{isOwner}}" class="gov-link is-danger" bindtap="onDelete">收起花灯</button>
-        <button class="gov-link" bindtap="onReport">举报</button>
+        <button wx:if="{{isOwner}}" class="gov-link is-danger" bindtap="onDelete">收起这盏灯</button>
+        <button class="gov-link" bindtap="onReport">内容反馈</button>
       </view>
     </view>
   </view>

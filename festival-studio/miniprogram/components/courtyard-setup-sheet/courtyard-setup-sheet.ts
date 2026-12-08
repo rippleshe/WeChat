@@ -21,6 +21,9 @@ Component({
     initialMode: { type: String, value: 'personal' },
     initialSkinId: { type: String, value: COURTYARD_SKINS[0].id },
     initialPlaque: { type: String, value: PLAQUE_PRESETS[0] },
+    editingSceneId: { type: String, value: '' },
+    initialTitle: { type: String, value: '' },
+    initialUnlockAt: { type: Number, value: 0 },
   },
 
   data: {
@@ -39,15 +42,21 @@ Component({
   observers: {
     visible(v: boolean) {
       if (v) {
+        const isEditing = Boolean(this.properties.editingSceneId);
         const mode = (this.properties.initialMode === 'group' ? 'group' : 'personal') as SceneMode;
         const skin = getSkinById(this.properties.initialSkinId || COURTYARD_SKINS[0].id);
         const plaque = this.properties.initialPlaque || PLAQUE_PRESETS[0];
-        const title = mode === 'group' ? '我们的新春灯院' : '我的新春灯院';
+        const title = this.properties.initialTitle || (mode === 'group' ? '我们的新春灯院' : '我的新春灯院');
+        const unlockIdx = this.properties.initialUnlockAt
+          ? Math.max(0, UNLOCK_TIME_PRESETS.findIndex((u) => u.timestamp === this.properties.initialUnlockAt))
+          : 0;
         this.setData({
           mode,
           title,
           skinId: skin.id,
           plaque,
+          unlockPresetIndex: isEditing ? unlockIdx : 0,
+          shortUnlockLabel: SHORT_UNLOCK_LABELS[isEditing ? unlockIdx : 0] || SHORT_UNLOCK_LABELS[0],
           submitting: false,
         });
         this.emitPreview(skin.id, plaque);
@@ -133,17 +142,28 @@ Component({
       try {
         const repo = getRepository();
         const preset = UNLOCK_TIME_PRESETS[this.data.unlockPresetIndex] || UNLOCK_TIME_PRESETS[0];
-        await repo.createScene({
-          title: this.data.title.trim() || '我的新春灯院',
-          plaque: this.data.plaque,
-          skinId: this.data.skinId,
-          mode: this.data.mode,
-          revealAt: preset.timestamp,
-          allowAnonymous: true,
-          // 仅本地 Mock 演示附带示范灯；正式云开发生产环境从真实空院开始
-          withStarterDemo: repo.mode === 'mock',
-        });
-        wx.showToast({ title: '小院已落成', icon: 'success' });
+        if (this.properties.editingSceneId) {
+          await repo.updateSceneSettings(this.properties.editingSceneId, {
+            title: this.data.title.trim() || '我的新春灯院',
+            plaque: this.data.plaque,
+            skinId: this.data.skinId,
+            mode: this.data.mode,
+            revealAt: preset.timestamp,
+          });
+          wx.showToast({ title: '小院布置已更新', icon: 'success' });
+        } else {
+          await repo.createScene({
+            title: this.data.title.trim() || '我的新春灯院',
+            plaque: this.data.plaque,
+            skinId: this.data.skinId,
+            mode: this.data.mode,
+            revealAt: preset.timestamp,
+            allowAnonymous: true,
+            // 仅本地 Mock 演示附带示范灯；正式云开发生产环境从真实空院开始
+            withStarterDemo: repo.mode === 'mock',
+          });
+          wx.showToast({ title: '小院已落成', icon: 'success' });
+        }
         this.triggerEvent('created');
       } catch (err) {
         wx.showToast({

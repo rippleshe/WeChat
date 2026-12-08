@@ -2,6 +2,9 @@
   <!-- 庭院纸艺底图 -->
   <image class="stage-bg" src="{{skinImage}}" mode="aspectFill" />
 
+  <!-- 宣纸云纹天檐（为状态栏与顶部导航提供温暖明快衬底） -->
+  <image wx:if="{{!compact}}" class="stage-cornice" src="/assets/ui/courtyard_arch_frame.png" mode="scaleToFill" />
+
   <!-- 随灯数渐暖的琥珀灯火氛围叠层 -->
   <view
     class="stage-warm-wash"
@@ -36,6 +39,7 @@
         bindtap="onTapLantern"
       >
         <view class="lantern-glow"></view>
+        <image class="cord-anchor" src="/assets/ui/silk_cord.png" mode="scaleToFill" />
         <view class="lantern-body">
           <image
             class="lantern-img"
@@ -67,6 +71,7 @@
         data-slot="{{item.slotIndex}}"
         bindtap="onTapEmptySlot"
       >
+        <image class="cord-anchor is-empty" src="/assets/ui/silk_cord.png" mode="scaleToFill" />
         <view class="star-hook">
           <image class="star-hook-img" src="/assets/ui/hook_star.png" mode="aspectFit" />
         </view>

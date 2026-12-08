@@ -68,7 +68,7 @@
 
     <!-- 底部宽大单一主行动钮 -->
     <view class="sheet-actions">
-      <button class="btn-festive-primary confirm-btn" bindtap="onConfirmCreate">完成布置</button>
+      <button class="btn-festive-primary confirm-btn" bindtap="onConfirmCreate">{{editingSceneId ? '保存布置' : '点亮我的小院'}}</button>
     </view>
   </view>
 </view>

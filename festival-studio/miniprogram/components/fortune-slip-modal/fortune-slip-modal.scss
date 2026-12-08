@@ -44,9 +44,43 @@
   padding: 12rpx 16rpx;
 }
 
+.shaker-stage {
+  padding: 36rpx 24rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20rpx;
+}
+
+.cylinder-img {
+  width: 320rpx;
+  height: 350rpx;
+
+  &.is-shaking {
+    animation: cupShake 0.42s ease-in-out;
+  }
+}
+
+.shaker-title {
+  font-family: $font-serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: $color-ink-primary;
+}
+
+.shaker-sub {
+  font-size: 26rpx;
+  color: $color-ink-secondary;
+}
+
 .slip-paper {
   position: relative;
   border-radius: $radius-lg;
+  min-height: 580rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: transform 0.25s ease;
 
   &.is-shaking {
@@ -64,7 +98,10 @@
 .slip-content {
   position: relative;
   z-index: 2;
-  padding: 68rpx 52rpx 58rpx;
+  width: 100%;
+  max-width: 456rpx;
+  margin: 0 auto;
+  padding: 70rpx 28rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -105,9 +142,10 @@
 }
 
 .slip-good {
-  font-size: 28rpx;
+  font-size: 25rpx;
+  max-width: 408rpx;
   color: $color-ink-secondary;
-  line-height: 1.65;
+  line-height: 1.62;
 }
 
 .fortune-actions {
@@ -122,6 +160,13 @@ button.again-btn,
 
 .accept-btn {
   flex: 1;
+}
+
+@keyframes cupShake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-10deg) translateY(-8rpx); }
+  45% { transform: rotate(10deg) translateY(-12rpx); }
+  70% { transform: rotate(-7deg) translateY(-4rpx); }
 }
 
 @keyframes slipShake {

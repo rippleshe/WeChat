@@ -8,14 +8,16 @@ Component({
   },
 
   data: {
+    drawn: false,
     slip: FORTUNE_SLIPS[0] as FortuneSlip,
+    slipNumLabel: '第一签',
     shaking: false,
   },
 
   observers: {
     visible(v: boolean) {
       if (v) {
-        this.drawRandomSlip();
+        this.setData({ drawn: false, shaking: false });
         this.startShakeWatch();
       } else {
         this.stopShakeWatch();
@@ -73,18 +75,27 @@ Component({
     },
 
     drawRandomSlip() {
+      if (this.data.shaking) return;
       const idx = Math.floor(Math.random() * FORTUNE_SLIPS.length);
+      const labels = ['第一签', '第二签', '第三签', '第四签', '第五签', '第六签', '第七签', '第八签', '第九签', '第十签', '第十一签', '第十二签'];
       triggerHaptic('medium');
       this.setData({ shaking: true });
       setTimeout(() => {
         this.setData({
+          drawn: true,
           slip: FORTUNE_SLIPS[idx],
+          slipNumLabel: FORTUNE_SLIPS[idx].numLabel || labels[idx] || '上上签',
           shaking: false,
         });
-      }, 260);
+      }, 420);
+    },
+
+    onShakeDraw() {
+      this.drawRandomSlip();
     },
 
     onDrawAgain() {
+      this.setData({ drawn: false });
       this.drawRandomSlip();
     },
 

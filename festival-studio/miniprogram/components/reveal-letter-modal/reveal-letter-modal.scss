@@ -116,7 +116,7 @@
 }
 
 .locked-panel {
-  padding: 36rpx 24rpx;
+  padding: 28rpx 24rpx;
   border-radius: $radius-lg;
   background-color: $color-paper;
   border: 2rpx dashed $color-border;
@@ -125,11 +125,22 @@
   align-items: center;
   text-align: center;
   gap: 12rpx;
+
+  &.is-ready {
+    border-color: $color-crimson;
+    background-color: #FFF9EC;
+  }
 }
 
-.lock-icon {
-  width: 52rpx;
-  height: 52rpx;
+.envelope-img {
+  width: 308rpx;
+  height: 232rpx;
+
+  &.is-glow {
+    width: 320rpx;
+    height: 240rpx;
+    filter: drop-shadow(0 10rpx 24rpx rgba(180, 45, 38, 0.22));
+  }
 }
 
 .locked-title {
@@ -167,8 +178,8 @@
 
 .voucher-stub {
   position: relative;
-  min-height: 168rpx;
-  padding: 24rpx 22rpx 24rpx 34rpx;
+  min-height: 172rpx;
+  padding: 24rpx 22rpx 24rpx 52rpx;
   display: flex;
   align-items: center;
   justify-content: space-between;

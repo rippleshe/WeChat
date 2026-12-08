@@ -1,5 +1,5 @@
 import {
-  BLESSING_PROMPTS,
+  BLESSING_PROMPT_CHIPS,
   getLanternById,
   LANTERN_ASSETS,
   VOUCHER_PRESETS,
@@ -18,34 +18,36 @@ Component({
   },
 
   data: {
+    step: 1 as 1 | 2,
     activeCategory: 'festive' as LanternCategory,
     filteredLanterns: LANTERN_ASSETS.filter((l) => l.category === 'festive') as LanternAsset[],
     selectedLanternId: 'lantern_lion',
+    selectedLanternLabel: '醒狮小花灯',
     selectedLanternBlessing: '瑞狮纳福，岁岁安康',
     message: '',
     senderName: '',
     isAnonymous: false,
-    attachVoucher: false,
-    blessingPrompts: BLESSING_PROMPTS as string[],
-    voucherPresets: VOUCHER_PRESETS as VoucherPreset[],
-    selectedVoucherId: VOUCHER_PRESETS[0].id,
-    currentVoucherTitle: VOUCHER_PRESETS[0].title,
+    blessingPromptChips: BLESSING_PROMPT_CHIPS,
+    voucherPresets: VOUCHER_PRESETS.slice(0, 5) as VoucherPreset[],
+    selectedVoucherId: '',
     idempotencyKey: '',
   },
 
   observers: {
     visible(v: boolean) {
-      if (v && !this.data.idempotencyKey) {
+      if (v) {
         this.setData({
-          idempotencyKey: `idem_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+          step: 1,
+          idempotencyKey: this.data.idempotencyKey || `idem_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
         });
       }
     },
     resetSeq(seq: number) {
       if (seq > 0) {
         this.setData({
+          step: 1,
           message: '',
-          attachVoucher: false,
+          selectedVoucherId: '',
           idempotencyKey: `idem_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
         });
       }
@@ -56,7 +58,9 @@ Component({
         this.setData({
           activeCategory: 'diy',
           selectedLanternId: 'lantern_diy',
+          selectedLanternLabel: diy.label,
           selectedLanternBlessing: diy.blessing,
+          step: 2,
         });
       }
     },
@@ -70,12 +74,14 @@ Component({
     },
 
     onSwitchCategory(e: WechatMiniprogram.TouchEvent) {
+      triggerHaptic('light');
       const cat = String(e.currentTarget.dataset.cat || 'festive') as LanternCategory;
       if (cat === 'diy') {
         const diy = getLanternById('lantern_diy');
         this.setData({
           activeCategory: 'diy',
           selectedLanternId: 'lantern_diy',
+          selectedLanternLabel: diy.label,
           selectedLanternBlessing: diy.blessing,
         });
         return;
@@ -86,17 +92,34 @@ Component({
         activeCategory: cat,
         filteredLanterns: list,
         selectedLanternId: first.id,
+        selectedLanternLabel: first.label,
         selectedLanternBlessing: first.blessing,
       });
     },
 
     onPickLantern(e: WechatMiniprogram.TouchEvent) {
+      triggerHaptic('light');
       const id = String(e.currentTarget.dataset.id || '');
       const asset = getLanternById(id);
       this.setData({
         selectedLanternId: asset.id,
+        selectedLanternLabel: asset.label,
         selectedLanternBlessing: asset.blessing,
       });
+    },
+
+    onNextStep() {
+      triggerHaptic('light');
+      if (this.data.activeCategory === 'diy' && !this.properties.customDrawingPath) {
+        this.triggerEvent('openhanddraw');
+        return;
+      }
+      this.setData({ step: 2 });
+    },
+
+    onPrevStep() {
+      triggerHaptic('light');
+      this.setData({ step: 1 });
     },
 
     onPickPrompt(e: WechatMiniprogram.TouchEvent) {
@@ -120,22 +143,15 @@ Component({
       this.setData({ senderName: e.detail.value });
     },
 
-    onToggleAnonymous(e: WechatMiniprogram.SwitchChange) {
-      this.setData({ isAnonymous: Boolean(e.detail.value) });
-    },
-
-    onToggleVoucher() {
-      this.setData({ attachVoucher: !this.data.attachVoucher });
+    onToggleAnonymousTap() {
+      triggerHaptic('light');
+      this.setData({ isAnonymous: !this.data.isAnonymous });
     },
 
     onPickVoucher(e: WechatMiniprogram.TouchEvent) {
+      triggerHaptic('light');
       const id = String(e.currentTarget.dataset.id || '');
-      const found = VOUCHER_PRESETS.find((v) => v.id === id);
-      if (!found) return;
-      this.setData({
-        selectedVoucherId: found.id,
-        currentVoucherTitle: found.title,
-      });
+      this.setData({ selectedVoucherId: id });
     },
 
     onSubmit() {
@@ -146,8 +162,8 @@ Component({
         return;
       }
 
-      const voucherObj = this.data.attachVoucher
-        ? VOUCHER_PRESETS.find((v) => v.id === this.data.selectedVoucherId) || VOUCHER_PRESETS[0]
+      const voucherObj = this.data.selectedVoucherId
+        ? VOUCHER_PRESETS.find((v) => v.id === this.data.selectedVoucherId) || null
         : null;
 
       const key = this.data.idempotencyKey || `idem_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
@@ -155,13 +171,12 @@ Component({
         this.setData({ idempotencyKey: key });
       }
 
-      // 不提前清空正文：等待父组件确认写入成功后通过 resetSeq 清空，弱网或审核拦截时保留用户输入
       this.triggerEvent('submit', {
         lanternId: this.data.selectedLanternId,
         message: cleanMsg,
         senderName: this.data.senderName.trim() || '一位好友',
         isAnonymous: this.data.isAnonymous,
-        customDrawingPath: this.data.selectedLanternId === 'lantern_diy' ? this.data.customDrawingPath : '',
+        customDrawingPath: this.data.selectedLanternId === 'lantern_diy' ? this.properties.customDrawingPath : '',
         voucher: voucherObj ? { title: voucherObj.title, note: voucherObj.note } : null,
         idempotencyKey: key,
       });

@@ -338,6 +338,7 @@ export class LocalSceneService {
       isAnonymous: c.isAnonymous,
       hasVoucher: Boolean(c.voucher),
       isLocked: !canReadBody,
+      isUnsealed: Boolean(c.opened),
       message: canReadBody ? c.message : null,
       voucher: canReadBody && c.voucher ? { ...c.voucher } : null,
       createdAt: c.createdAt,
@@ -497,9 +498,35 @@ export class LocalSceneService {
     return true;
   }
 
-  getAllMyScenes(): SceneRecord[] {
+  markContributionOpened(sceneId: string, contributionId: string): boolean {
     const state = this.loadState();
-    return Object.values(state.scenes).sort((a, b) => b.createdAt - a.createdAt);
+    const target = state.contributions.find(
+      (c) => c.sceneId === sceneId && c.id === contributionId && !c.deleted
+    );
+    if (!target) return false;
+    target.opened = true;
+    this.saveState(state);
+    return true;
+  }
+
+  switchMyScene(sceneId: string): boolean {
+    const state = this.loadState();
+    if (!state.scenes[sceneId]) return false;
+    state.mySceneId = sceneId;
+    this.saveState(state);
+    return true;
+  }
+
+  getAllMyScenes(): Array<SceneRecord & { count: number }> {
+    const state = this.loadState();
+    return Object.values(state.scenes)
+      .sort((a, b) => b.createdAt - a.createdAt)
+      .map((s) => ({
+        ...s,
+        count: state.contributions.filter(
+          (c) => c.sceneId === s.id && !c.deleted && c.moderationStatus === 'approved'
+        ).length,
+      }));
   }
 
   resetDemoState(): void {

@@ -1,41 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
   <defs>
-    <radialGradient id="hookHalo" cx="42" cy="42" r="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFE7AE" stop-opacity="0.46"/>
-      <stop offset="48%" stop-color="#E8A94E" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#E8A94E" stop-opacity="0"/>
+    <radialGradient id="hookHaloGlow" cx="48" cy="50" r="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE8B0" stop-opacity="0.52"/>
+      <stop offset="48%" stop-color="#E5A64A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E5A64A" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="starGold" x1="22" y1="22" x2="62" y2="62" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFF7DC"/>
-      <stop offset="50%" stop-color="#F2C872"/>
-      <stop offset="100%" stop-color="#CE9238"/>
+    <linearGradient id="hookGoldRim" x1="20" y1="22" x2="76" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5D4"/>
+      <stop offset="50%" stop-color="#EEC168"/>
+      <stop offset="100%" stop-color="#C68831"/>
     </linearGradient>
+    <radialGradient id="hookCenterCore" cx="48" cy="50" r="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B1B22" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#350D12" stop-opacity="0.72"/>
+    </radialGradient>
   </defs>
 
-  <!-- 柔暖琥珀星晕 -->
-  <circle cx="42" cy="42" r="39" fill="url(#hookHalo)"/>
+  <!-- 柔暖琥珀晕光 -->
+  <circle cx="48" cy="50" r="44" fill="url(#hookHaloGlow)"/>
 
-  <!-- 顶部悬丝微环 -->
-  <g id="top-loop" stroke="#F4D188" stroke-width="1.2" opacity="0.72">
-    <line x1="42" y1="4" x2="42" y2="13" stroke-linecap="round"/>
-    <circle cx="42" cy="14.5" r="2.2" fill="#3B1419"/>
+  <!-- 顶部朱红如意挂扣 -->
+  <g id="hook-top-knot">
+    <line x1="48" y1="2" x2="48" y2="18" stroke="#F4CF84" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="48" cy="20" r="3" fill="#B42D26" stroke="#FCE5AF" stroke-width="1.2"/>
   </g>
 
-  <!-- 外层虚线金丝圆环与四向星珠 -->
-  <g id="outer-ring">
-    <circle cx="42" cy="42" r="26" stroke="#F6D794" stroke-width="1.2" stroke-dasharray="3.5 4.2" stroke-linecap="round" opacity="0.78"/>
-    <circle cx="42" cy="42" r="21" stroke="#F8E2AF" stroke-width="0.75" opacity="0.45"/>
-    <!-- 四方位菱珠 -->
-    <path d="M 42 13.5 L 44.2 16 L 42 18.5 L 39.8 16 Z" fill="#FBE6B4"/>
-    <path d="M 42 65.5 L 44.2 68 L 42 70.5 L 39.8 68 Z" fill="#FBE6B4"/>
-    <path d="M 13.5 42 L 16 39.8 L 18.5 42 L 16 44.2 Z" fill="#FBE6B4"/>
-    <path d="M 65.5 42 L 68 39.8 L 70.5 42 L 68 44.2 Z" fill="#FBE6B4"/>
+  <!-- 镂空海棠星环底托（高辨识度可点区域） -->
+  <g id="hook-medallion">
+    <circle cx="48" cy="50" r="27" fill="url(#hookCenterCore)" stroke="url(#hookGoldRim)" stroke-width="1.8" stroke-dasharray="4 3.5" stroke-linecap="round"/>
+    <circle cx="48" cy="50" r="21" stroke="#FCE6B4" stroke-width="0.9" stroke-opacity="0.55"/>
+    <!-- 四方位金菱钉 -->
+    <path d="M 48 20 L 50.8 23 L 48 26 L 45.2 23 Z" fill="#FBE5B0"/>
+    <path d="M 48 74 L 50.8 77 L 48 80 L 45.2 77 Z" fill="#FBE5B0"/>
+    <path d="M 18 50 L 21 47.2 L 24 50 L 21 52.8 Z" fill="#FBE5B0"/>
+    <path d="M 72 50 L 75 47.2 L 78 50 L 75 52.8 Z" fill="#FBE5B0"/>
   </g>
 
-  <!-- 中心四角弧芒星 -->
-  <g id="center-star">
-    <path d="M 42 27.5 Q 43.4 39.6 56.5 42 Q 43.4 44.4 42 56.5 Q 40.6 44.4 27.5 42 Q 40.6 39.6 42 27.5 Z"
-          fill="url(#starGold)"/>
-    <circle cx="42" cy="42" r="2.8" fill="#FFFDF5"/>
+  <!-- 中心温润金色加号与芒星 -->
+  <g id="hook-plus-star">
+    <path d="M 48 34 Q 49.6 47.2 64 50 Q 49.6 52.8 48 66 Q 46.4 52.8 32 50 Q 46.4 47.2 48 34 Z" fill="url(#hookGoldRim)" fill-opacity="0.88"/>
+    <line x1="48" y1="42.5" x2="48" y2="57.5" stroke="#4D151B" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="40.5" y1="50" x2="55.5" y2="50" stroke="#4D151B" stroke-width="2.2" stroke-linecap="round"/>
   </g>
 </svg>

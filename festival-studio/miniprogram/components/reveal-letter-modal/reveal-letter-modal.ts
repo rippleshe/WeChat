@@ -66,6 +66,14 @@ Component({
       });
     },
 
+    onUnseal() {
+      const item = this.data.currentItem;
+      if (!item || !item.id || item.isLocked) return;
+      triggerHaptic('medium');
+      this.setData({ 'currentItem.isUnsealed': true });
+      this.triggerEvent('unseal', { id: item.id });
+    },
+
     onRedeem() {
       const item = this.data.currentItem;
       if (!item || !item.id) return;
