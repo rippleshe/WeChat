@@ -148,6 +148,27 @@ function createHandler(cloud) {
     return Boolean(res && res.result && res.result.suggest === 'pass');
   }
 
+  async function resolveTempUrls(fileIds) {
+    const unique = [...new Set((fileIds || []).filter((id) => typeof id === 'string' && id.startsWith('cloud://')))];
+    const urlMap = new Map();
+    if (unique.length === 0) return urlMap;
+    // 微信云开发 getTempFileURL 单次上限 50 个，分批换取带签名的临时 HTTPS 链接（免费版「仅创建者可读写」也能让双方正常看图）
+    for (let i = 0; i < unique.length; i += 50) {
+      try {
+        const batch = unique.slice(i, i + 50);
+        const res = await cloud.getTempFileURL({ fileList: batch });
+        for (const item of (res && res.fileList) || []) {
+          if (item && item.fileID && item.tempFileURL) {
+            urlMap.set(item.fileID, item.tempFileURL);
+          }
+        }
+      } catch {
+        // 某批换链失败时回退原值，不阻断主灯院渲染
+      }
+    }
+    return urlMap;
+  }
+
   async function checkImageSafetyAsync(openid, fileID) {
     if (!fileID || !String(fileID).startsWith('cloud://')) return;
     try {
@@ -270,6 +291,9 @@ function createHandler(cloud) {
         const currentLastPageCount = active.filter((c) => (Number(c.pageIndex) || 0) === maxPage).length;
         const totalPages = currentLastPageCount >= PAGE_CAPACITY ? maxPage + 2 : maxPage + 1;
 
+        // 由云函数管理员权限统一换取手绘素灯的临时访问链接，完美兼容免费版存储「仅创建者可读写」
+        const drawingUrlMap = await resolveTempUrls(active.map((c) => c.customDrawingPath));
+
         const contributions = active.map((c) => ({
           id: c._id || c.id,
           pageIndex: Number(c.pageIndex) || 0,
@@ -277,7 +301,7 @@ function createHandler(cloud) {
           lanternId: c.lanternId,
           lanternLabel: c.lanternLabel,
           lanternImage: c.lanternImage,
-          customDrawingPath: c.customDrawingPath || undefined,
+          customDrawingPath: (c.customDrawingPath && drawingUrlMap.get(c.customDrawingPath)) || c.customDrawingPath || undefined,
           senderDisplay: c.isAnonymous ? '神秘点灯人' : c.senderName,
           isAnonymous: Boolean(c.isAnonymous),
           hasVoucher: Boolean(c.voucher),

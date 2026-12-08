@@ -228,12 +228,16 @@ async function runGatewayTests() {
   assert.equal(add1Dup.ok, true);
   assert.equal(add1Dup.data.id, add1.data.id, 'Idempotency must prevent duplicate write');
 
-  // 7. Time-lock: owner cannot read body OR redeem voucher before revealAt
+  // 7. Time-lock: owner cannot read body OR redeem voucher before revealAt; DIY cloud:// URL auto-signed for free-tier storage
   cloud.setOpenId('openid_owner');
   const ownerLocked = await main({ action: 'getScene', sceneId: scene.id });
   assert.equal(ownerLocked.data.isUnlocked, false);
   assert.equal(ownerLocked.data.contributions[0].message, null);
   assert.equal(ownerLocked.data.contributions[0].voucher, null);
+  assert.ok(
+    ownerLocked.data.contributions[0].customDrawingPath.startsWith('https://'),
+    'Gateway must resolve cloud:// drawing to signed temp HTTPS URL for free-tier private storage'
+  );
   const earlyRedeem = await main({ action: 'redeemVoucher', sceneId: scene.id, contributionId: add1.data.id });
   assert.equal(earlyRedeem.ok, false);
 
