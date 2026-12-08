@@ -1,0 +1,179 @@
+{
+  "version": "0.1.0",
+  "themeId": "lantern_courtyard_2027",
+  "themeName": "一院暖灯（2027 春节·元宵首发主题）",
+  "artDirection": "纸艺剪纸 × 冬夜暖光（无粗黑描边，统一右上月光 + 灯芯暖琥珀透光）",
+  "packagingBudget": {
+    "mainPackageAssetsMaxKB": 900,
+    "preferredFormat": "webp_with_png_fallback",
+    "note": "大图与多套备选场景优先按需托管微信云存储，本地主包仅保留默认场景与高频图标"
+  },
+  "layers": {
+    "scenes": [
+      {
+        "id": "scene_plum_courtyard",
+        "label": "雪夜梅枝院",
+        "gridSize": [750, 1480],
+        "source": "design/source/scenes/scene_plum_courtyard.ai",
+        "export": "miniprogram/assets/scenes/scene_plum_courtyard.webp",
+        "status": "planned",
+        "license": "Original project asset"
+      },
+      {
+        "id": "scene_warm_eaves",
+        "label": "青瓦暖窗檐",
+        "gridSize": [750, 1480],
+        "source": "design/source/scenes/scene_warm_eaves.ai",
+        "export": "miniprogram/assets/scenes/scene_warm_eaves.webp",
+        "status": "planned",
+        "license": "Original project asset"
+      },
+      {
+        "id": "scene_moon_corridor",
+        "label": "山间月夜廊",
+        "gridSize": [750, 1480],
+        "source": "design/source/scenes/scene_moon_corridor.ai",
+        "export": "miniprogram/assets/scenes/scene_moon_corridor.webp",
+        "status": "planned",
+        "license": "Original project asset"
+      }
+    ],
+    "structures": [
+      {
+        "id": "frame_plum_branch",
+        "label": "古梅横枝",
+        "status": "planned"
+      },
+      {
+        "id": "frame_bamboo_rack",
+        "label": "竹影灯架",
+        "status": "planned"
+      },
+      {
+        "id": "frame_wooden_eaves",
+        "label": "雕花飞檐",
+        "status": "planned"
+      }
+    ],
+    "ornaments": [
+      {
+        "id": "lantern_sheep_2027",
+        "label": "丁未小羊灯",
+        "category": "year_limited",
+        "gridSize": [240, 240],
+        "anchor": [0.5, 0.06],
+        "source": "design/source/lanterns/lantern_sheep_2027.svg",
+        "export": "miniprogram/assets/lanterns/lantern_sheep_2027.png",
+        "status": "planned",
+        "license": "Original project asset"
+      },
+      {
+        "id": "lantern_persimmon",
+        "label": "暖橘柿子灯",
+        "category": "warm_blessing",
+        "gridSize": [240, 240],
+        "anchor": [0.5, 0.06],
+        "source": "design/source/lanterns/lantern_persimmon.svg",
+        "export": "miniprogram/assets/lanterns/lantern_persimmon.png",
+        "status": "planned",
+        "license": "Original project asset"
+      },
+      {
+        "id": "lantern_hotpot",
+        "label": "暖炉小火锅",
+        "category": "friend_vibe",
+        "gridSize": [240, 240],
+        "anchor": [0.5, 0.06],
+        "source": "design/source/lanterns/lantern_hotpot.svg",
+        "export": "miniprogram/assets/lanterns/lantern_hotpot.png",
+        "status": "planned",
+        "license": "Original project asset"
+      },
+      {
+        "id": "lantern_koi",
+        "label": "摸鱼锦鲤灯",
+        "category": "friend_vibe",
+        "gridSize": [240, 240],
+        "anchor": [0.5, 0.06],
+        "source": "design/source/lanterns/lantern_koi.svg",
+        "export": "miniprogram/assets/lanterns/lantern_koi.png",
+        "status": "planned",
+        "license": "Original project asset"
+      },
+      {
+        "id": "lantern_teapot",
+        "label": "青瓷围炉茶",
+        "category": "warm_blessing",
+        "gridSize": [240, 240],
+        "anchor": [0.5, 0.06],
+        "source": "design/source/lanterns/lantern_teapot.svg",
+        "export": "miniprogram/assets/lanterns/lantern_teapot.png",
+        "status": "planned",
+        "license": "Original project asset"
+      },
+      {
+        "id": "lantern_palace",
+        "label": "腊梅六角宫灯",
+        "category": "warm_blessing",
+        "gridSize": [240, 240],
+        "anchor": [0.5, 0.06],
+        "source": "design/source/lanterns/lantern_palace.svg",
+        "export": "miniprogram/assets/lanterns/lantern_palace.png",
+        "status": "planned",
+        "license": "Original project asset"
+      },
+      {
+        "id": "lantern_capybara",
+        "label": "佛系小水豚",
+        "category": "friend_vibe",
+        "gridSize": [240, 240],
+        "anchor": [0.5, 0.06],
+        "source": "design/source/lanterns/lantern_capybara.svg",
+        "export": "miniprogram/assets/lanterns/lantern_capybara.png",
+        "status": "planned",
+        "license": "Original project asset"
+      },
+      {
+        "id": "lantern_moon",
+        "label": "早睡弯月灯",
+        "category": "friend_vibe",
+        "gridSize": [240, 240],
+        "anchor": [0.5, 0.06],
+        "source": "design/source/lanterns/lantern_moon.svg",
+        "export": "miniprogram/assets/lanterns/lantern_moon.png",
+        "status": "planned",
+        "license": "Original project asset"
+      },
+      {
+        "id": "lantern_ingot",
+        "label": "纸折金元宝",
+        "category": "friend_vibe",
+        "gridSize": [240, 240],
+        "anchor": [0.5, 0.06],
+        "source": "design/source/lanterns/lantern_ingot.svg",
+        "export": "miniprogram/assets/lanterns/lantern_ingot.png",
+        "status": "planned",
+        "license": "Original project asset"
+      },
+      {
+        "id": "lantern_sachet",
+        "label": "平安香囊灯",
+        "category": "warm_blessing",
+        "gridSize": [240, 240],
+        "anchor": [0.5, 0.06],
+        "source": "design/source/lanterns/lantern_sachet.svg",
+        "export": "miniprogram/assets/lanterns/lantern_sachet.png",
+        "status": "planned",
+        "license": "Original project asset"
+      }
+    ],
+    "uiIcons": [
+      { "id": "icon_keepsake", "label": "小收藏盒", "gridSize": [24, 24], "strokeWidth": 1.75 },
+      { "id": "icon_share", "label": "邀请点灯", "gridSize": [24, 24], "strokeWidth": 1.75 },
+      { "id": "icon_shuffle", "label": "随机搭配", "gridSize": [24, 24], "strokeWidth": 1.75 },
+      { "id": "icon_voucher", "label": "小约定卡", "gridSize": [24, 24], "strokeWidth": 1.75 },
+      { "id": "icon_lock", "label": "时间封印", "gridSize": [24, 24], "strokeWidth": 1.75 },
+      { "id": "icon_back", "label": "返回", "gridSize": [24, 24], "strokeWidth": 1.75 }
+    ]
+  }
+}
