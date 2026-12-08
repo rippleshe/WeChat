@@ -3,24 +3,27 @@
 .modal-mask {
   position: fixed;
   inset: 0;
-  background-color: rgba(24, 8, 10, 0.68);
+  background-color: rgba(24, 10, 12, 0.56);
+  backdrop-filter: blur(8px);
   z-index: 75;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 40rpx;
+  animation: modalMaskFade 0.2s ease;
 }
 
 .letter-card {
   width: 100%;
   background-color: $color-surface;
   border-radius: $radius-xl;
-  border: 3rpx solid #D8A762;
+  border: 2.5rpx solid #D8A762;
   padding: 36rpx 32rpx 28rpx;
-  box-shadow: 0 24rpx 56rpx rgba(28, 7, 9, 0.36);
+  box-shadow: 0 24rpx 56rpx rgba(28, 7, 9, 0.28);
   display: flex;
   flex-direction: column;
   gap: 24rpx;
+  animation: modalPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card-head {
@@ -32,9 +35,10 @@
 .lantern-badge {
   position: relative;
   width: 96rpx;
-  height: 112rpx;
+  height: 124rpx;
   border-radius: $radius-md;
-  background-color: $color-sky-mid;
+  background: linear-gradient(180deg, #FDF2DC 0%, #F7E2BC 100%);
+  border: 1.5rpx solid rgba(212, 162, 89, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -42,8 +46,8 @@
 }
 
 .badge-img {
-  width: 82rpx;
-  height: 98rpx;
+  width: 72rpx;
+  height: 114rpx;
 }
 
 .badge-diy {
@@ -244,4 +248,14 @@
   &.is-danger {
     color: $color-crimson;
   }
+}
+
+@keyframes modalMaskFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalPopIn {
+  from { opacity: 0; transform: scale(0.93) translateY(16rpx); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }

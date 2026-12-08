@@ -1,6 +1,7 @@
 import type { IAppOption } from '../../app';
 import { getRepository } from '../../services/repository';
 import {
+  COURTYARD_SKINS,
   DEFAULT_REVEAL_AT_MS,
   getLanternById,
 } from '../../themes/lantern-2027';
@@ -21,7 +22,9 @@ Page({
   data: {
     headTopPx: 98,
     hasMyScene: false,
-    demoSkinImage: '/assets/scenes/scene_plum_courtyard.jpg',
+    demoSkinIndex: 0,
+    demoSkinImage: COURTYARD_SKINS[0].image,
+    demoSkinLabel: COURTYARD_SKINS[0].label,
     demoPlaque: '灯火可亲',
     demoLanterns: DEMO_LANTERNS,
     selectedDemoId: '',
@@ -65,7 +68,22 @@ Page({
     const asset = getLanternById(item.lanternId);
     this.setData({
       selectedDemoId: id,
-      selectedDemoTip: `${asset.label}：${asset.blessing}`,
+      selectedDemoTip: `${asset.label} · ${asset.blessing}`,
+    });
+  },
+
+  onDismissDemoTip() {
+    this.setData({ selectedDemoId: '', selectedDemoTip: '' });
+  },
+
+  onCycleDemoSkin() {
+    triggerHaptic('light');
+    const nextIdx = (this.data.demoSkinIndex + 1) % COURTYARD_SKINS.length;
+    const skin = COURTYARD_SKINS[nextIdx];
+    this.setData({
+      demoSkinIndex: nextIdx,
+      demoSkinImage: skin.image,
+      demoSkinLabel: skin.label,
     });
   },
 

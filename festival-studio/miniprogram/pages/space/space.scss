@@ -16,11 +16,18 @@
 .pill-btn {
   padding: 10rpx 24rpx;
   border-radius: $radius-pill;
-  background-color: rgba(58, 18, 22, 0.64);
-  border: 2rpx solid rgba(245, 194, 91, 0.48);
-  color: $color-gold-soft;
+  background-color: rgba(255, 251, 243, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1.5rpx solid rgba(212, 162, 89, 0.58);
+  color: $color-crimson-deep;
   font-size: $text-t5;
-  font-weight: 500;
+  font-weight: 600;
+  box-shadow: 0 4rpx 14rpx rgba(43, 30, 26, 0.1);
+  transition: transform 0.16s ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
 }
 
 .empty-guard {
@@ -53,7 +60,7 @@
 .stage-wrap {
   position: relative;
   flex: 1;
-  min-height: 73vh;
+  min-height: 76vh;
 }
 
 .space-header {
@@ -64,7 +71,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12rpx;
+  gap: 10rpx;
   pointer-events: none;
 }
 
@@ -72,25 +79,26 @@
   display: flex;
   align-items: center;
   gap: 12rpx;
-  padding: 8rpx 30rpx;
+  padding: 8rpx 28rpx;
   border-radius: $radius-pill;
-  background-color: rgba(94, 20, 22, 0.86);
-  border: 2rpx solid rgba(245, 194, 91, 0.68);
-  box-shadow: 0 8rpx 22rpx rgba(36, 13, 18, 0.32);
+  background-color: rgba(255, 251, 243, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1.5rpx solid rgba(212, 162, 89, 0.68);
+  box-shadow: 0 6rpx 18rpx rgba(43, 30, 26, 0.12);
 }
 
 .space-title {
   font-family: $font-serif;
   font-size: $text-t3;
   font-weight: 700;
-  color: $color-gold-soft;
+  color: $color-crimson-deep;
   letter-spacing: 2rpx;
 }
 
 .count-dot {
   font-size: $text-t5;
-  color: rgba(255, 251, 243, 0.86);
-  font-weight: 500;
+  color: $color-ink-secondary;
+  font-weight: 600;
 }
 
 .group-tag {
@@ -139,11 +147,18 @@
 }
 
 .space-dock {
+  position: relative;
+  z-index: 25;
+  margin-top: -28rpx;
   background-color: $color-paper;
-  padding: 20rpx 36rpx 0;
+  border-top-left-radius: 36rpx;
+  border-top-right-radius: 36rpx;
+  border-top: 2rpx solid rgba(223, 199, 162, 0.72);
+  box-shadow: 0 -10rpx 28rpx rgba(43, 30, 26, 0.1);
+  padding: 26rpx 36rpx 0;
   display: flex;
   flex-direction: column;
-  gap: 18rpx;
+  gap: 16rpx;
 }
 
 .pager-strip {

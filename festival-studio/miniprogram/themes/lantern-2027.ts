@@ -27,6 +27,17 @@ export const PLAQUE_PRESETS: string[] = [
   '平安喜乐',
   '长乐未央',
   '人间烟火',
+  '顺遂无虞',
+  '山海皆安',
+];
+
+export const BLESSING_PROMPTS: string[] = [
+  '岁岁常欢愉，万事皆胜意',
+  '开春一起吃热火锅，不见不散',
+  '新的一年暴富暴美，烦恼清零',
+  '谢谢这一年的陪伴，以后也要常联系',
+  '愿你睡个好觉，眼里总有光',
+  '山海虽远，祝你永远自由热烈',
 ];
 
 export const COURTYARD_SKINS: CourtyardSkin[] = [
@@ -104,6 +115,8 @@ export const VOUCHER_PRESETS: VoucherPreset[] = [
   { id: 'v_forgive', title: '免生气一次特权券', note: '亮出此券，立刻和好如初' },
   { id: 'v_walk', title: '晚风散步倾听券', note: '随时喊我下楼走一圈，专门听你吐槽' },
   { id: 'v_praise', title: '无条件夸你三分钟券', note: '诚意满满，绝不敷衍' },
+  { id: 'v_call', title: '深夜语音树洞券', note: '睡不着随时拨通，陪你聊到困为止' },
+  { id: 'v_trip', title: '说走就走短途游券', note: '挑一个晴朗周末，去城外看山看海' },
 ];
 
 export const FORTUNE_SLIPS: FortuneSlip[] = [
@@ -148,6 +161,48 @@ export const FORTUNE_SLIPS: FortuneSlip[] = [
     title: '年年有余',
     poem: '锦鲤跃波生瑞气，钱包鼓鼓梦香甜。',
     goodFor: '宜发给闺蜜/室友讨盏锦鲤灯',
+  },
+  {
+    id: 'f7',
+    rank: '上上签',
+    title: '好事成双',
+    poem: '双鱼戏莲春水暖，喜讯连连入画来。',
+    goodFor: '宜表白心意、宜给远方好友寄祝福',
+  },
+  {
+    id: 'f8',
+    rank: '上吉签',
+    title: '月下安眠',
+    poem: '玉兔抱月风波静，一夜好梦至天明。',
+    goodFor: '宜早早放下手机、宜泡脚听轻音乐',
+  },
+  {
+    id: 'f9',
+    rank: '大吉签',
+    title: '青云顺遂',
+    poem: '雪梅傲骨迎新岁，努力皆有好回声。',
+    goodFor: '宜立下今年最想完成的一件小事',
+  },
+  {
+    id: 'f10',
+    rank: '上吉签',
+    title: '糖甜日暖',
+    poem: '冰糖一串红如火，平凡日子也发光。',
+    goodFor: '宜奖励自己一份甜点、宜拍张雪夜照',
+  },
+  {
+    id: 'f11',
+    rank: '上上签',
+    title: '山海皆安',
+    poem: '所行之处皆坦途，所遇之人皆温柔。',
+    goodFor: '宜规划一次春季短途出游',
+  },
+  {
+    id: 'f12',
+    rank: '大吉签',
+    title: '满院春风',
+    poem: '朱门一开福气满，岁岁年年常相见。',
+    goodFor: '宜邀请三位老友来点亮你的庭院',
   },
 ];
 

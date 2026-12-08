@@ -127,21 +127,22 @@ Component({
             if (!slot || !img) return;
             const cx = padX + (slot.x / 100) * sceneW;
             const cy = padTop + (slot.y / 100) * sceneH;
-            const size = Math.round(52 * slot.scale);
+            const lw = Math.round(44 * slot.scale);
+            const lh = Math.round(74 * slot.scale);
 
             // Soft amber lantern glow
-            const lg = ctx.createRadialGradient(cx, cy + size * 0.34, 2, cx, cy + size * 0.34, size * 0.68);
+            const lg = ctx.createRadialGradient(cx, cy + lh * 0.32, 2, cx, cy + lh * 0.32, lw * 0.85);
             lg.addColorStop(0, 'rgba(245, 194, 91, 0.55)');
             lg.addColorStop(1, 'rgba(245, 194, 91, 0)');
             ctx.fillStyle = lg;
             ctx.beginPath();
-            ctx.arc(cx, cy + size * 0.34, size * 0.68, 0, Math.PI * 2);
+            ctx.arc(cx, cy + lh * 0.32, lw * 0.85, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.drawImage(img, cx - size / 2, cy - size * 0.16, size, size);
+            ctx.drawImage(img, cx - lw / 2, cy - lh * 0.14, lw, lh);
             const diyImg = customDrawImgs[idx];
             if (diyImg) {
-              ctx.drawImage(diyImg, cx - size * 0.22, cy + size * 0.14, size * 0.44, size * 0.36);
+              ctx.drawImage(diyImg, cx - lw * 0.24, cy + lh * 0.16, lw * 0.48, lh * 0.32);
             }
           });
 

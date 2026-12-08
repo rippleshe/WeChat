@@ -58,6 +58,17 @@
 
       <text class="blessing-caption">{{selectedLanternBlessing}}</text>
 
+      <!-- 一键灵感词签（帮好友轻松破冰落笔） -->
+      <view class="prompt-chips">
+        <view
+          wx:for="{{blessingPrompts}}"
+          wx:key="*this"
+          class="prompt-chip"
+          data-text="{{item}}"
+          bindtap="onPickPrompt"
+        >+ {{item}}</view>
+      </view>
+
       <!-- 宣纸短笺输入区 -->
       <view class="letter-box">
         <textarea

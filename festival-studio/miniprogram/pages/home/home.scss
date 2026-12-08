@@ -16,18 +16,25 @@
 .top-pill {
   padding: 10rpx 24rpx;
   border-radius: $radius-pill;
-  background-color: rgba(58, 18, 22, 0.64);
-  border: 2rpx solid rgba(245, 194, 91, 0.48);
-  color: $color-gold-soft;
+  background-color: rgba(255, 251, 243, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1.5rpx solid rgba(212, 162, 89, 0.58);
+  color: $color-crimson-deep;
   font-size: $text-t5;
-  font-weight: 500;
+  font-weight: 600;
+  box-shadow: 0 4rpx 14rpx rgba(43, 30, 26, 0.1);
+  transition: transform 0.16s ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
 }
 
 .hero-stage-wrap {
   position: relative;
   width: 100%;
   flex: 1;
-  min-height: 76vh;
+  min-height: 79vh;
 }
 
 .hero-overlay-head {
@@ -38,95 +45,101 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14rpx;
   pointer-events: none;
 }
 
-.hero-title {
-  font-family: $font-serif;
-  font-size: $text-t2;
-  font-weight: 700;
-  color: $color-gold-soft;
-  letter-spacing: 4rpx;
-  padding: 10rpx 34rpx;
-  border-radius: $radius-pill;
-  background-color: rgba(94, 20, 22, 0.86);
-  border: 2rpx solid rgba(245, 194, 91, 0.68);
-  box-shadow: 0 8rpx 22rpx rgba(36, 13, 18, 0.34);
-}
-
 .countdown-pill {
-  padding: 8rpx 26rpx;
+  padding: 8rpx 28rpx;
   border-radius: $radius-pill;
-  background-color: rgba(58, 18, 22, 0.72);
-  border: 2rpx solid rgba(245, 194, 91, 0.52);
+  background-color: rgba(255, 251, 243, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1.5rpx solid rgba(212, 162, 89, 0.65);
+  box-shadow: 0 6rpx 18rpx rgba(43, 30, 26, 0.12);
 }
 
 .countdown-text {
   font-size: $text-t5;
-  color: $color-gold-soft;
-  font-weight: 500;
+  color: $color-crimson-deep;
+  font-weight: 600;
+  letter-spacing: 1rpx;
 }
 
 .stage-float-bar {
   position: absolute;
   left: 32rpx;
   right: 32rpx;
-  bottom: 24rpx;
+  bottom: 48rpx;
   z-index: 22;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14rpx;
+  gap: 16rpx;
 }
 
 .demo-tip-card {
-  padding: 12rpx 24rpx;
-  border-radius: $radius-md;
+  padding: 12rpx 26rpx;
+  border-radius: $radius-pill;
   background-color: rgba(255, 251, 243, 0.94);
-  border: 2rpx solid $color-border;
+  backdrop-filter: blur(12px);
+  border: 1.5rpx solid rgba(212, 162, 89, 0.65);
+  box-shadow: $shadow-card;
+  animation: tipPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .demo-tip-text {
   font-size: $text-t5;
   color: $color-ink-primary;
+  font-weight: 500;
+}
+
+.float-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
 }
 
 .fortune-float {
   display: flex;
   align-items: center;
   gap: 10rpx;
-  padding: 12rpx 28rpx;
+  padding: 12rpx 26rpx;
   border-radius: $radius-pill;
-  background-color: $color-surface;
-  border: 2rpx solid #E5B96F;
-  box-shadow: $shadow-card;
+  background-color: rgba(255, 251, 243, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1.5rpx solid rgba(212, 162, 89, 0.72);
+  box-shadow: 0 8rpx 22rpx rgba(43, 30, 26, 0.14);
+  transition: transform 0.16s ease;
+
+  &:active {
+    transform: scale(0.96);
+  }
 }
 
 .fortune-icon {
-  width: 32rpx;
-  height: 32rpx;
+  width: 36rpx;
+  height: 36rpx;
 }
 
 .fortune-label {
   font-size: $text-t5;
-  color: $color-crimson;
+  color: $color-crimson-deep;
   font-weight: 600;
 }
 
 .home-dock {
+  position: relative;
+  z-index: 25;
+  margin-top: -28rpx;
   background-color: $color-paper;
-  padding: 20rpx 40rpx 0;
+  border-top-left-radius: 36rpx;
+  border-top-right-radius: 36rpx;
+  border-top: 2rpx solid rgba(223, 199, 162, 0.72);
+  box-shadow: 0 -10rpx 28rpx rgba(43, 30, 26, 0.1);
+  padding: 28rpx 40rpx 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18rpx;
-}
-
-.steps-whisper {
-  font-size: $text-t5;
-  color: $color-ink-secondary;
-  text-align: center;
+  gap: 14rpx;
 }
 
 .main-cta {
@@ -135,6 +148,11 @@
 
 .recreate-link {
   font-size: $text-t5;
-  color: $color-ink-muted;
-  padding: 6rpx 16rpx 12rpx;
+  color: $color-ink-secondary;
+  padding: 6rpx 16rpx 10rpx;
+}
+
+@keyframes tipPop {
+  from { opacity: 0; transform: translateY(10rpx) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }

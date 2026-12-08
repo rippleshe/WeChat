@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0-retina-hd",
   "themeId": "lantern_courtyard_2027",
   "themeName": "岁时暖灯 · 一院暖灯（2027 丁未新春·月洞门高定纸艺版）",
   "updatedAt": "2026-12-08T10:37:39.757262+00:00",
@@ -11,7 +11,7 @@
       "mpUpload512": "design/brand/app_logo_512.png",
       "mpUpload144": "design/brand/app_logo_144.png",
       "export": "miniprogram/assets/brand/logo.png",
-      "bytes": 3316,
+      "bytes": 33917,
       "tier": "hd_master",
       "status": "ready"
     }
@@ -22,7 +22,7 @@
       "label": "微信转发 5:4 封面图（Canva 精修）",
       "source": "design/incoming/share/share_cover.jpg",
       "export": "miniprogram/assets/share/share_cover.jpg",
-      "bytes": 58046,
+      "bytes": 69918,
       "tier": "hd_master",
       "status": "ready"
     }
@@ -34,7 +34,7 @@
       "subtitle": "红梅覆雪，故宫朱檐月门暖光",
       "source": "design/incoming/scenes/scene_plum_courtyard.jpg",
       "export": "miniprogram/assets/scenes/scene_plum_courtyard.jpg",
-      "bytes": 198637,
+      "bytes": 313102,
       "tier": "hd_master",
       "status": "ready"
     },
@@ -44,7 +44,7 @@
       "subtitle": "朱墙琥珀灯影，雪夜长廊长安",
       "source": "design/incoming/scenes/scene_warm_corridor.png",
       "export": "miniprogram/assets/scenes/scene_warm_corridor.jpg",
-      "bytes": 231581,
+      "bytes": 322166,
       "tier": "hd_master",
       "status": "ready"
     },
@@ -54,7 +54,7 @@
       "subtitle": "荷灯映月桥，上元烟火流光",
       "source": "design/incoming/scenes/scene_moon_river.png",
       "export": "miniprogram/assets/scenes/scene_moon_river.jpg",
-      "bytes": 177576,
+      "bytes": 175452,
       "tier": "concept_upscaled",
       "note": "来自概念展板高清锐化放大（291x481->750x1240），后续生成 9:16 独立母版可直接热替换",
       "status": "ready"
@@ -65,7 +65,7 @@
       "subtitle": "雪松暖窗影，守岁灯火可亲",
       "source": "design/incoming/scenes/scene_reunion_eaves.png",
       "export": "miniprogram/assets/scenes/scene_reunion_eaves.jpg",
-      "bytes": 186432,
+      "bytes": 184902,
       "tier": "concept_upscaled",
       "note": "来自概念展板高清锐化放大（291x481->750x1240），后续生成 9:16 独立母版可直接热替换",
       "status": "ready"
@@ -79,7 +79,7 @@
       "tier": "illustrated_rgba",
       "source": "design/incoming/lanterns/lantern_lion.png",
       "export": "miniprogram/assets/lanterns/lantern_lion.png",
-      "bytes": 11747,
+      "bytes": 24816,
       "anchor": [
         0.5,
         0.05
@@ -93,7 +93,7 @@
       "tier": "illustrated_rgba",
       "source": "design/incoming/lanterns/lantern_sheep_2027.png",
       "export": "miniprogram/assets/lanterns/lantern_sheep_2027.png",
-      "bytes": 10993,
+      "bytes": 22578,
       "anchor": [
         0.5,
         0.05
@@ -107,7 +107,7 @@
       "tier": "illustrated_rgba",
       "source": "design/incoming/lanterns/lantern_persimmon.png",
       "export": "miniprogram/assets/lanterns/lantern_persimmon.png",
-      "bytes": 11559,
+      "bytes": 24309,
       "anchor": [
         0.5,
         0.05
@@ -121,7 +121,7 @@
       "tier": "illustrated_rgba",
       "source": "design/incoming/lanterns/lantern_tanghulu.png",
       "export": "miniprogram/assets/lanterns/lantern_tanghulu.png",
-      "bytes": 10790,
+      "bytes": 22888,
       "anchor": [
         0.5,
         0.05
@@ -135,7 +135,7 @@
       "tier": "hd_master_rgba",
       "source": "design/incoming/lanterns/lantern_palace.png",
       "export": "miniprogram/assets/lanterns/lantern_palace.png",
-      "bytes": 11460,
+      "bytes": 24789,
       "anchor": [
         0.5,
         0.05
@@ -149,7 +149,7 @@
       "tier": "illustrated_rgba",
       "source": "design/incoming/lanterns/lantern_double_fish.png",
       "export": "miniprogram/assets/lanterns/lantern_double_fish.png",
-      "bytes": 10804,
+      "bytes": 23223,
       "anchor": [
         0.5,
         0.05
@@ -163,7 +163,7 @@
       "tier": "illustrated_rgba",
       "source": "design/incoming/lanterns/lantern_hotpot.png",
       "export": "miniprogram/assets/lanterns/lantern_hotpot.png",
-      "bytes": 11679,
+      "bytes": 23059,
       "anchor": [
         0.5,
         0.05
@@ -177,7 +177,7 @@
       "tier": "hd_master_rgba",
       "source": "design/incoming/lanterns/lantern_koi.png",
       "export": "miniprogram/assets/lanterns/lantern_koi.png",
-      "bytes": 12540,
+      "bytes": 26131,
       "anchor": [
         0.5,
         0.05
@@ -191,7 +191,7 @@
       "tier": "illustrated_rgba",
       "source": "design/incoming/lanterns/lantern_teapot.png",
       "export": "miniprogram/assets/lanterns/lantern_teapot.png",
-      "bytes": 11439,
+      "bytes": 23395,
       "anchor": [
         0.5,
         0.05
@@ -205,7 +205,7 @@
       "tier": "illustrated_rgba",
       "source": "design/incoming/lanterns/lantern_ingot.png",
       "export": "miniprogram/assets/lanterns/lantern_ingot.png",
-      "bytes": 9936,
+      "bytes": 20809,
       "anchor": [
         0.5,
         0.05
@@ -219,7 +219,7 @@
       "tier": "illustrated_rgba",
       "source": "design/incoming/lanterns/lantern_moon.png",
       "export": "miniprogram/assets/lanterns/lantern_moon.png",
-      "bytes": 9803,
+      "bytes": 20307,
       "anchor": [
         0.5,
         0.05
@@ -233,7 +233,7 @@
       "tier": "illustrated_rgba",
       "source": "design/incoming/lanterns/lantern_rabbit_moon.png",
       "export": "miniprogram/assets/lanterns/lantern_rabbit_moon.png",
-      "bytes": 11079,
+      "bytes": 22472,
       "anchor": [
         0.5,
         0.05
@@ -260,35 +260,35 @@
       "id": "keepsake",
       "source": "design/incoming/icons/keepsake.png",
       "export": "miniprogram/assets/icons/keepsake.png",
-      "bytes": 3462,
+      "bytes": 14518,
       "status": "ready"
     },
     {
       "id": "settings",
       "source": "design/incoming/icons/settings.png",
       "export": "miniprogram/assets/icons/settings.png",
-      "bytes": 4036,
+      "bytes": 16249,
       "status": "ready"
     },
     {
       "id": "fortune",
       "source": "design/incoming/icons/fortune.png",
       "export": "miniprogram/assets/icons/fortune.png",
-      "bytes": 3011,
+      "bytes": 16188,
       "status": "ready"
     },
     {
       "id": "poster",
       "source": "design/incoming/icons/poster.png",
       "export": "miniprogram/assets/icons/poster.png",
-      "bytes": 2777,
+      "bytes": 15869,
       "status": "ready"
     },
     {
       "id": "lock",
       "source": "design/incoming/icons/lock.png",
       "export": "miniprogram/assets/icons/lock.png",
-      "bytes": 3775,
+      "bytes": 15511,
       "status": "ready"
     },
     {

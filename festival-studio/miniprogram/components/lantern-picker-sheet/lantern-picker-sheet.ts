@@ -1,8 +1,10 @@
 import {
+  BLESSING_PROMPTS,
   getLanternById,
   LANTERN_ASSETS,
   VOUCHER_PRESETS,
 } from '../../themes/lantern-2027';
+import { triggerHaptic } from '../../utils/haptics';
 import type { LanternAsset, LanternCategory, VoucherPreset } from '../../types/domain';
 
 Component({
@@ -22,6 +24,7 @@ Component({
     senderName: '',
     isAnonymous: false,
     attachVoucher: false,
+    blessingPrompts: BLESSING_PROMPTS as string[],
     voucherPresets: VOUCHER_PRESETS as VoucherPreset[],
     selectedVoucherId: VOUCHER_PRESETS[0].id,
     currentVoucherTitle: VOUCHER_PRESETS[0].title,
@@ -85,6 +88,15 @@ Component({
         selectedLanternId: asset.id,
         selectedLanternBlessing: asset.blessing,
       });
+    },
+
+    onPickPrompt(e: WechatMiniprogram.TouchEvent) {
+      const text = String(e.currentTarget.dataset.text || '');
+      if (!text) return;
+      triggerHaptic('light');
+      const cur = this.data.message.trim();
+      const next = cur ? `${cur}，${text}`.slice(0, 120) : text;
+      this.setData({ message: next });
     },
 
     onRequestHandDraw() {
