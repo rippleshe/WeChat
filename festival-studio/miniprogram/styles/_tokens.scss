@@ -1,0 +1,42 @@
+// 故宫纸艺 × 暮绯红金设计系统变量（严格对齐 Figma & DESIGN.md）
+
+$color-sky-top: #240D12;
+$color-sky-mid: #45171F;
+$color-sky-warm: #6B2326;
+
+$color-crimson: #C8362B;
+$color-crimson-deep: #9B241E;
+$color-gold: #F5C25B;
+$color-gold-soft: #FDE5A8;
+$color-gold-wash: #FDF3DC;
+
+$color-paper: #FAF3E6;
+$color-surface: #FFFBF3;
+$color-subtle: #ECE0CC;
+$color-border: #DFC7A2;
+$color-divider: #EFE4D2;
+
+$color-pine: #295641;
+$color-ink-primary: #2B1E1A;
+$color-ink-secondary: #6B5248;
+$color-ink-muted: #8C7468;
+
+// 严格 5 级字体标尺（全站唯一字号口径）
+$font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+$font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+
+$text-t1: 48rpx; // 24px 场景大标
+$text-t2: 36rpx; // 18px 页面/弹层标
+$text-t3: 30rpx; // 15px 卡片/按钮/灯签标
+$text-t4: 28rpx; // 14px 信笺正文/设置项
+$text-t5: 24rpx; // 12px 辅助标注（全站最小底线）
+
+$radius-sm: 16rpx;
+$radius-md: 20rpx;
+$radius-lg: 24rpx;
+$radius-xl: 32rpx;
+$radius-sheet: 44rpx;
+$radius-pill: 999rpx;
+
+$shadow-card: 0 12rpx 32rpx rgba(43, 30, 26, 0.08);
+$shadow-cta: 0 14rpx 28rpx rgba(155, 36, 30, 0.28);

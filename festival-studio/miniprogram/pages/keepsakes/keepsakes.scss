@@ -1,0 +1,296 @@
+@use "../../styles/tokens" as *;
+
+.keepsakes-page {
+  min-height: 100vh;
+  background-color: $color-paper;
+}
+
+.content {
+  padding: 20rpx 36rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.seg-tabs {
+  display: flex;
+  gap: 10rpx;
+  padding: 8rpx;
+  border-radius: $radius-md;
+  background-color: $color-subtle;
+}
+
+.seg-tab {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 8rpx;
+  border-radius: 14rpx;
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+
+  &.is-active {
+    background-color: $color-surface;
+    color: $color-crimson;
+    font-weight: 600;
+  }
+}
+
+.section-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.empty-card {
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-xl;
+  padding: 56rpx 36rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14rpx;
+}
+
+.empty-title {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 600;
+  color: $color-ink-primary;
+}
+
+.empty-desc {
+  font-size: $text-t4;
+  color: $color-ink-secondary;
+  line-height: 1.65;
+}
+
+.empty-cta {
+  margin-top: 12rpx;
+  width: 360rpx;
+}
+
+.letter-item {
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-xl;
+  padding: 26rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  box-shadow: $shadow-card;
+}
+
+.item-head {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.mini-lantern-box {
+  width: 84rpx;
+  height: 98rpx;
+  border-radius: $radius-md;
+  background-color: $color-sky-mid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mini-lantern-img {
+  width: 70rpx;
+  height: 84rpx;
+}
+
+.item-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.item-sender {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 600;
+  color: $color-ink-primary;
+}
+
+.item-status {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+}
+
+.seal-pill {
+  padding: 6rpx 14rpx;
+  border-radius: 10rpx;
+  border: 2rpx solid $color-crimson;
+  color: $color-crimson;
+  font-family: $font-serif;
+  font-size: $text-t5;
+  font-weight: 600;
+}
+
+.item-excerpt {
+  font-family: $font-serif;
+  font-size: $text-t4;
+  line-height: 1.7;
+  color: $color-ink-primary;
+}
+
+.item-locked-copy {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+}
+
+.voucher-card {
+  padding: 24rpx;
+  border-radius: $radius-lg;
+  background-color: $color-gold-wash;
+  border: 2rpx dashed #D19645;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+
+  &.is-redeemed {
+    background-color: #EEF5F1;
+    border-color: rgba(41, 86, 65, 0.45);
+  }
+}
+
+.v-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.v-from {
+  font-size: $text-t5;
+  color: $color-crimson;
+}
+
+.v-title {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 600;
+  color: $color-ink-primary;
+}
+
+.v-note {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+}
+
+.tear-cta {
+  padding: 12rpx 22rpx;
+  border-radius: $radius-sm;
+  background-color: $color-pine;
+  color: $color-surface;
+  font-size: $text-t5;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.done-stamp {
+  padding: 8rpx 16rpx;
+  border-radius: $radius-sm;
+  border: 2rpx solid $color-pine;
+  color: $color-pine;
+  font-size: $text-t5;
+  font-weight: 600;
+}
+
+.festival-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18rpx;
+}
+
+.fest-card {
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-xl;
+  padding: 26rpx 22rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+
+  &.is-active {
+    background-color: $color-sky-mid;
+    border-color: $color-gold;
+  }
+}
+
+.fest-season {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+}
+
+.fest-card.is-active .fest-season {
+  color: $color-gold-soft;
+}
+
+.fest-title {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 700;
+  color: $color-ink-primary;
+}
+
+.fest-card.is-active .fest-title {
+  color: $color-surface;
+}
+
+.fest-sub {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  line-height: 1.45;
+}
+
+.fest-card.is-active .fest-sub {
+  color: rgba(255, 251, 243, 0.8);
+}
+
+.fest-status {
+  margin-top: 8rpx;
+  font-size: $text-t5;
+  color: $color-crimson;
+  font-weight: 600;
+}
+
+.fest-card.is-active .fest-status {
+  color: $color-gold;
+}
+
+.group-promo-card {
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-xl;
+  padding: 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.promo-title {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 600;
+  color: $color-ink-primary;
+}
+
+.promo-desc {
+  font-size: $text-t4;
+  color: $color-ink-secondary;
+  line-height: 1.65;
+}
+
+.promo-btn {
+  margin-top: 8rpx;
+  width: 100%;
+  height: 84rpx;
+}

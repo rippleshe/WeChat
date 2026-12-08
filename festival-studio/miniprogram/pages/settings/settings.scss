@@ -1,0 +1,111 @@
+@use "../../styles/tokens" as *;
+
+.settings-page {
+  min-height: 100vh;
+  background-color: $color-paper;
+}
+
+.settings-body {
+  padding: 20rpx 36rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.group-title {
+  padding-left: 8rpx;
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+}
+
+.group-card {
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-xl;
+  padding: 6rpx 28rpx;
+  box-shadow: $shadow-card;
+}
+
+.setting-row {
+  min-height: 100rpx;
+  padding: 20rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.row-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.row-label {
+  font-size: $text-t4;
+  font-weight: 500;
+  color: $color-ink-primary;
+
+  &.is-danger {
+    color: $color-crimson;
+  }
+}
+
+.row-sub {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  line-height: 1.45;
+}
+
+.row-value {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  flex-shrink: 0;
+
+  &.is-accent {
+    color: $color-crimson;
+    font-weight: 500;
+  }
+
+  &.is-danger {
+    color: $color-crimson;
+    font-weight: 600;
+  }
+}
+
+.row-divider {
+  width: 100%;
+  height: 1rpx;
+  background-color: $color-divider;
+}
+
+.about-footer {
+  padding: 12rpx 16rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8rpx;
+}
+
+.about-line {
+  font-family: $font-serif;
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  font-weight: 600;
+}
+
+.about-sub {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  line-height: 1.55;
+}

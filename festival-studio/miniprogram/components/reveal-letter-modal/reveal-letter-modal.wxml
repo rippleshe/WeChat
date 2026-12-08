@@ -1,0 +1,62 @@
+<view wx:if="{{visible && item && item.id}}" class="modal-mask" bindtap="onClose">
+  <view class="letter-card" catchtap="noop">
+    <!-- 顶部纸灯与落款 -->
+    <view class="card-head">
+      <view class="lantern-badge">
+        <image class="badge-img" src="{{item.lanternImage}}" mode="aspectFit" />
+        <image
+          wx:if="{{item.customDrawingPath}}"
+          class="badge-diy"
+          src="{{item.customDrawingPath}}"
+          mode="aspectFit"
+        />
+      </view>
+      <view class="head-meta">
+        <text class="sender-title">{{item.senderDisplay}} · {{item.lanternLabel}}</text>
+        <text class="unlock-sub">{{item.isLocked ? '灯签已火漆封缄 · 到点解封' : '灯签已解封 · 珍藏此份暖意'}}</text>
+      </view>
+      <view class="red-seal">吉印</view>
+    </view>
+
+    <!-- 锁定态：严格不展示正文，强化期待感 -->
+    <view wx:if="{{item.isLocked}}" class="locked-panel">
+      <image class="lock-icon" src="/assets/icons/lock.png" mode="aspectFit" />
+      <text class="locked-title">将在 {{unlockDateLabel}} 一同拆开</text>
+      <text class="locked-desc">
+        {{item.hasVoucher ? '这盏灯里还悄悄夹了一张「开春小约定卡」，等约定时刻一起揭晓。' : '为守护仪式感，灯签正文在约定时刻前严格封存。'}}
+      </text>
+    </view>
+
+    <!-- 已解锁态：展开宣纸正文与约定卡 -->
+    <view wx:else class="unlocked-panel">
+      <view class="quote-paper">
+        <text class="quote-text">“{{item.message}}”</text>
+      </view>
+
+      <!-- 可撕票核销的开春小约定卡 -->
+      <view wx:if="{{item.voucher}}" class="voucher-stub {{item.voucher.status === 'redeemed' ? 'is-redeemed' : ''}}">
+        <view class="stub-left">
+          <text class="stub-title">{{item.voucher.title}}</text>
+          <text class="stub-note">{{item.voucher.status === 'redeemed' ? '已撕下票根兑现这份约定' : item.voucher.note}}</text>
+        </view>
+        <button
+          wx:if="{{item.voucher.status === 'active'}}"
+          class="tear-btn"
+          bindtap="onRedeem"
+        >撕票核销</button>
+        <view wx:else class="redeemed-stamp">已兑现</view>
+      </view>
+    </view>
+
+    <!-- 底部操作与治理入口 -->
+    <view class="card-actions">
+      <button class="btn-festive-primary primary-act" bindtap="onClose">
+        {{item.isLocked ? '静候拆灯签' : '收进小收藏'}}
+      </button>
+      <view class="gov-row">
+        <button wx:if="{{isOwner}}" class="gov-link is-danger" bindtap="onDelete">收起这盏灯</button>
+        <button class="gov-link" bindtap="onReport">内容举报</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,5 +1,6 @@
 .upstream-skills/
 node_modules/
+.tmp-test/
 project.private.config.json
 .env
 .env.*

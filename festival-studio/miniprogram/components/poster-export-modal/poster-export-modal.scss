@@ -1,0 +1,77 @@
+@use "../../styles/tokens" as *;
+
+.poster-mask {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(24, 8, 10, 0.78);
+  z-index: 82;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+.poster-sheet {
+  width: 100%;
+  background-color: $color-paper;
+  border-radius: $radius-xl;
+  border: 2rpx solid $color-border;
+  padding: 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.poster-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.poster-title {
+  font-family: $font-serif;
+  font-size: $text-t2;
+  font-weight: 600;
+  color: $color-ink-primary;
+}
+
+.poster-close {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  padding: 8rpx 10rpx;
+}
+
+.poster-stage {
+  position: relative;
+  width: 100%;
+  height: 760rpx;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background-color: $color-sky-top;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-canvas {
+  width: 500rpx;
+  height: 760rpx;
+}
+
+.poster-loading {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(36, 13, 18, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-text {
+  font-size: $text-t4;
+  color: $color-gold-soft;
+}
+
+.save-poster-btn {
+  width: 100%;
+}

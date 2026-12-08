@@ -1,0 +1,23 @@
+<view wx:if="{{visible}}" class="fortune-mask" bindtap="onClose">
+  <view class="fortune-card" catchtap="noop">
+    <view class="card-top">
+      <text class="top-eyebrow">2027 丁未新春 · 求支上上签</text>
+      <button class="close-btn" bindtap="onClose">关闭</button>
+    </view>
+
+    <view class="slip-paper {{shaking ? 'is-shaking' : ''}}">
+      <view class="slip-border">
+        <view class="rank-seal">{{slip.rank}}</view>
+        <text class="slip-title">{{slip.title}}</text>
+        <text class="slip-poem">{{slip.poem}}</text>
+        <view class="slip-divider"></view>
+        <text class="slip-good">{{slip.goodFor}}</text>
+      </view>
+    </view>
+
+    <view class="fortune-actions">
+      <button class="btn-paper-outline again-btn" bindtap="onDrawAgain">再摇一支</button>
+      <button class="btn-festive-primary accept-btn" bindtap="onAccept">收下这份好运</button>
+    </view>
+  </view>
+</view>

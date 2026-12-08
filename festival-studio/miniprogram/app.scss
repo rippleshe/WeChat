@@ -1,0 +1,78 @@
+@use "./styles/tokens" as *;
+
+page {
+  background-color: $color-paper;
+  color: $color-ink-primary;
+  font-family: $font-sans;
+  font-size: $text-t4;
+  line-height: 1.5;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+button,
+image,
+input,
+textarea,
+scroll-view {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  line-height: inherit;
+  border-radius: 0;
+
+  &::after {
+    border: none;
+  }
+}
+
+.btn-festive-primary {
+  height: 98rpx;
+  border-radius: $radius-lg;
+  background: linear-gradient(180deg, #D63E31 0%, $color-crimson-deep 100%);
+  border: 2rpx solid rgba(245, 194, 91, 0.72);
+  color: $color-surface;
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: $shadow-cta;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.94;
+  }
+}
+
+.btn-paper-outline {
+  height: 98rpx;
+  border-radius: $radius-lg;
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  color: $color-ink-primary;
+  font-size: $text-t4;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+
+  &:active {
+    transform: scale(0.98);
+    background-color: $color-subtle;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: calc(36rpx + env(safe-area-inset-bottom));
+}

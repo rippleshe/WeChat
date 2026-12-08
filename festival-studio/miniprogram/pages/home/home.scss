@@ -1,0 +1,136 @@
+@use "../../styles/tokens" as *;
+
+.home-page {
+  min-height: 100vh;
+  background-color: $color-paper;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.top-pill {
+  padding: 10rpx 24rpx;
+  border-radius: $radius-pill;
+  background-color: rgba(58, 18, 22, 0.64);
+  border: 2rpx solid rgba(245, 194, 91, 0.48);
+  color: $color-gold-soft;
+  font-size: $text-t5;
+  font-weight: 500;
+}
+
+.hero-stage-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 76vh;
+}
+
+.hero-overlay-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14rpx;
+  pointer-events: none;
+}
+
+.hero-title {
+  font-family: $font-serif;
+  font-size: $text-t1;
+  font-weight: 700;
+  color: $color-surface;
+  letter-spacing: 4rpx;
+  text-shadow: 0 4rpx 18rpx rgba(36, 13, 18, 0.55);
+}
+
+.countdown-pill {
+  padding: 8rpx 26rpx;
+  border-radius: $radius-pill;
+  background-color: rgba(58, 18, 22, 0.72);
+  border: 2rpx solid rgba(245, 194, 91, 0.52);
+}
+
+.countdown-text {
+  font-size: $text-t5;
+  color: $color-gold-soft;
+  font-weight: 500;
+}
+
+.stage-float-bar {
+  position: absolute;
+  left: 32rpx;
+  right: 32rpx;
+  bottom: 24rpx;
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.demo-tip-card {
+  padding: 12rpx 24rpx;
+  border-radius: $radius-md;
+  background-color: rgba(255, 251, 243, 0.94);
+  border: 2rpx solid $color-border;
+}
+
+.demo-tip-text {
+  font-size: $text-t5;
+  color: $color-ink-primary;
+}
+
+.fortune-float {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 12rpx 28rpx;
+  border-radius: $radius-pill;
+  background-color: $color-surface;
+  border: 2rpx solid #E5B96F;
+  box-shadow: $shadow-card;
+}
+
+.fortune-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.fortune-label {
+  font-size: $text-t5;
+  color: $color-crimson;
+  font-weight: 600;
+}
+
+.home-dock {
+  background-color: $color-paper;
+  padding: 20rpx 40rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.steps-whisper {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  text-align: center;
+}
+
+.main-cta {
+  width: 100%;
+}
+
+.recreate-link {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  padding: 6rpx 16rpx 12rpx;
+}

@@ -1,0 +1,339 @@
+@use "../../styles/tokens" as *;
+
+.sheet-mask {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(28, 8, 11, 0.58);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.sheet-panel {
+  width: 100%;
+  max-height: 86vh;
+  background-color: $color-paper;
+  border-top-left-radius: $radius-sheet;
+  border-top-right-radius: $radius-sheet;
+  padding: 20rpx 36rpx 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-handle {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background-color: $color-border;
+  margin: 0 auto 20rpx;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.sheet-title {
+  font-family: $font-serif;
+  font-size: $text-t2;
+  font-weight: 600;
+  color: $color-ink-primary;
+}
+
+.sheet-close {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  padding: 8rpx 12rpx;
+}
+
+.cat-tabs {
+  display: flex;
+  gap: 10rpx;
+  padding: 8rpx;
+  border-radius: $radius-md;
+  background-color: $color-subtle;
+  margin-bottom: 22rpx;
+}
+
+.cat-tab {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 8rpx;
+  border-radius: 14rpx;
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+
+  &.is-active {
+    background-color: $color-surface;
+    color: $color-crimson;
+    font-weight: 600;
+  }
+}
+
+.sheet-scroll {
+  max-height: 54vh;
+}
+
+.lantern-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.lantern-card {
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-lg;
+  padding: 16rpx 10rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+
+  &.is-active {
+    background-color: $color-sky-mid;
+    border-color: $color-gold;
+  }
+}
+
+.lantern-thumb {
+  width: 92rpx;
+  height: 110rpx;
+}
+
+.lantern-name {
+  font-size: $text-t5;
+  color: $color-ink-primary;
+}
+
+.lantern-card.is-active .lantern-name {
+  color: $color-gold-soft;
+  font-weight: 600;
+}
+
+.diy-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 24rpx;
+  border-radius: $radius-xl;
+  background-color: $color-sky-mid;
+  border: 2rpx solid rgba(245, 194, 91, 0.65);
+}
+
+.diy-preview {
+  position: relative;
+  width: 124rpx;
+  height: 150rpx;
+  flex-shrink: 0;
+}
+
+.diy-base {
+  width: 100%;
+  height: 100%;
+}
+
+.diy-stroke {
+  position: absolute;
+  top: 26%;
+  left: 26%;
+  width: 48%;
+  height: 38%;
+}
+
+.diy-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.diy-title {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 600;
+  color: $color-gold-soft;
+}
+
+.diy-desc {
+  font-size: $text-t5;
+  color: rgba(255, 251, 243, 0.84);
+  line-height: 1.5;
+}
+
+.diy-btn {
+  align-self: flex-start;
+  padding: 10rpx 24rpx;
+  border-radius: $radius-sm;
+  background-color: $color-gold;
+  color: $color-ink-primary;
+  font-size: $text-t5;
+  font-weight: 600;
+}
+
+.blessing-caption {
+  display: block;
+  margin: 18rpx 0 20rpx;
+  font-size: $text-t5;
+  color: $color-crimson;
+}
+
+.letter-box {
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-lg;
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.letter-textarea {
+  width: 100%;
+  height: 168rpx;
+  font-family: $font-serif;
+  font-size: $text-t4;
+  line-height: 1.7;
+  color: $color-ink-primary;
+}
+
+.letter-placeholder {
+  color: $color-ink-muted;
+}
+
+.letter-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  margin-top: 12rpx;
+  border-top: 1rpx solid $color-divider;
+}
+
+.sender-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  flex: 1;
+}
+
+.meta-label {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  flex-shrink: 0;
+}
+
+.sender-input {
+  flex: 1;
+  font-size: $text-t4;
+  color: $color-ink-primary;
+}
+
+.anon-hint {
+  font-size: $text-t5;
+  color: $color-crimson;
+}
+
+.char-count {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+}
+
+.option-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 4rpx 20rpx;
+}
+
+.option-label {
+  font-size: $text-t4;
+  color: $color-ink-primary;
+}
+
+.voucher-box {
+  border-radius: $radius-md;
+  padding: 20rpx 24rpx;
+  background-color: $color-surface;
+  border: 2rpx dashed $color-border;
+  margin-bottom: 18rpx;
+
+  &.is-attached {
+    background-color: $color-gold-wash;
+    border-color: #D19645;
+  }
+}
+
+.voucher-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.voucher-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  flex: 1;
+}
+
+.voucher-tag {
+  font-size: $text-t5;
+  color: $color-crimson;
+}
+
+.voucher-title {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 600;
+  color: $color-ink-primary;
+}
+
+.voucher-toggle {
+  padding: 10rpx 22rpx;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  font-size: $text-t5;
+  color: $color-ink-primary;
+  flex-shrink: 0;
+}
+
+.voucher-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.voucher-chip {
+  padding: 10rpx 18rpx;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+
+  &.is-active {
+    background-color: $color-crimson;
+    border-color: $color-gold;
+    color: $color-gold-soft;
+  }
+}
+
+.privacy-note {
+  display: block;
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  padding-bottom: 24rpx;
+}
+
+.sheet-footer {
+  padding-top: 16rpx;
+}
+
+.submit-btn {
+  width: 100%;
+}

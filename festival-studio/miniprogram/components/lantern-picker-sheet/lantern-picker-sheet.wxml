@@ -1,0 +1,128 @@
+<view wx:if="{{visible}}" class="sheet-mask" bindtap="onClose">
+  <view class="sheet-panel safe-bottom" catchtap="noop">
+    <view class="sheet-handle"></view>
+
+    <view class="sheet-header">
+      <text class="sheet-title">帮「{{ownerTitle}}」点一盏花灯</text>
+      <button class="sheet-close" bindtap="onClose">关闭</button>
+    </view>
+
+    <!-- 三分类 Tab：年味吉祥 / 好友趣味 / 亲手绘素灯 -->
+    <view class="cat-tabs">
+      <view
+        class="cat-tab {{activeCategory === 'festive' ? 'is-active' : ''}}"
+        data-cat="festive"
+        bindtap="onSwitchCategory"
+      >年味吉祥 6</view>
+      <view
+        class="cat-tab {{activeCategory === 'vibe' ? 'is-active' : ''}}"
+        data-cat="vibe"
+        bindtap="onSwitchCategory"
+      >好友趣味 5</view>
+      <view
+        class="cat-tab {{activeCategory === 'diy' ? 'is-active' : ''}}"
+        data-cat="diy"
+        bindtap="onSwitchCategory"
+      >亲手绘素灯</view>
+    </view>
+
+    <scroll-view class="sheet-scroll" scroll-y enable-flex>
+      <!-- 预设花灯选择网格 -->
+      <view wx:if="{{activeCategory !== 'diy'}}" class="lantern-grid">
+        <view
+          wx:for="{{filteredLanterns}}"
+          wx:key="id"
+          class="lantern-card {{selectedLanternId === item.id ? 'is-active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onPickLantern"
+        >
+          <image class="lantern-thumb" src="{{item.image}}" mode="aspectFit" />
+          <text class="lantern-name">{{item.label}}</text>
+        </view>
+      </view>
+
+      <!-- 亲手绘素灯工坊卡片 -->
+      <view wx:else class="diy-card">
+        <view class="diy-preview">
+          <image class="diy-base" src="/assets/lanterns/lantern_diy.png" mode="aspectFit" />
+          <image wx:if="{{customDrawingPath}}" class="diy-stroke" src="{{customDrawingPath}}" mode="aspectFit" />
+        </view>
+        <view class="diy-info">
+          <text class="diy-title">亲手在素灯面上画一笔</text>
+          <text class="diy-desc">可用朱砂、鎏金、松烟三色传统墨写个“福”字或画一只小动物，挂上枝头独一无二。</text>
+          <button class="diy-btn" bindtap="onRequestHandDraw">
+            {{customDrawingPath ? '重新绘制素灯' : '打开宣纸画板'}}
+          </button>
+        </view>
+      </view>
+
+      <text class="blessing-caption">寓意：{{selectedLanternBlessing}}</text>
+
+      <!-- 宣纸短笺输入区 -->
+      <view class="letter-box">
+        <textarea
+          class="letter-textarea"
+          maxlength="120"
+          value="{{message}}"
+          placeholder="写一句想对 TA 说的心里话，约定除夕夜 20:00 一起拆灯签…"
+          placeholder-class="letter-placeholder"
+          bindinput="onMessageInput"
+        />
+        <view class="letter-meta">
+          <view class="sender-row">
+            <text class="meta-label">署名</text>
+            <input
+              wx:if="{{!isAnonymous}}"
+              class="sender-input"
+              maxlength="12"
+              value="{{senderName}}"
+              placeholder="怎么称呼你"
+              bindinput="onSenderInput"
+            />
+            <text wx:else class="anon-hint">将以「神秘点灯人」署名</text>
+          </view>
+          <text class="char-count">{{message.length}} / 120</text>
+        </view>
+      </view>
+
+      <!-- 匿名开关（遵循院主设置） -->
+      <view wx:if="{{allowAnonymous}}" class="option-row">
+        <text class="option-label">神秘人匿名送灯</text>
+        <switch checked="{{isAnonymous}}" color="#C8362B" bindchange="onToggleAnonymous" />
+      </view>
+
+      <!-- 差异化巧思：可选「开春小约定卡」（非金融手作心意券） -->
+      <view class="voucher-box {{attachVoucher ? 'is-attached' : ''}}">
+        <view class="voucher-top">
+          <view class="voucher-head-left">
+            <text class="voucher-tag">非金融心意 · 可选附赠</text>
+            <text class="voucher-title">{{attachVoucher ? currentVoucherTitle : '顺手夹一张开春小约定卡？'}}</text>
+          </view>
+          <button class="voucher-toggle" bindtap="onToggleVoucher">
+            {{attachVoucher ? '取消' : '夹入'}}
+          </button>
+        </view>
+
+        <view wx:if="{{attachVoucher}}" class="voucher-presets">
+          <view
+            wx:for="{{voucherPresets}}"
+            wx:key="id"
+            class="voucher-chip {{selectedVoucherId === item.id ? 'is-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onPickVoucher"
+          >{{item.title}}</view>
+        </view>
+      </view>
+
+      <text class="privacy-note">内容经安全检测后挂上枝头，默认仅院主在约定拆签时刻可见。</text>
+    </scroll-view>
+
+    <view class="sheet-footer">
+      <button
+        class="btn-festive-primary submit-btn"
+        disabled="{{submitting}}"
+        bindtap="onSubmit"
+      >{{submitting ? '正在挂上枝头…' : '挂上并点亮这盏灯'}}</button>
+    </view>
+  </view>
+</view>

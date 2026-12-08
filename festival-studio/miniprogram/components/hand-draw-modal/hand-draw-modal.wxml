@@ -1,0 +1,62 @@
+<view wx:if="{{visible}}" class="draw-mask" bindtap="onCancel">
+  <view class="draw-card" catchtap="noop">
+    <view class="draw-header">
+      <view>
+        <text class="draw-title">素宣手绘工坊</text>
+        <text class="draw-sub">写个“福”字或画只小灯纹，将直接印在素灯面上</text>
+      </view>
+      <button class="draw-close" bindtap="onCancel">取消</button>
+    </view>
+
+    <!-- Canvas 2D 宣纸灯面画板 -->
+    <view class="canvas-frame">
+      <canvas
+        id="lanternDrawCanvas"
+        type="2d"
+        class="draw-canvas"
+        disable-scroll="{{true}}"
+        bindtouchstart="onTouchStart"
+        bindtouchmove="onTouchMove"
+        bindtouchend="onTouchEnd"
+        bindtouchcancel="onTouchEnd"
+      />
+      <view wx:if="{{strokeCount === 0}}" class="canvas-guide">
+        <text class="guide-text">用手指在宣纸上落墨</text>
+      </view>
+    </view>
+
+    <!-- 三色传统墨池与笔触选择 -->
+    <view class="toolbar">
+      <view class="inks">
+        <view
+          wx:for="{{inks}}"
+          wx:key="hex"
+          class="ink-dot {{activeInk === item.hex ? 'is-active' : ''}}"
+          style="background-color: {{item.hex}};"
+          data-hex="{{item.hex}}"
+          bindtap="onPickInk"
+        ></view>
+      </view>
+
+      <view class="widths">
+        <view
+          class="width-pill {{strokeWidth === 5 ? 'is-active' : ''}}"
+          data-w="5"
+          bindtap="onPickWidth"
+        >细笔</view>
+        <view
+          class="width-pill {{strokeWidth === 10 ? 'is-active' : ''}}"
+          data-w="10"
+          bindtap="onPickWidth"
+        >粗墨</view>
+      </view>
+
+      <view class="ops">
+        <button class="op-btn" bindtap="onUndo">撤销</button>
+        <button class="op-btn" bindtap="onClear">清空</button>
+      </view>
+    </view>
+
+    <button class="btn-festive-primary save-btn" bindtap="onConfirmDraw">完成落墨，印上素灯</button>
+  </view>
+</view>

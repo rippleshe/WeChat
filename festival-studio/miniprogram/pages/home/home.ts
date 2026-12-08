@@ -1,0 +1,97 @@
+import type { IAppOption } from '../../app';
+import { getSceneService } from '../../services/sceneService';
+import {
+  DEFAULT_REVEAL_AT_MS,
+  getLanternById,
+} from '../../themes/lantern-2027';
+import type { PublicContributionView } from '../../types/domain';
+import { formatCountdownText } from '../../utils/date';
+
+const DEMO_LANTERNS: PublicContributionView[] = [
+  { id: 'd0', pageIndex: 0, slotIndex: 0, lanternId: 'lantern_lion', lanternLabel: '醒狮小花灯', lanternImage: '/assets/lanterns/lantern_lion.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'd1', pageIndex: 0, slotIndex: 1, lanternId: 'lantern_sheep_2027', lanternLabel: '丁未小羊灯', lanternImage: '/assets/lanterns/lantern_sheep_2027.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'd2', pageIndex: 0, slotIndex: 2, lanternId: 'lantern_tanghulu', lanternLabel: '冰糖葫芦灯', lanternImage: '/assets/lanterns/lantern_tanghulu.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'd3', pageIndex: 0, slotIndex: 3, lanternId: 'lantern_hotpot', lanternLabel: '暖炉小火锅', lanternImage: '/assets/lanterns/lantern_hotpot.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: true, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'd4', pageIndex: 0, slotIndex: 5, lanternId: 'lantern_persimmon', lanternLabel: '暖橘柿子灯', lanternImage: '/assets/lanterns/lantern_persimmon.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+  { id: 'd5', pageIndex: 0, slotIndex: 7, lanternId: 'lantern_fu_knot', lanternLabel: '福字菱花灯', lanternImage: '/assets/lanterns/lantern_fu_knot.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
+];
+
+Page({
+  data: {
+    headTopPx: 98,
+    hasMyScene: false,
+    demoSkinImage: '/assets/scenes/scene_plum_courtyard.png',
+    demoPlaque: '灯火可亲',
+    demoLanterns: DEMO_LANTERNS,
+    selectedDemoId: '',
+    selectedDemoTip: '示例小院 · 轻点枝头花灯可看寓意',
+    countdownText: formatCountdownText(DEFAULT_REVEAL_AT_MS),
+    showFortune: false,
+    enableFireworks: true,
+    reduceMotion: false,
+  },
+
+  onLoad() {
+    const app = getApp<IAppOption>();
+    if (app && app.globalData && app.globalData.navMetrics) {
+      this.setData({ headTopPx: app.globalData.navMetrics.totalHeight + 10 });
+    }
+  },
+
+  onShow() {
+    const svc = getSceneService();
+    const prefs = svc.getPreferences();
+    this.setData({
+      hasMyScene: Boolean(svc.getMySceneId()),
+      countdownText: formatCountdownText(DEFAULT_REVEAL_AT_MS),
+      enableFireworks: prefs.enableFireworks,
+      reduceMotion: prefs.reduceMotion,
+    });
+  },
+
+  onTapDemoLantern(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
+    const id = e.detail.id;
+    const item = DEMO_LANTERNS.find((d) => d.id === id);
+    if (!item) return;
+    const asset = getLanternById(item.lanternId);
+    this.setData({
+      selectedDemoId: id,
+      selectedDemoTip: `${asset.label} · ${asset.blessing}`,
+    });
+  },
+
+  onPrimaryAction() {
+    if (this.data.hasMyScene) {
+      wx.navigateTo({ url: '/pages/space/space' });
+    } else {
+      wx.navigateTo({ url: '/pages/setup/setup' });
+    }
+  },
+
+  onEnterMySpace() {
+    wx.navigateTo({ url: '/pages/space/space' });
+  },
+
+  onGoSetup() {
+    wx.navigateTo({ url: '/pages/setup/setup' });
+  },
+
+  onGoKeepsakes() {
+    wx.navigateTo({ url: '/pages/keepsakes/keepsakes' });
+  },
+
+  onOpenFortune() {
+    this.setData({ showFortune: true });
+  },
+
+  onCloseFortune() {
+    this.setData({ showFortune: false });
+  },
+
+  onShareAppMessage() {
+    return {
+      title: '邀你一起点亮 2027 一院暖灯，除夕夜拆灯签',
+      path: '/pages/home/home',
+    };
+  },
+});

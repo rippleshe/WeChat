@@ -1,0 +1,123 @@
+@use "../../styles/tokens" as *;
+
+.fortune-mask {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(24, 8, 10, 0.72);
+  z-index: 78;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44rpx;
+}
+
+.fortune-card {
+  width: 100%;
+  background-color: $color-paper;
+  border-radius: $radius-xl;
+  border: 3rpx solid #D8A762;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-eyebrow {
+  font-size: $text-t5;
+  color: $color-crimson;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.close-btn {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  padding: 6rpx 10rpx;
+}
+
+.slip-paper {
+  background: linear-gradient(180deg, #FFFBF3 0%, #FDF2DC 100%);
+  border-radius: $radius-lg;
+  padding: 16rpx;
+  border: 2rpx solid $color-border;
+  transition: transform 0.25s ease;
+
+  &.is-shaking {
+    animation: slipShake 0.4s ease-in-out;
+  }
+}
+
+.slip-border {
+  border: 2rpx solid rgba(200, 54, 43, 0.45);
+  border-radius: 14rpx;
+  padding: 36rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16rpx;
+}
+
+.rank-seal {
+  padding: 6rpx 24rpx;
+  border-radius: $radius-pill;
+  background-color: $color-crimson;
+  color: $color-gold-soft;
+  font-family: $font-serif;
+  font-size: $text-t5;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+}
+
+.slip-title {
+  font-family: $font-serif;
+  font-size: $text-t1;
+  font-weight: 700;
+  color: $color-ink-primary;
+  letter-spacing: 6rpx;
+}
+
+.slip-poem {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  line-height: 1.7;
+  color: $color-ink-primary;
+}
+
+.slip-divider {
+  width: 120rpx;
+  height: 2rpx;
+  background-color: #D8A762;
+  margin: 6rpx 0;
+}
+
+.slip-good {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  line-height: 1.6;
+}
+
+.fortune-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.again-btn {
+  width: 200rpx;
+}
+
+.accept-btn {
+  flex: 1;
+}
+
+@keyframes slipShake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}

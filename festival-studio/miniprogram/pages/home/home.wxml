@@ -1,0 +1,55 @@
+<view class="home-page">
+  <nav-bar theme="night" fixed="{{true}}" placeholder="{{false}}">
+    <view slot="left" class="top-actions">
+      <button class="top-pill" bindtap="onGoKeepsakes">小收藏</button>
+      <button wx:if="{{hasMyScene}}" class="top-pill" bindtap="onEnterMySpace">我的小院</button>
+    </view>
+  </nav-bar>
+
+  <!-- 全屏沉浸纸艺示范小院 -->
+  <view class="hero-stage-wrap">
+    <courtyard-stage
+      skinImage="{{demoSkinImage}}"
+      plaque="{{demoPlaque}}"
+      warmOpacity="{{0.46}}"
+      contributions="{{demoLanterns}}"
+      pageIndex="{{0}}"
+      showEmptyHooks="{{false}}"
+      showSenderTag="{{false}}"
+      selectedId="{{selectedDemoId}}"
+      enableFireworks="{{enableFireworks}}"
+      reduceMotion="{{reduceMotion}}"
+      bind:selectlantern="onTapDemoLantern"
+    />
+
+    <!-- 顶部主标与除夕拆签倒计时 -->
+    <view class="hero-overlay-head" style="top: {{headTopPx}}px;">
+      <text class="hero-title">点亮一方岁夜暖灯院</text>
+      <view class="countdown-pill">
+        <text class="countdown-text">{{countdownText}}</text>
+      </view>
+    </view>
+
+    <!-- 悬浮示范提示与新年求签巧思入口 -->
+    <view class="stage-float-bar">
+      <view wx:if="{{selectedDemoTip}}" class="demo-tip-card">
+        <text class="demo-tip-text">{{selectedDemoTip}}</text>
+      </view>
+      <button class="fortune-float" bindtap="onOpenFortune">
+        <image class="fortune-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
+        <text class="fortune-label">求支丁未上上签</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 底部温润宣纸操作坞 -->
+  <view class="home-dock safe-bottom">
+    <text class="steps-whisper">① 布置灯院与横批  ·  ② 好友挂灯留笺  ·  ③ 除夕夜一起拆签</text>
+    <button class="btn-festive-primary main-cta" bindtap="onPrimaryAction">
+      {{hasMyScene ? '进入我的新春灯院' : '布置我的新春灯院'}}
+    </button>
+    <button wx:if="{{hasMyScene}}" class="recreate-link" bindtap="onGoSetup">重新布置一方新庭院</button>
+  </view>
+
+  <fortune-slip-modal visible="{{showFortune}}" bind:close="onCloseFortune" />
+</view>

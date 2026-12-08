@@ -1,0 +1,215 @@
+@use "../../styles/tokens" as *;
+
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(24, 8, 10, 0.68);
+  z-index: 75;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+}
+
+.letter-card {
+  width: 100%;
+  background-color: $color-surface;
+  border-radius: $radius-xl;
+  border: 3rpx solid #D8A762;
+  padding: 36rpx 32rpx 28rpx;
+  box-shadow: 0 24rpx 56rpx rgba(28, 7, 9, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.lantern-badge {
+  position: relative;
+  width: 96rpx;
+  height: 112rpx;
+  border-radius: $radius-md;
+  background-color: $color-sky-mid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badge-img {
+  width: 82rpx;
+  height: 98rpx;
+}
+
+.badge-diy {
+  position: absolute;
+  top: 28%;
+  left: 26%;
+  width: 48%;
+  height: 36%;
+}
+
+.head-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.sender-title {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 600;
+  color: $color-ink-primary;
+}
+
+.unlock-sub {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+}
+
+.red-seal {
+  padding: 8rpx 12rpx;
+  border-radius: 10rpx;
+  border: 2.5rpx solid $color-crimson;
+  color: $color-crimson;
+  font-family: $font-serif;
+  font-size: $text-t5;
+  font-weight: 700;
+}
+
+.locked-panel {
+  padding: 36rpx 24rpx;
+  border-radius: $radius-lg;
+  background-color: $color-paper;
+  border: 2rpx dashed $color-border;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12rpx;
+}
+
+.lock-icon {
+  width: 52rpx;
+  height: 52rpx;
+}
+
+.locked-title {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 600;
+  color: $color-crimson;
+}
+
+.locked-desc {
+  font-size: $text-t4;
+  color: $color-ink-secondary;
+  line-height: 1.65;
+}
+
+.unlocked-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.quote-paper {
+  padding: 28rpx;
+  border-radius: $radius-lg;
+  background-color: $color-paper;
+  border: 2rpx solid $color-divider;
+}
+
+.quote-text {
+  font-family: $font-serif;
+  font-size: $text-t4;
+  line-height: 1.75;
+  color: $color-ink-primary;
+}
+
+.voucher-stub {
+  padding: 20rpx 24rpx;
+  border-radius: $radius-md;
+  background-color: $color-gold-wash;
+  border: 2rpx dashed #D19645;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+
+  &.is-redeemed {
+    background-color: #EEF5F1;
+    border-color: rgba(41, 86, 65, 0.45);
+  }
+}
+
+.stub-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.stub-title {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  font-weight: 600;
+  color: $color-ink-primary;
+}
+
+.stub-note {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+}
+
+.tear-btn {
+  padding: 12rpx 22rpx;
+  border-radius: $radius-sm;
+  background-color: $color-pine;
+  color: $color-surface;
+  font-size: $text-t5;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.redeemed-stamp {
+  padding: 8rpx 16rpx;
+  border-radius: $radius-sm;
+  border: 2rpx solid $color-pine;
+  color: $color-pine;
+  font-size: $text-t5;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.primary-act {
+  width: 100%;
+}
+
+.gov-row {
+  display: flex;
+  justify-content: center;
+  gap: 44rpx;
+}
+
+.gov-link {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  padding: 8rpx 12rpx;
+
+  &.is-danger {
+    color: $color-crimson;
+  }
+}

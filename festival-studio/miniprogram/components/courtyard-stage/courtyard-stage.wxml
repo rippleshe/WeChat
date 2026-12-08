@@ -1,0 +1,72 @@
+<view class="stage {{compact ? 'is-compact' : ''}} {{reduceMotion ? 'is-static' : ''}}">
+  <!-- 庭院纸艺底图 -->
+  <image class="stage-bg" src="{{skinImage}}" mode="aspectFill" />
+
+  <!-- 随灯数渐暖的琥珀灯火氛围叠层 -->
+  <view
+    class="stage-warm-wash"
+    style="opacity: {{warmOpacity}};"
+  ></view>
+
+  <!-- 喜庆夜空微金烟花与飘金雪（支持在设置页关闭） -->
+  <view wx:if="{{enableFireworks && !reduceMotion}}" class="fx-layer">
+    <view class="firework fw-left"></view>
+    <view class="firework fw-right"></view>
+    <view class="gold-flake gf-1"></view>
+    <view class="gold-flake gf-2"></view>
+    <view class="gold-flake gf-3"></view>
+    <view class="gold-flake gf-4"></view>
+  </view>
+
+  <!-- 门楣四字春联横批 -->
+  <view wx:if="{{plaque}}" class="plaque-badge">
+    <text class="plaque-text">{{plaque}}</text>
+  </view>
+
+  <!-- 九宫梅枝挂灯层（归一化坐标，适配不同机型） -->
+  <view class="slots-layer">
+    <block wx:for="{{renderedSlots}}" wx:key="slotIndex">
+      <!-- 已点亮的纸灯 -->
+      <view
+        wx:if="{{item.contribution}}"
+        class="slot-item is-filled {{selectedId === item.contribution.id ? 'is-selected' : ''}} {{justLitSlot === item.slotIndex ? 'is-burst' : ''}}"
+        style="left: {{item.x}}%; top: {{item.y}}%; animation-delay: {{item.swayDelayMs}}ms;"
+        data-id="{{item.contribution.id}}"
+        bindtap="onTapLantern"
+      >
+        <view class="lantern-glow"></view>
+        <view class="lantern-body">
+          <image
+            class="lantern-img"
+            src="{{item.contribution.lanternImage}}"
+            mode="aspectFit"
+          />
+          <!-- 素灯手绘叠加图 -->
+          <image
+            wx:if="{{item.contribution.customDrawingPath}}"
+            class="custom-drawing-overlay"
+            src="{{item.contribution.customDrawingPath}}"
+            mode="aspectFit"
+          />
+          <view wx:if="{{item.contribution.hasVoucher}}" class="voucher-dot" aria-label="附带小约定卡">券</view>
+        </view>
+        <view wx:if="{{!compact}}" class="lantern-tag">
+          <text class="lantern-tag-text">{{showSenderTag ? item.contribution.senderDisplay : item.contribution.lanternLabel}}</text>
+        </view>
+      </view>
+
+      <!-- 柔和金星挂钩空位（拒绝黑色虫洞） -->
+      <view
+        wx:elif="{{showEmptyHooks}}"
+        class="slot-item is-empty"
+        style="left: {{item.x}}%; top: {{item.y}}%;"
+        data-slot="{{item.slotIndex}}"
+        bindtap="onTapEmptySlot"
+      >
+        <view class="star-hook">
+          <view class="star-core"></view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

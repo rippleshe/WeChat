@@ -1,0 +1,132 @@
+@use "../../styles/tokens" as *;
+
+.draw-mask {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(24, 8, 10, 0.72);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36rpx;
+}
+
+.draw-card {
+  width: 100%;
+  background-color: $color-paper;
+  border-radius: $radius-xl;
+  border: 2rpx solid $color-border;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.draw-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.draw-title {
+  display: block;
+  font-family: $font-serif;
+  font-size: $text-t2;
+  font-weight: 600;
+  color: $color-ink-primary;
+}
+
+.draw-sub {
+  display: block;
+  margin-top: 4rpx;
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+}
+
+.draw-close {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  padding: 8rpx 12rpx;
+}
+
+.canvas-frame {
+  position: relative;
+  width: 100%;
+  height: 460rpx;
+  border-radius: $radius-lg;
+  background-color: $color-surface;
+  border: 2rpx dashed #D8A762;
+  overflow: hidden;
+}
+
+.draw-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.canvas-guide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.guide-text {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  color: rgba(140, 116, 104, 0.45);
+  letter-spacing: 4rpx;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.inks {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.ink-dot {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 3rpx solid transparent;
+
+  &.is-active {
+    border-color: $color-gold;
+    transform: scale(1.14);
+  }
+}
+
+.widths,
+.ops {
+  display: flex;
+  gap: 10rpx;
+}
+
+.width-pill,
+.op-btn {
+  padding: 8rpx 16rpx;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+
+  &.is-active {
+    background-color: $color-crimson;
+    border-color: $color-gold;
+    color: $color-gold-soft;
+  }
+}
+
+.save-btn {
+  width: 100%;
+}

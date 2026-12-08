@@ -1,0 +1,223 @@
+@use "../../styles/tokens" as *;
+
+.space-page {
+  min-height: 100vh;
+  background-color: $color-paper;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-pills {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.pill-btn {
+  padding: 10rpx 24rpx;
+  border-radius: $radius-pill;
+  background-color: rgba(58, 18, 22, 0.64);
+  border: 2rpx solid rgba(245, 194, 91, 0.48);
+  color: $color-gold-soft;
+  font-size: $text-t5;
+  font-weight: 500;
+}
+
+.empty-guard {
+  flex: 1;
+  background-color: $color-sky-top;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 60rpx;
+}
+
+.empty-title {
+  font-family: $font-serif;
+  font-size: $text-t2;
+  color: $color-surface;
+}
+
+.empty-sub {
+  font-size: $text-t4;
+  color: $color-gold-soft;
+}
+
+.empty-btn {
+  margin-top: 16rpx;
+  width: 420rpx;
+}
+
+.stage-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 73vh;
+}
+
+.space-header {
+  position: absolute;
+  left: 24rpx;
+  right: 24rpx;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  pointer-events: none;
+}
+
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.space-title {
+  font-family: $font-serif;
+  font-size: $text-t1;
+  font-weight: 700;
+  color: $color-surface;
+  text-shadow: 0 4rpx 16rpx rgba(28, 7, 9, 0.55);
+}
+
+.group-tag {
+  padding: 4rpx 14rpx;
+  border-radius: $radius-sm;
+  background-color: $color-gold;
+  color: $color-ink-primary;
+  font-size: $text-t5;
+  font-weight: 600;
+}
+
+.atmosphere-pill {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 8rpx 24rpx;
+  border-radius: $radius-pill;
+  background-color: rgba(58, 18, 22, 0.76);
+  border: 2rpx solid rgba(245, 194, 91, 0.55);
+}
+
+.atm-text {
+  font-size: $text-t5;
+  color: $color-gold-soft;
+  font-weight: 500;
+}
+
+.atm-track {
+  width: 112rpx;
+  height: 10rpx;
+  border-radius: 6rpx;
+  background-color: rgba(255, 251, 243, 0.22);
+  overflow: hidden;
+}
+
+.atm-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  background-color: $color-gold;
+  transition: width 0.4s ease;
+}
+
+.visitor-ribbon {
+  font-size: $text-t5;
+  color: rgba(255, 251, 243, 0.85);
+}
+
+.space-dock {
+  background-color: $color-paper;
+  padding: 20rpx 36rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.status-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+  padding: 18rpx 24rpx;
+  border-radius: $radius-lg;
+  background-color: $color-surface;
+  border: 2rpx solid $color-border;
+}
+
+.status-copy {
+  flex: 1;
+  font-size: $text-t5;
+  color: $color-ink-primary;
+  line-height: 1.45;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex-shrink: 0;
+}
+
+.pager-btn {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background-color: $color-subtle;
+  color: $color-ink-primary;
+  font-size: $text-t3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pager-label {
+  font-size: $text-t5;
+  color: $color-crimson;
+  font-weight: 600;
+}
+
+.dock-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.icon-dock-btn {
+  width: 132rpx;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.dock-icon {
+  width: 34rpx;
+  height: 34rpx;
+}
+
+.dock-label {
+  font-size: $text-t5;
+  color: $color-ink-primary;
+}
+
+.dock-main {
+  flex: 1;
+}
+
+.quick-subrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10rpx;
+}
+
+.sub-action {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  padding: 8rpx 4rpx;
+
+  &.is-accent {
+    color: $color-crimson;
+    font-weight: 500;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/setup/setup",
+    "pages/space/space",
+    "pages/keepsakes/keepsakes",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#240D12",
+    "backgroundColorTop": "#240D12",
+    "backgroundColorBottom": "#FAF3E6",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

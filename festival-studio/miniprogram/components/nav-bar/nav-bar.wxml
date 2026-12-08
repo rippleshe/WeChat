@@ -1,0 +1,19 @@
+<view
+  class="nav-shell {{theme === 'night' ? 'is-night' : 'is-paper'}} {{fixed ? 'is-fixed' : ''}}"
+  style="padding-top: {{statusBarHeight}}px;"
+>
+  <view class="nav-row" style="height: {{navBarHeight}}px; padding-right: {{capsuleRightGap}}px;">
+    <view class="nav-left">
+      <button wx:if="{{showBack}}" class="back-btn" bindtap="onBack" aria-label="返回">
+        <image
+          class="back-icon"
+          src="{{theme === 'night' ? '/assets/icons/back_light.png' : '/assets/icons/back_dark.png'}}"
+          mode="aspectFit"
+        />
+      </button>
+      <slot name="left"></slot>
+      <text wx:if="{{title}}" class="nav-title">{{title}}</text>
+    </view>
+  </view>
+</view>
+<view wx:if="{{fixed && placeholder}}" style="height: {{totalHeight}}px;"></view>

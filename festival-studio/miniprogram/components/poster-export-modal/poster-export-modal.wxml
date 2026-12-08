@@ -1,0 +1,25 @@
+<view wx:if="{{visible}}" class="poster-mask" bindtap="onClose">
+  <view class="poster-sheet" catchtap="noop">
+    <view class="poster-head">
+      <text class="poster-title">年画纪念海报</text>
+      <button class="poster-close" bindtap="onClose">关闭</button>
+    </view>
+
+    <view class="poster-stage">
+      <canvas
+        id="courtyardPosterCanvas"
+        type="2d"
+        class="poster-canvas"
+      />
+      <view wx:if="{{rendering}}" class="poster-loading">
+        <text class="loading-text">正在绘制纸艺纪念海报…</text>
+      </view>
+    </view>
+
+    <button
+      class="btn-festive-primary save-poster-btn"
+      disabled="{{rendering}}"
+      bindtap="onSaveAlbum"
+    >保存到相册 · 发朋友圈邀好友点灯</button>
+  </view>
+</view>
