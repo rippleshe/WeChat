@@ -1,10 +1,10 @@
 import { getRepository } from '../../services/repository';
 import {
-  COURTYARD_SKINS,
   PLAQUE_PRESETS,
   UNLOCK_TIME_PRESETS,
 } from '../../themes/lantern-2027';
-import type { SceneRecord, UserPreferences, ViewerRole } from '../../types/domain';
+import { getThemeById } from '../../themes/registry';
+import type { SceneRecord, ThemeStyleVariant, UserPreferences, ViewerRole } from '../../types/domain';
 import { formatUnlockDateLabel } from '../../utils/date';
 import { triggerHaptic } from '../../utils/haptics';
 
@@ -19,9 +19,10 @@ Page({
       mockViewerRole: 'owner',
       mockForceUnlocked: false,
     } as UserPreferences,
-    plaques: PLAQUE_PRESETS,
+    plaques: PLAQUE_PRESETS as string[],
     plaqueIndex: 0,
-    skinLabels: COURTYARD_SKINS.map((s) => s.label),
+    variants: [] as ThemeStyleVariant[],
+    skinLabels: [] as string[],
     skinIndex: 0,
     unlockLabels: UNLOCK_TIME_PRESETS.map((u) => u.label),
     unlockIndex: 0,
@@ -42,13 +43,19 @@ Page({
 
     const view = await repo.getSceneView(myId, 'owner');
     const scene = view.scene;
-    const plaqueIndex = Math.max(0, PLAQUE_PRESETS.indexOf(scene.plaque));
-    const skinIndex = Math.max(0, COURTYARD_SKINS.findIndex((s) => s.id === scene.skinId));
+    const theme = getThemeById(scene.themeId);
+    const plaques = theme.plaques.length > 0 ? theme.plaques : PLAQUE_PRESETS;
+    const variants = theme.variants;
+    const plaqueIndex = Math.max(0, plaques.indexOf(scene.plaque));
+    const skinIndex = Math.max(0, variants.findIndex((v) => v.id === (scene.styleVariant || scene.skinId)));
     const unlockIndex = Math.max(0, UNLOCK_TIME_PRESETS.findIndex((u) => u.timestamp === scene.revealAt));
 
     this.setData({
       scene,
       prefs,
+      plaques,
+      variants,
+      skinLabels: variants.map((v) => v.label),
       plaqueIndex,
       skinIndex,
       unlockIndex,
@@ -80,18 +87,21 @@ Page({
     const scene = this.data.scene;
     if (!scene) return;
     const idx = Number(e.detail.value) || 0;
-    await getRepository().updateSceneSettings(scene.id, { plaque: PLAQUE_PRESETS[idx] });
+    const nextPlaque = this.data.plaques[idx] || scene.plaque;
+    await getRepository().updateSceneSettings(scene.id, { plaque: nextPlaque });
     await this.syncState();
-    wx.showToast({ title: '门楣横批已换新', icon: 'success' });
+    wx.showToast({ title: '题记已换新', icon: 'success' });
   },
 
   async onChangeSkin(e: WechatMiniprogram.PickerChange) {
     const scene = this.data.scene;
     if (!scene) return;
     const idx = Number(e.detail.value) || 0;
-    await getRepository().updateSceneSettings(scene.id, { skinId: COURTYARD_SKINS[idx].id });
+    const picked = (this.data.variants as ThemeStyleVariant[])[idx];
+    if (!picked) return;
+    await getRepository().updateSceneSettings(scene.id, { skinId: picked.id, styleVariant: picked.id });
     await this.syncState();
-    wx.showToast({ title: '庭院主题已切换', icon: 'success' });
+    wx.showToast({ title: '纸品画风已切换', icon: 'success' });
   },
 
   async onChangeUnlockTime(e: WechatMiniprogram.PickerChange) {

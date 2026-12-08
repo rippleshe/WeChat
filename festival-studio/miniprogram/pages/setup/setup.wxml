@@ -1,71 +1,83 @@
-<view class="setup-page">
-  <nav-bar title="布置我的灯院" theme="night" showBack="{{true}}" fixed="{{true}}" placeholder="{{true}}" />
+<view class="setup-page safe-bottom">
+  <nav-bar title="布置新作品" theme="paper" showBack="{{true}}" fixed="{{true}}" placeholder="{{true}}" />
 
-  <!-- 上半实时小院预览 -->
-  <view class="preview-zone">
-    <view class="preview-frame">
-      <courtyard-stage
-        skinImage="{{currentSkinImage}}"
-        plaque="{{plaque}}"
-        warmOpacity="{{0.28}}"
-        contributions="{{[]}}"
-        pageIndex="{{0}}"
-        showEmptyHooks="{{true}}"
-        compact="{{true}}"
-        enableFireworks="{{true}}"
-      />
-    </view>
-    <text class="preview-caption">{{currentSkinLabel}}</text>
-  </view>
-
-  <!-- 下半云锦宣纸定制抽屉 -->
-  <view class="setup-drawer safe-bottom">
-    <!-- 个人灯院 vs 小群共创切换 -->
-    <view class="mode-switch">
+  <view class="setup-body">
+    <!-- 01-04 四大模板顶部切换条 -->
+    <view class="tpl-bar">
       <view
-        class="mode-pill {{mode === 'personal' ? 'is-active' : ''}}"
-        data-mode="personal"
-        bindtap="onPickMode"
-      >个人灯院</view>
+        wx:for="{{templates}}"
+        wx:key="type"
+        class="tpl-tab {{templateType === item.type ? 'is-active' : ''}}"
+        data-type="{{item.type}}"
+        bindtap="onPickTemplate"
+      >
+        <text class="tb-code">{{item.code}}</text>
+        <text class="tb-name">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- 实时装裱预览区（根据模板呈现月洞门画卷 / 牛皮匣 / 信封 / 纪念册） -->
+    <view class="preview-mat">
+      <view wx:if="{{templateType === 'ornament_stage' && currentVariant && currentVariant.image}}" class="preview-stage">
+        <courtyard-stage
+          skinImage="{{currentVariant.image}}"
+          plaque="{{plaque}}"
+          warmOpacity="{{0.28}}"
+          contributions="{{[]}}"
+          pageIndex="{{0}}"
+          showEmptyHooks="{{true}}"
+          compact="{{true}}"
+          enableFireworks="{{true}}"
+        />
+      </view>
       <view
-        class="mode-pill {{mode === 'group' ? 'is-active' : ''}}"
-        data-mode="group"
-        bindtap="onPickMode"
-      >小群共创</view>
-    </view>
-
-    <!-- 院落名称 -->
-    <view class="field-block">
-      <text class="field-label">院落名称</text>
-      <input
-        class="name-input"
-        maxlength="14"
-        value="{{title}}"
-        placeholder="小茶的新春灯院"
-        bindinput="onTitleInput"
-      />
-    </view>
-
-    <!-- 庭院画卷 -->
-    <view class="field-block">
-      <text class="field-label">庭院画卷</text>
-      <view class="skin-grid">
-        <view
-          wx:for="{{skins}}"
-          wx:key="id"
-          class="skin-card {{skinId === item.id ? 'is-active' : ''}}"
-          data-id="{{item.id}}"
-          bindtap="onPickSkin"
-        >
-          <image class="skin-thumb" src="{{item.image}}" mode="aspectFill" />
-          <text class="skin-name">{{item.label}}</text>
+        wx:else
+        class="preview-paper-box"
+        style="background-color: {{currentVariant ? currentVariant.surfaceHex : '#DAC9A6'}}; color: {{currentVariant ? currentVariant.inkHex : '#373C38'}};"
+      >
+        <view class="ppb-inner" style="border-color: {{currentVariant ? currentVariant.accentHex : '#AB372F'}};">
+          <text class="ppb-plaque">{{plaque}}</text>
+          <text class="ppb-title">{{title}}</text>
+          <text class="ppb-sub">{{currentVariant ? currentVariant.label : ''}}</text>
         </view>
       </view>
     </view>
 
-    <!-- 门楣横批 -->
+    <!-- 个人 vs 多人共创 -->
+    <view class="mode-switch">
+      <view class="mode-pill {{mode === 'personal' ? 'is-active' : ''}}" data-mode="personal" bindtap="onPickMode">个人收藏</view>
+      <view class="mode-pill {{mode === 'group' ? 'is-active' : ''}}" data-mode="group" bindtap="onPickMode">多人共创</view>
+    </view>
+
+    <!-- 作品名称 -->
     <view class="field-block">
-      <text class="field-label">门楣横批</text>
+      <text class="field-label">作品名称</text>
+      <input class="name-input" maxlength="16" value="{{title}}" placeholder="给这份心意起个名字" bindinput="onTitleInput" />
+    </view>
+
+    <!-- 纸品画卷 / 材质选择 -->
+    <view class="field-block">
+      <text class="field-label">{{templateType === 'ornament_stage' ? '真 3x 高清画卷' : '纸张与外封材质'}}</text>
+      <view class="variant-grid">
+        <view
+          wx:for="{{variants}}"
+          wx:key="id"
+          class="variant-card {{variantId === item.id ? 'is-active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onPickVariant"
+        >
+          <image wx:if="{{item.image}}" class="var-thumb" src="{{item.image}}" mode="aspectFill" />
+          <view wx:else class="var-swatch" style="background-color: {{item.surfaceHex}};">
+            <view class="var-accent" style="background-color: {{item.accentHex}};"></view>
+          </view>
+          <text class="var-name">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 题记 / 门楣横批 -->
+    <view class="field-block">
+      <text class="field-label">{{templateType === 'ornament_stage' ? '门楣横批' : '封签题记'}}</text>
       <view class="plaque-grid">
         <view
           wx:for="{{plaques}}"
@@ -77,31 +89,24 @@
       </view>
     </view>
 
-    <!-- 拆灯签时刻选择器 -->
-    <picker
-      mode="selector"
-      range="{{unlockLabels}}"
-      value="{{unlockPresetIndex}}"
-      bindchange="onPickUnlockTime"
-    >
+    <!-- 启封时刻 -->
+    <picker mode="selector" range="{{unlockLabels}}" value="{{unlockPresetIndex}}" bindchange="onPickUnlockTime">
       <view class="time-row">
-        <text class="time-label">拆灯签时刻</text>
+        <text class="time-label">启封时刻</text>
         <text class="time-value">{{unlockLabels[unlockPresetIndex]}} ›</text>
       </view>
     </picker>
 
-    <!-- 体验示范灯开关（精简至单行） -->
+    <!-- 示范内容开关 -->
     <view class="seed-row">
-      <view class="seed-left">
-        <text class="seed-title">附带 5 盏体验示范灯</text>
-      </view>
-      <switch checked="{{withStarterDemo}}" color="#C8362B" bindchange="onToggleSeed" />
+      <text class="seed-title">附带体验示范内容</text>
+      <switch checked="{{withStarterDemo}}" color="#AB372F" bindchange="onToggleSeed" />
     </view>
 
-    <!-- 底部操作按钮 -->
+    <!-- 底部操作 -->
     <view class="action-bar">
-      <button class="btn-paper-outline rand-btn" bindtap="onRandomize">随机搭配</button>
-      <button class="btn-festive-primary confirm-btn" bindtap="onConfirmCreate">点亮第一盏灯</button>
+      <button class="btn-paper-outline rand-btn" bindtap="onRandomize">换一组</button>
+      <button class="{{templateType === 'time_capsule' || templateType === 'co_memory_book' ? 'btn-pine-primary' : 'btn-festive-primary'}} confirm-btn" bindtap="onConfirmCreate">{{ctaLabel}}</button>
     </view>
   </view>
 </view>

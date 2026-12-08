@@ -1,0 +1,63 @@
+<scroll-view class="letter-scroll" scroll-y enable-flex>
+  <view class="letter-wrap" style="padding-top: {{topOffsetPx}}px;">
+    <view class="let-meta">
+      <text class="let-code">03 / PAPER LETTER</text>
+      <text class="let-count">{{contributions.length}} 张信笺</text>
+    </view>
+    <view class="hairline-rule"></view>
+
+    <!-- Paperless Post 式实体信封（外封 + 古金内衬 + 朱砂火漆） -->
+    <view class="envelope-stage" bindtap="onTapEnvelope">
+      <view class="envelope-outer" style="background-color: {{surfaceHex}};">
+        <!-- 顶部古金内衬折页 -->
+        <view class="envelope-liner"></view>
+
+        <!-- 露出半截的白練手写卡纸 -->
+        <view class="letter-sheet">
+          <view class="sheet-frame">
+            <text class="sheet-plaque">{{plaque}}</text>
+            <text class="sheet-title">{{title}}</text>
+            <view class="sheet-rule"></view>
+            <text class="sheet-body" wx:if="{{contributions.length > 0 && !contributions[0].isLocked}}">
+              “{{contributions[0].message}}”
+            </text>
+            <text class="sheet-body is-muted" wx:elif="{{contributions.length > 0}}">
+              火漆封缄 · {{unlockDateLabel}} 轻触启封
+            </text>
+            <text class="sheet-body is-muted" wx:else>
+              轻触信封，落笔写下第一页手写祝福
+            </text>
+            <text class="sheet-sign" wx:if="{{contributions.length > 0}}">
+              — {{contributions[0].senderDisplay}}
+            </text>
+          </view>
+        </view>
+
+        <!-- 底部信封折口与火漆章 -->
+        <view class="envelope-front" style="background-color: {{surfaceHex}};">
+          <view class="wax-seal" style="background-color: {{accentHex}};">
+            <text class="wax-txt">{{isUnlocked ? '展' : '缄'}}</text>
+          </view>
+          <text class="env-hint" style="color: {{inkHex}};">轻触启封完整信笺</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 多张回信索引条（不限人数） -->
+    <view wx:if="{{contributions.length > 1}}" class="reply-section">
+      <text class="reply-title">同封回信（{{contributions.length}}）</text>
+      <view class="reply-grid">
+        <view
+          wx:for="{{contributions}}"
+          wx:key="id"
+          class="reply-chip"
+          data-id="{{item.id}}"
+          bindtap="onTapCard"
+        >
+          <text class="rc-num">{{index < 9 ? '0' + (index + 1) : (index + 1)}}</text>
+          <text class="rc-name">{{item.senderDisplay}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

@@ -54,23 +54,17 @@ def process_scenes() -> int:
             continue
         im = Image.open(p).convert("RGB")
         orig_w, orig_h = im.size
-        if orig_w >= 900:
-            # 真正 HD 母版：保留至 960px 宽（~2.6x Retina）+ 4:2:2 色度保留朱红金边锐利
-            target_w = min(orig_w, 960)
-            target_h = round(orig_h * (target_w / orig_w))
-            if target_w != orig_w:
-                im = im.resize((target_w, target_h), Image.Resampling.LANCZOS)
-                im = im.filter(ImageFilter.UnsharpMask(radius=0.8, percent=48, threshold=2))
-            quality = 78
-            subsampling = 1
-        else:
-            # 概念图：适度清晰放大至 780px + 温和锐化
-            target_w = 780
-            target_h = round(orig_h * (target_w / orig_w))
+        if orig_w < 900:
+            # 严守 3x 清晰度红线：拒绝简单放大 <900px 的低清概念图进入运行包
+            print(f"Skipped low-res scene ({orig_w}x{orig_h} < 900px): {p.name}")
+            continue
+        target_w = min(orig_w, 1080)
+        target_h = round(orig_h * (target_w / orig_w))
+        if target_w != orig_w:
             im = im.resize((target_w, target_h), Image.Resampling.LANCZOS)
-            im = im.filter(ImageFilter.UnsharpMask(radius=1.1, percent=100, threshold=2))
-            quality = 73
-            subsampling = 1
+            im = im.filter(ImageFilter.UnsharpMask(radius=0.8, percent=45, threshold=2))
+        quality = 82
+        subsampling = 1
 
         out_path = dst_dir / f"{p.stem}.jpg"
         im.save(
@@ -213,7 +207,7 @@ if __name__ == "__main__":
     total = 0
     total += process_scenes()
     total += process_lanterns()
-    total += process_icons()
+    # 图标已统一升级为 design/source/icons/*.svg -> 96x96 极细矢量 PNG，不再用旧展板位图覆盖
     total += process_share()
     total += process_brand()
     print(f"Done. Exported {total} 3x Retina HD asset(s).")

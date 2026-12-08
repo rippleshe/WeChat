@@ -1,10 +1,13 @@
 import type { IAppOption } from '../../app';
 import { getRepository } from '../../services/repository';
 import { getSkinById } from '../../themes/lantern-2027';
+import { getTemplateMeta, getThemeById, getVariantById } from '../../themes/registry';
 import type {
   AtmosphereInfo,
   PublicContributionView,
   SceneRecord,
+  TemplateType,
+  ThemeStyleVariant,
   UserPreferences,
   ViewerRole,
 } from '../../types/domain';
@@ -13,11 +16,27 @@ import { triggerHaptic } from '../../utils/haptics';
 
 Page({
   data: {
-    headTopPx: 98,
+    headTopPx: 94,
     sceneId: '',
     inviteRevoked: false,
     scene: null as SceneRecord | null,
+    templateType: 'ornament_stage' as TemplateType,
+    isUnlocked: false,
     skinImage: '/assets/scenes/scene_plum_courtyard.jpg',
+    variant: {
+      id: 'default',
+      label: '白練宣纸',
+      subtitle: '',
+      surfaceHex: '#DAC9A6',
+      accentHex: '#AB372F',
+      inkHex: '#373C38',
+    } as ThemeStyleVariant,
+    ownerShareCta: '邀请好友来点灯',
+    ownerSelfCta: '自己也挂一盏',
+    visitorCta: '为 TA 点亮一盏花灯',
+    composerActionTitle: '点一盏花灯',
+    composerSubmitText: '挂上并点亮这盏灯',
+    themePrompts: [] as string[],
     atmosphere: {
       level: 0,
       title: '初暮微光',
@@ -31,7 +50,6 @@ Page({
     totalPages: 1,
     pageIndices: [0] as number[],
     viewerRole: 'owner' as ViewerRole,
-    visitorJustLit: false,
     prefs: {
       enableFireworks: true,
       reduceMotion: false,
@@ -40,17 +58,17 @@ Page({
       mockViewerRole: 'owner',
       mockForceUnlocked: false,
     } as UserPreferences,
-    recentHint: '院子刚支好，等第一位朋友来点灯。',
-    unlockDateLabel: '2027.02.05 20:00',
-    justLitSlot: -1,
+    unlockDateLabel: '',
+    showComposer: false,
     pendingSlotIndex: -1,
     pendingDrawingPath: '',
-    showComposer: false,
     showHandDraw: false,
     showReveal: false,
+    activeRevealId: '',
     showFortune: false,
     showPoster: false,
-    activeRevealId: '',
+    justLitSlot: -1,
+    visitorJustLit: false,
   },
 
   async onLoad(options: Record<string, string | undefined>) {
@@ -60,31 +78,37 @@ Page({
         menus: ['shareAppMessage', 'shareTimeline'],
       });
     } catch {
-      // ignore in unsupported env
+      // ignore
     }
-
     const app = getApp<IAppOption>();
     if (app && app.globalData && app.globalData.navMetrics) {
-      this.setData({ headTopPx: app.globalData.navMetrics.totalHeight + 6 });
+      this.setData({ headTopPx: app.globalData.navMetrics.totalHeight + 8 });
     }
 
     const repo = getRepository();
-    const incomingId = options.sceneId || (await repo.getMySceneId()) || '';
-    this.setData({ sceneId: incomingId });
+    const querySceneId = options.sceneId || '';
+    const queryToken = options.inviteToken || '';
+    const queryRole = options.role as ViewerRole | undefined;
 
-    if (options.sceneId && options.inviteToken) {
-      const valid = await repo.validateInvite(options.sceneId, options.inviteToken);
+    if (querySceneId && queryToken) {
+      const valid = await repo.validateInvite(querySceneId, queryToken);
       if (!valid) {
-        this.setData({ inviteRevoked: true, scene: null });
+        this.setData({ inviteRevoked: true, sceneId: querySceneId });
         return;
       }
       await repo.updatePreferences({ mockViewerRole: 'visitor' });
+    } else if (queryRole === 'visitor' || queryRole === 'owner') {
+      await repo.updatePreferences({ mockViewerRole: queryRole });
     }
+
+    const myId = await repo.getMySceneId();
+    const targetId = querySceneId || myId || '';
+    this.setData({ sceneId: targetId });
   },
 
   onShow() {
     if (!this.data.inviteRevoked) {
-      void this.refreshScene();
+      this.refreshScene();
     }
   },
 
@@ -99,28 +123,36 @@ Page({
 
     try {
       const view = await repo.getSceneView(targetId, prefs.mockViewerRole);
+      const tpl = getTemplateMeta(view.scene.templateType);
+      const theme = getThemeById(view.scene.themeId);
+      const variant = getVariantById(view.scene.themeId, view.scene.styleVariant || view.scene.skinId);
       const skin = getSkinById(view.scene.skinId);
       const unlockLabel = formatUnlockDateLabel(view.scene.revealAt);
       const safePage = Math.min(this.data.currentPage, Math.max(0, view.totalPages - 1));
-
-      let recentHint = '院子刚支好，等第一位朋友来点灯。';
-      if (view.contributions.length > 0) {
-        const latest = view.contributions[view.contributions.length - 1];
-        if (view.isUnlocked) {
-          recentHint = `灯签已解封，轻点枝头花灯可翻阅全部 ${view.contributions.length} 份心意。`;
-        } else {
-          const voucherTail = latest.hasVoucher ? '，还藏了一张小约定卡' : '';
-          recentHint = `最新一盏：${latest.senderDisplay}点亮了${latest.lanternLabel}${voucherTail}（${unlockLabel} 拆签）`;
-        }
-      }
-
       const pageIndices = Array.from({ length: Math.max(1, view.totalPages) }, (_, i) => i);
+
+      const copyMap: Record<TemplateType, { share: string; self: string; action: string; submit: string }> = {
+        ornament_stage: { share: '邀请好友来点灯', self: '自己也挂一盏', action: '点一盏花灯', submit: '挂上并点亮这盏灯' },
+        time_capsule: { share: '邀请好友投递胶囊', self: '写一封给未来的自己', action: '封存一封时光信', submit: '盖上火漆封存' },
+        greeting_card: { share: '将这封信笺寄给 TA', self: '再写一张手写信笺', action: '写一张祝福笺', submit: '装进信封寄出' },
+        co_memory_book: { share: '邀请大家共写纪念册', self: '在纪念册留一页', action: '留下一份纪念页', submit: '装订进纪念册' },
+      };
+      const c = copyMap[view.scene.templateType] || copyMap.ornament_stage;
 
       this.setData({
         sceneId: targetId,
         inviteRevoked: false,
         scene: view.scene,
-        skinImage: skin.image,
+        templateType: view.scene.templateType,
+        isUnlocked: view.isUnlocked,
+        skinImage: variant.image || skin.image,
+        variant,
+        ownerShareCta: c.share,
+        ownerSelfCta: c.self,
+        visitorCta: tpl.actionLabel,
+        composerActionTitle: c.action,
+        composerSubmitText: c.submit,
+        themePrompts: theme.prompts,
         atmosphere: view.atmosphere,
         contributions: view.contributions,
         totalPages: view.totalPages,
@@ -128,7 +160,6 @@ Page({
         currentPage: safePage,
         viewerRole: prefs.mockViewerRole,
         prefs,
-        recentHint,
         unlockDateLabel: unlockLabel,
       });
     } catch {
@@ -139,24 +170,15 @@ Page({
   onSelectLantern(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
     const id = e.detail.id;
     if (!id) return;
-    this.setData({
-      activeRevealId: id,
-      showReveal: true,
-    });
+    this.setData({ activeRevealId: id, showReveal: true });
   },
 
   onSelectEmptySlot(e: WechatMiniprogram.CustomEvent<{ slotIndex: number }>) {
-    this.setData({
-      pendingSlotIndex: e.detail.slotIndex,
-      showComposer: true,
-    });
+    this.setData({ pendingSlotIndex: e.detail.slotIndex, showComposer: true });
   },
 
   onOpenComposer() {
-    this.setData({
-      pendingSlotIndex: -1,
-      showComposer: true,
-    });
+    this.setData({ pendingSlotIndex: -1, showComposer: true });
   },
 
   onCloseComposer() {
@@ -173,11 +195,8 @@ Page({
 
   onCompleteHandDraw(e: WechatMiniprogram.CustomEvent<{ tempFilePath: string }>) {
     triggerHaptic('light');
-    this.setData({
-      pendingDrawingPath: e.detail.tempFilePath,
-      showHandDraw: false,
-    });
-    wx.showToast({ title: '已印上素宣灯面', icon: 'success' });
+    this.setData({ pendingDrawingPath: e.detail.tempFilePath, showHandDraw: false });
+    wx.showToast({ title: '手绘已印上素笺', icon: 'success' });
   },
 
   async onSubmitLantern(
@@ -206,22 +225,20 @@ Page({
     });
 
     if (!res.ok || !res.data) {
-      wx.showToast({ title: res.error || '挂灯失败，请重试', icon: 'none' });
+      wx.showToast({ title: res.error || '保存失败，请重试', icon: 'none' });
       return;
     }
 
     triggerHaptic('medium');
-    const litSlot = res.data.slotIndex;
-    const litPage = res.data.pageIndex;
     this.setData({
       showComposer: false,
       pendingDrawingPath: '',
-      currentPage: litPage,
-      justLitSlot: litSlot,
+      currentPage: res.data.pageIndex,
+      justLitSlot: res.data.slotIndex,
       visitorJustLit: this.data.viewerRole === 'visitor',
     });
     await this.refreshScene();
-    wx.showToast({ title: '灯亮啦，暖意已留小院', icon: 'success' });
+    wx.showToast({ title: '心意已温柔封存', icon: 'success' });
 
     setTimeout(() => {
       this.setData({ justLitSlot: -1 });
@@ -244,9 +261,9 @@ Page({
 
   onDeleteContribution(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
     wx.showModal({
-      title: '收起这盏灯',
-      content: '收起后将不再展示于小院中，确定收起吗？',
-      confirmColor: '#C8362B',
+      title: '收起这份留念',
+      content: '收起后将不再展示于作品中，确定收起吗？',
+      confirmColor: '#AB372F',
       success: async (res) => {
         if (!res.confirm) return;
         await getRepository().deleteContribution(this.data.sceneId, e.detail.id);
@@ -259,7 +276,7 @@ Page({
 
   async onReportContribution(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
     await getRepository().reportContribution(this.data.sceneId, e.detail.id);
-    wx.showToast({ title: '已记录举报，感谢维护小院净土', icon: 'none' });
+    wx.showToast({ title: '已记录举报，感谢守护净土', icon: 'none' });
   },
 
   onSwiperChange(e: WechatMiniprogram.SwiperChange) {
@@ -271,18 +288,21 @@ Page({
   },
 
   onPrevPage() {
-    if (this.data.currentPage <= 0) return;
-    triggerHaptic('light');
-    this.setData({ currentPage: this.data.currentPage - 1 });
+    if (this.data.currentPage > 0) {
+      triggerHaptic('light');
+      this.setData({ currentPage: this.data.currentPage - 1 });
+    }
   },
 
   onNextPage() {
-    if (this.data.currentPage >= this.data.totalPages - 1) return;
-    triggerHaptic('light');
-    this.setData({ currentPage: this.data.currentPage + 1 });
+    if (this.data.currentPage < this.data.totalPages - 1) {
+      triggerHaptic('light');
+      this.setData({ currentPage: this.data.currentPage + 1 });
+    }
   },
 
   onOpenFortune() {
+    triggerHaptic('light');
     this.setData({ showFortune: true });
   },
 
@@ -291,6 +311,7 @@ Page({
   },
 
   onOpenPoster() {
+    triggerHaptic('light');
     this.setData({ showPoster: true });
   },
 
@@ -303,7 +324,7 @@ Page({
   },
 
   onGoSettings() {
-    wx.navigateTo({ url: '/pages/settings/settings' });
+    wx.navigateTo({ url: `/pages/settings/settings?sceneId=${this.data.sceneId}` });
   },
 
   onGoSetup() {
@@ -314,14 +335,14 @@ Page({
     const scene = this.data.scene;
     if (!scene) {
       return {
-        title: '邀你一起点亮 2027 一院暖灯',
+        title: '岁时暖灯 · 邀你共同封存一份节日信笺',
         path: '/pages/home/home',
         imageUrl: '/assets/share/share_cover.jpg',
       };
     }
     return {
-      title: `快来帮「${scene.title}」点亮一盏新春花灯吧`,
-      path: `/pages/space/space?sceneId=${encodeURIComponent(scene.id)}&inviteToken=${encodeURIComponent(scene.inviteToken)}`,
+      title: `邀你参与「${scene.title}」，约定 ${this.data.unlockDateLabel} 一同启封`,
+      path: `/pages/space/space?sceneId=${scene.id}&inviteToken=${scene.inviteToken}&role=visitor`,
       imageUrl: '/assets/share/share_cover.jpg',
     };
   },
@@ -329,8 +350,7 @@ Page({
   onShareTimeline() {
     const scene = this.data.scene;
     return {
-      title: scene ? `我的「${scene.title}」已亮起 ${this.data.atmosphere.count} 盏花灯，来挂一盏吧` : '2027 一院暖灯 · 邀你点亮新春花灯',
-      query: scene ? `sceneId=${encodeURIComponent(scene.id)}&inviteToken=${encodeURIComponent(scene.inviteToken)}` : '',
+      title: scene ? `「${scene.title}」已收 ${this.data.atmosphere.count} 份心意` : '岁时暖灯 · 节日互动信笺',
       imageUrl: '/assets/share/share_cover.jpg',
     };
   },

@@ -1,0 +1,189 @@
+@use "../../styles/tokens" as *;
+
+.letter-scroll {
+  width: 100%;
+  height: 100%;
+  background-color: $color-paper;
+}
+
+.letter-wrap {
+  padding: 0 40rpx 60rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.let-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.let-code {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  letter-spacing: 2rpx;
+}
+
+.let-count {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+}
+
+.envelope-stage {
+  padding-top: 12rpx;
+}
+
+.envelope-outer {
+  position: relative;
+  border-radius: $radius-md;
+  border: 1px solid rgba(180, 148, 108, 0.55);
+  padding: 24rpx 24rpx 0;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+}
+
+.envelope-liner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150rpx;
+  background: linear-gradient(180deg, rgba(218, 164, 90, 0.55) 0%, rgba(218, 164, 90, 0.12) 100%);
+  border-bottom: 1px solid rgba(218, 164, 90, 0.45);
+}
+
+.letter-sheet {
+  position: relative;
+  z-index: 2;
+  background-color: $color-paper;
+  border: 1px solid $color-border;
+  border-radius: $radius-xs;
+  padding: 18rpx;
+  box-shadow: 0 8rpx 24rpx rgba(55, 60, 56, 0.08);
+}
+
+.sheet-frame {
+  border: 1px solid rgba(218, 164, 90, 0.55);
+  padding: 40rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18rpx;
+}
+
+.sheet-plaque {
+  font-size: $text-t5;
+  color: $color-crimson;
+  letter-spacing: 4rpx;
+}
+
+.sheet-title {
+  font-family: $font-serif;
+  font-size: 38rpx;
+  color: $color-ink-primary;
+  letter-spacing: 4rpx;
+}
+
+.sheet-rule {
+  width: 72rpx;
+  height: 1px;
+  background-color: $color-gold;
+}
+
+.sheet-body {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  color: $color-ink-primary;
+  line-height: 1.85;
+
+  &.is-muted {
+    color: $color-ink-muted;
+    font-family: $font-sans;
+    font-size: $text-t4;
+  }
+}
+
+.sheet-sign {
+  align-self: flex-end;
+  font-family: $font-serif;
+  font-size: $text-t4;
+  color: $color-ink-secondary;
+  margin-top: 8rpx;
+}
+
+.envelope-front {
+  position: relative;
+  z-index: 3;
+  margin: -18rpx -24rpx 0;
+  padding: 36rpx 24rpx 32rpx;
+  border-top: 1px solid rgba(218, 164, 90, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.wax-seal {
+  margin-top: -64rpx;
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid rgba(252, 250, 242, 0.45);
+  box-shadow: 0 6rpx 16rpx rgba(28, 22, 18, 0.22);
+}
+
+.wax-txt {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  color: $color-paper;
+}
+
+.env-hint {
+  font-size: $text-t5;
+  letter-spacing: 2rpx;
+  opacity: 0.78;
+}
+
+.reply-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding-top: 8rpx;
+}
+
+.reply-title {
+  font-size: $text-t4;
+  color: $color-ink-secondary;
+}
+
+.reply-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.reply-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 12rpx 22rpx;
+  border-radius: $radius-xs;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+}
+
+.rc-num {
+  font-size: $text-t5;
+  color: $color-crimson;
+  font-weight: 500;
+}
+
+.rc-name {
+  font-size: $text-t4;
+  color: $color-ink-primary;
+}

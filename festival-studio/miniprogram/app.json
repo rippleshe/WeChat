@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/home/home",
+    "pages/theme/theme",
     "pages/setup/setup",
     "pages/space/space",
     "pages/keepsakes/keepsakes",
@@ -8,9 +9,9 @@
   ],
   "window": {
     "navigationStyle": "custom",
-    "backgroundColor": "#240D12",
-    "backgroundColorTop": "#240D12",
-    "backgroundColorBottom": "#FAF3E6",
+    "backgroundColor": "#FCFAF2",
+    "backgroundColorTop": "#FCFAF2",
+    "backgroundColorBottom": "#FCFAF2",
     "backgroundTextStyle": "dark"
   },
   "style": "v2",

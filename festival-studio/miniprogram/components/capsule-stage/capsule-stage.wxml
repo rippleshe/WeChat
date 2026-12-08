@@ -1,0 +1,58 @@
+<scroll-view class="capsule-scroll" scroll-y enable-flex>
+  <view class="capsule-wrap" style="padding-top: {{topOffsetPx}}px;">
+    <!-- 顶部 1px 编辑栏 -->
+    <view class="cap-meta">
+      <text class="cap-code">02 / TIME CAPSULE</text>
+      <text class="cap-state {{isUnlocked ? 'is-open' : ''}}">{{isUnlocked ? '已启封' : '火漆封存中'}}</text>
+    </view>
+    <view class="hairline-rule"></view>
+
+    <!-- 实体牛皮/漆木时光封存匣（Paperless Post × Miu Miu 纸艺匣） -->
+    <view class="capsule-box" style="background-color: {{surfaceHex}}; color: {{inkHex}};">
+      <view class="box-inner-rule" style="border-color: {{accentHex}};">
+        <text class="box-eyebrow" style="color: {{inkHex}};">{{plaque}}</text>
+        <text class="box-title" style="color: {{inkHex}};">{{title}}</text>
+
+        <view class="wax-medallion" style="background-color: {{accentHex}};">
+          <text class="wax-char">{{isUnlocked ? '启' : '封'}}</text>
+        </view>
+
+        <text class="box-date" style="color: {{inkHex}};">
+          {{isUnlocked ? '约定时刻已至，轻点下方纸袋逐封展读' : '约定于 ' + unlockDateLabel + ' 一同启封'}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 编号撕纸信袋列表（Miu Miu 01/02 口袋隐喻，不限封数） -->
+    <view class="pocket-head">
+      <text class="pocket-heading">已封存时光信（{{contributions.length}}）</text>
+      <text class="pocket-add" bindtap="onTapAdd">+ 投递一封</text>
+    </view>
+
+    <view wx:if="{{contributions.length === 0}}" class="empty-pocket" bindtap="onTapAdd">
+      <text class="empty-title">封存匣还是空的</text>
+      <text class="empty-sub">轻点写下第一封寄给未来的信</text>
+    </view>
+
+    <view wx:else class="pocket-list">
+      <view
+        wx:for="{{contributions}}"
+        wx:key="id"
+        class="pocket-row"
+        data-id="{{item.id}}"
+        bindtap="onTapItem"
+      >
+        <text class="pocket-num">{{index < 9 ? '0' + (index + 1) : (index + 1)}}</text>
+        <view class="pocket-body">
+          <text class="pocket-sender">{{item.senderDisplay}}</text>
+          <text class="pocket-preview">
+            {{item.isLocked ? '火漆封缄 · 到点启封' : item.message}}
+          </text>
+        </view>
+        <view class="pocket-seal {{item.isLocked ? '' : 'is-open'}}">
+          {{item.isLocked ? '封' : '读'}}
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

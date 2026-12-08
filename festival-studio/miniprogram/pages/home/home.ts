@@ -1,11 +1,11 @@
-import type { IAppOption } from '../../app';
 import { getRepository } from '../../services/repository';
 import {
   COURTYARD_SKINS,
   DEFAULT_REVEAL_AT_MS,
   getLanternById,
 } from '../../themes/lantern-2027';
-import type { PublicContributionView } from '../../types/domain';
+import { getTemplateMeta, TEMPLATE_CATALOG } from '../../themes/registry';
+import type { PublicContributionView, TemplateMeta, WorkSummary } from '../../types/domain';
 import { formatCountdownText } from '../../utils/date';
 import { triggerHaptic } from '../../utils/haptics';
 
@@ -18,10 +18,18 @@ const DEMO_LANTERNS: PublicContributionView[] = [
   { id: 'd5', pageIndex: 0, slotIndex: 7, lanternId: 'lantern_double_fish', lanternLabel: '双鱼莲花灯', lanternImage: '/assets/lanterns/lantern_double_fish.png', senderDisplay: '示范', isAnonymous: false, hasVoucher: false, isLocked: true, message: null, voucher: null, createdAt: 0 },
 ];
 
+interface RecentWorkView {
+  id: string;
+  title: string;
+  templateName: string;
+  countText: string;
+}
+
 Page({
   data: {
-    headTopPx: 98,
     hasMyScene: false,
+    recentWorks: [] as RecentWorkView[],
+    templates: TEMPLATE_CATALOG as TemplateMeta[],
     demoSkinIndex: 0,
     demoSkinImage: COURTYARD_SKINS[0].image,
     demoSkinLabel: COURTYARD_SKINS[0].label,
@@ -44,17 +52,23 @@ Page({
     } catch {
       // ignore
     }
-    const app = getApp<IAppOption>();
-    if (app && app.globalData && app.globalData.navMetrics) {
-      this.setData({ headTopPx: app.globalData.navMetrics.totalHeight + 10 });
-    }
   },
 
   async onShow() {
     const repo = getRepository();
-    const [myId, prefs] = await Promise.all([repo.getMySceneId(), repo.getPreferences()]);
+    const [works, prefs] = await Promise.all([repo.listMyWorks(), repo.getPreferences()]);
+    const recentWorks: RecentWorkView[] = works.slice(0, 3).map((w: WorkSummary) => {
+      const meta = getTemplateMeta(w.scene.templateType);
+      return {
+        id: w.scene.id,
+        title: w.scene.title,
+        templateName: meta.shortName,
+        countText: `${w.contributionCount} ${meta.itemNoun}`,
+      };
+    });
     this.setData({
-      hasMyScene: Boolean(myId),
+      hasMyScene: works.length > 0,
+      recentWorks,
       countdownText: formatCountdownText(DEFAULT_REVEAL_AT_MS),
       enableFireworks: prefs.enableFireworks,
       reduceMotion: prefs.reduceMotion,
@@ -87,24 +101,36 @@ Page({
     });
   },
 
+  onPickTemplate(e: WechatMiniprogram.TouchEvent) {
+    const type = String(e.currentTarget.dataset.type || 'ornament_stage');
+    triggerHaptic('light');
+    wx.navigateTo({ url: `/pages/setup/setup?template=${type}` });
+  },
+
+  async onOpenRecentWork(e: WechatMiniprogram.TouchEvent) {
+    const id = String(e.currentTarget.dataset.id || '');
+    if (!id) return;
+    triggerHaptic('light');
+    await getRepository().setMySceneId(id);
+    wx.navigateTo({ url: `/pages/space/space?sceneId=${id}` });
+  },
+
   onPrimaryAction() {
     triggerHaptic('light');
     if (this.data.hasMyScene) {
       wx.navigateTo({ url: '/pages/space/space' });
     } else {
-      wx.navigateTo({ url: '/pages/setup/setup' });
+      wx.navigateTo({ url: '/pages/setup/setup?template=ornament_stage' });
     }
   },
 
-  onEnterMySpace() {
-    wx.navigateTo({ url: '/pages/space/space' });
-  },
-
-  onGoSetup() {
-    wx.navigateTo({ url: '/pages/setup/setup' });
+  onGoTheme() {
+    triggerHaptic('light');
+    wx.navigateTo({ url: '/pages/theme/theme' });
   },
 
   onGoKeepsakes() {
+    triggerHaptic('light');
     wx.navigateTo({ url: '/pages/keepsakes/keepsakes' });
   },
 
@@ -119,7 +145,7 @@ Page({
 
   onShareAppMessage() {
     return {
-      title: '邀你一起点亮 2027 一院暖灯，除夕夜拆灯签',
+      title: '岁时暖灯 · 和在乎的人一起封存节日信笺与花灯',
       path: '/pages/home/home',
       imageUrl: '/assets/share/share_cover.jpg',
     };
@@ -127,7 +153,7 @@ Page({
 
   onShareTimeline() {
     return {
-      title: '2027 一院暖灯：和在乎的人一起点亮新春花灯',
+      title: '岁时暖灯 · 节日互动小院、时光胶囊与手写信笺',
       imageUrl: '/assets/share/share_cover.jpg',
     };
   },

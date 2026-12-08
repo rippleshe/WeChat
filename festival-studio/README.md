@@ -11,10 +11,13 @@
   - 规范尺寸：`design/brand/app_logo_144.png`（144×144 PNG，19.6 KB）
 
 ## 设计与美术资产链接
-- **Figma 设计系统与 6 屏高保真稿**：[Festival Studio · 一院暖灯 UI & Design System](https://www.figma.com/design/0Sj3fNNYkr27rlmgpTQ0vI)
-- **Canva 微信 5:4 分享封面**：<https://canva.link/m3ghp663e7jdw42>（已无损导入 `miniprogram/assets/share/share_cover.jpg`，56.7 KB）
+- **Figma 设计系统与三套视觉重构原型**：
+  - 总文件：[Festival Studio · 一院暖灯 UI & Design System](https://www.figma.com/design/0Sj3fNNYkr27rlmgpTQ0vI)
+  - 情绪板与三套独立美术方向原型：[Moodboard & 3 Art Directions](https://www.figma.com/design/0Sj3fNNYkr27rlmgpTQ0vI?node-id=22-195)
+- **Canva 微信 5:4 分享封面**：<https://canva.link/m3ghp663e7jdw42>（已无损导入 `miniprogram/assets/share/share_cover.jpg`，68.3 KB）
 - **完整文档与清单**：
-  - [DESIGN.md](./DESIGN.md)（红金月洞门视觉规范与 5 档字阶）
+  - [DESIGN.md](./DESIGN.md)（**v3.0 视觉重构总纲**：实测传统矿物色面积律、字体克制、十不准与 3x DPR 红线）
+  - [docs/07-视觉研究与审美参考库.md](./docs/07-视觉研究与审美参考库.md)（**15 个真实网站 / 18 件案例拆解 + 清晰度与 DPR 硬核体检**）
   - [docs/01-产品初议.md](./docs/01-产品初议.md)（竞品拆解与核心情感闭环）
   - [docs/02-开发环境.md](./docs/02-开发环境.md)（Windows 环境、CloudBase 与架构）
   - [docs/05-验收清单.md](./docs/05-验收清单.md)（P0~P5 阶段验收进度）

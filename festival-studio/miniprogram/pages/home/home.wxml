@@ -1,59 +1,107 @@
-<view class="home-page">
-  <nav-bar theme="night" fixed="{{true}}" placeholder="{{false}}">
-    <view slot="left" class="top-actions">
-      <button class="top-pill" bindtap="onGoKeepsakes">小收藏</button>
-      <button wx:if="{{hasMyScene}}" class="top-pill" bindtap="onEnterMySpace">我的小院</button>
+<view class="home-page safe-bottom">
+  <!-- 顶部极简宣纸导航栏（仅 1px 细线与克制文字） -->
+  <nav-bar theme="paper" fixed="{{true}}" placeholder="{{true}}">
+    <view slot="left" class="nav-brand">
+      <text class="brand-mark">岁时手账</text>
+      <text class="nav-sep">/</text>
+      <text class="nav-link" bindtap="onGoTheme">主题馆</text>
+      <text class="nav-link" bindtap="onGoKeepsakes">我的</text>
     </view>
   </nav-bar>
 
-  <!-- 全屏沉浸月洞门示范小院（零多余小字干扰，把画卷还给眼睛） -->
-  <view class="hero-stage-wrap">
-    <courtyard-stage
-      skinImage="{{demoSkinImage}}"
-      plaque="{{demoPlaque}}"
-      warmOpacity="{{0.42}}"
-      contributions="{{demoLanterns}}"
-      pageIndex="{{0}}"
-      showEmptyHooks="{{false}}"
-      showTags="{{false}}"
-      selectedId="{{selectedDemoId}}"
-      enableFireworks="{{enableFireworks}}"
-      reduceMotion="{{reduceMotion}}"
-      bind:selectlantern="onTapDemoLantern"
-    />
+  <view class="editorial-body">
+    <!-- 刊头：极简常规宋体 + 除夕节气倒计时 -->
+    <view class="masthead">
+      <text class="masthead-eyebrow">SEASONAL KEEPSAKE · 2027 丁未</text>
+      <text class="masthead-title">一 院 暖 灯</text>
+      <text class="masthead-date">{{countdownText}}</text>
+    </view>
 
-    <!-- 顶部极简单行倒计时胶囊 -->
-    <view class="hero-overlay-head" style="top: {{headTopPx}}px;">
-      <view class="countdown-pill">
-        <text class="countdown-text">{{countdownText}}</text>
+    <!-- Miu Miu 01/02 手账编号微标签（换画卷 / 求新年签） -->
+    <view class="pocket-tabs">
+      <view class="pocket-tab is-active" bindtap="onCycleDemoSkin">
+        <text class="pt-num">01</text>
+        <text class="pt-txt">{{demoSkinLabel}}</text>
+      </view>
+      <view class="pocket-tab" bindtap="onOpenFortune">
+        <text class="pt-num">02</text>
+        <text class="pt-txt">求支新年签</text>
       </view>
     </view>
 
-    <!-- 仅在点击花灯时轻盈浮现寓意；底部两枚克制紧凑的宣纸玻璃浮标 -->
-    <view class="stage-float-bar">
-      <view wx:if="{{selectedDemoTip}}" class="demo-tip-card" bindtap="onDismissDemoTip">
-        <text class="demo-tip-text">{{selectedDemoTip}}</text>
-      </view>
-      <view class="float-pill-row">
-        <view class="float-pill" bindtap="onCycleDemoSkin">
-          <view class="pill-dot"></view>
-          <text class="pill-label">{{demoSkinLabel}}</text>
-          <text class="pill-sub">换卷</text>
-        </view>
-        <view class="float-pill" bindtap="onOpenFortune">
-          <image class="fortune-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
-          <text class="pill-label">新年签</text>
+    <!-- 装裱级当季主推画框（1px 宣纸装裱框 + 真 HD 月洞门） -->
+    <view class="artwork-mat">
+      <view class="artwork-window">
+        <courtyard-stage
+          skinImage="{{demoSkinImage}}"
+          plaque="{{demoPlaque}}"
+          warmOpacity="{{0.38}}"
+          contributions="{{demoLanterns}}"
+          pageIndex="{{0}}"
+          showEmptyHooks="{{false}}"
+          showTags="{{false}}"
+          selectedId="{{selectedDemoId}}"
+          enableFireworks="{{enableFireworks}}"
+          reduceMotion="{{reduceMotion}}"
+          bind:selectlantern="onTapDemoLantern"
+        />
+        <view wx:if="{{selectedDemoTip}}" class="artwork-whisper" bindtap="onDismissDemoTip">
+          <text class="whisper-txt">{{selectedDemoTip}}</text>
         </view>
       </view>
     </view>
-  </view>
 
-  <!-- 底部纯净宣纸主行动坞 -->
-  <view class="home-dock safe-bottom">
-    <button class="btn-festive-primary main-cta" bindtap="onPrimaryAction">
-      {{hasMyScene ? '进入我的新春灯院' : '布置我的新春灯院'}}
+    <!-- 当季主推行动按钮（哑光鹅血石红 8rpx 直边封签） -->
+    <button class="btn-festive-primary hero-cta" bindtap="onPrimaryAction">
+      {{hasMyScene ? '进入我的最近作品' : '布置我的新春灯院'}}
     </button>
-    <button wx:if="{{hasMyScene}}" class="recreate-link" bindtap="onGoSetup">重新布置</button>
+
+    <view class="hairline-rule"></view>
+
+    <!-- 四大首发互动模板编号口袋（01 节日装饰 / 02 时光胶囊 / 03 祝福信笺 / 04 共同纪念册） -->
+    <view class="section-head">
+      <text class="sec-label">选择一种心意容器</text>
+      <text class="sec-more" bindtap="onGoTheme">全部主题 ›</text>
+    </view>
+
+    <view class="template-grid">
+      <view
+        wx:for="{{templates}}"
+        wx:key="type"
+        class="tpl-pocket"
+        style="background-color: {{item.paperTintHex}};"
+        data-type="{{item.type}}"
+        bindtap="onPickTemplate"
+      >
+        <view class="tpl-top">
+          <text class="tpl-code" style="color: {{item.accentHex}};">{{item.code}}</text>
+          <image class="tpl-icon" src="{{item.icon}}" mode="aspectFit" />
+        </view>
+        <text class="tpl-name">{{item.name}}</text>
+        <text class="tpl-desc">{{item.tagline}}</text>
+      </view>
+    </view>
+
+    <!-- 我的最近作品（仅当已创建作品时呈现，1px 虚线撕纸口袋） -->
+    <view wx:if="{{recentWorks.length > 0}}" class="recent-section">
+      <view class="section-head">
+        <text class="sec-label">我的最近作品</text>
+        <text class="sec-more" bindtap="onGoKeepsakes">全部管理 ›</text>
+      </view>
+      <view class="recent-list">
+        <view
+          wx:for="{{recentWorks}}"
+          wx:key="id"
+          class="recent-row"
+          data-id="{{item.id}}"
+          bindtap="onOpenRecentWork"
+        >
+          <text class="recent-tag">{{item.templateName}}</text>
+          <text class="recent-title">{{item.title}}</text>
+          <text class="recent-count">{{item.countText}} ›</text>
+        </view>
+      </view>
+    </view>
   </view>
 
   <fortune-slip-modal visible="{{showFortune}}" bind:close="onCloseFortune" />

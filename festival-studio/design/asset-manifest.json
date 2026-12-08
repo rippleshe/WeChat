@@ -1,8 +1,8 @@
 {
-  "version": "1.1.0-retina-hd",
+  "version": "3.0.0-platform-hd",
   "themeId": "lantern_courtyard_2027",
-  "themeName": "岁时暖灯 · 一院暖灯（2027 丁未新春·月洞门高定纸艺版）",
-  "updatedAt": "2026-12-08T10:37:39.757262+00:00",
+  "themeName": "岁时手账 · 多节日情感互动平台（3x 真 HD 宣纸手账版）",
+  "updatedAt": "2026-12-08T11:28:05.434782+00:00",
   "brand": [
     {
       "id": "app_logo",
@@ -34,7 +34,7 @@
       "subtitle": "红梅覆雪，故宫朱檐月门暖光",
       "source": "design/incoming/scenes/scene_plum_courtyard.jpg",
       "export": "miniprogram/assets/scenes/scene_plum_courtyard.jpg",
-      "bytes": 313102,
+      "bytes": 428170,
       "tier": "hd_master",
       "status": "ready"
     },
@@ -44,30 +44,8 @@
       "subtitle": "朱墙琥珀灯影，雪夜长廊长安",
       "source": "design/incoming/scenes/scene_warm_corridor.png",
       "export": "miniprogram/assets/scenes/scene_warm_corridor.jpg",
-      "bytes": 322166,
+      "bytes": 361587,
       "tier": "hd_master",
-      "status": "ready"
-    },
-    {
-      "id": "scene_moon_river",
-      "label": "月夜放河灯",
-      "subtitle": "荷灯映月桥，上元烟火流光",
-      "source": "design/incoming/scenes/scene_moon_river.png",
-      "export": "miniprogram/assets/scenes/scene_moon_river.jpg",
-      "bytes": 175452,
-      "tier": "concept_upscaled",
-      "note": "来自概念展板高清锐化放大（291x481->750x1240），后续生成 9:16 独立母版可直接热替换",
-      "status": "ready"
-    },
-    {
-      "id": "scene_reunion_eaves",
-      "label": "青瓦团圆窗",
-      "subtitle": "雪松暖窗影，守岁灯火可亲",
-      "source": "design/incoming/scenes/scene_reunion_eaves.png",
-      "export": "miniprogram/assets/scenes/scene_reunion_eaves.jpg",
-      "bytes": 184902,
-      "tier": "concept_upscaled",
-      "note": "来自概念展板高清锐化放大（291x481->750x1240），后续生成 9:16 独立母版可直接热替换",
       "status": "ready"
     }
   ],
@@ -258,59 +236,73 @@
   "icons": [
     {
       "id": "keepsake",
-      "source": "design/incoming/icons/keepsake.png",
+      "source": "design/source/icons/keepsake.svg",
       "export": "miniprogram/assets/icons/keepsake.png",
-      "bytes": 14518,
-      "status": "ready"
+      "status": "ready",
+      "bytes": 1915
     },
     {
       "id": "settings",
-      "source": "design/incoming/icons/settings.png",
+      "source": "design/source/icons/settings.svg",
       "export": "miniprogram/assets/icons/settings.png",
-      "bytes": 16249,
-      "status": "ready"
+      "status": "ready",
+      "bytes": 1794
     },
     {
       "id": "fortune",
-      "source": "design/incoming/icons/fortune.png",
+      "source": "design/source/icons/fortune.svg",
       "export": "miniprogram/assets/icons/fortune.png",
-      "bytes": 16188,
-      "status": "ready"
+      "status": "ready",
+      "bytes": 1404
     },
     {
       "id": "poster",
-      "source": "design/incoming/icons/poster.png",
+      "source": "design/source/icons/poster.svg",
       "export": "miniprogram/assets/icons/poster.png",
-      "bytes": 15869,
-      "status": "ready"
+      "status": "ready",
+      "bytes": 1880
     },
     {
       "id": "lock",
-      "source": "design/incoming/icons/lock.png",
+      "source": "design/source/icons/lock.svg",
       "export": "miniprogram/assets/icons/lock.png",
-      "bytes": 15511,
-      "status": "ready"
+      "status": "ready",
+      "bytes": 2933
     },
     {
       "id": "brush",
       "source": "design/source/icons/brush.svg",
       "export": "miniprogram/assets/icons/brush.png",
-      "bytes": 645,
-      "status": "ready"
+      "status": "ready",
+      "bytes": 1422
     },
     {
       "id": "back_light",
       "source": "design/source/icons/back_light.svg",
       "export": "miniprogram/assets/icons/back_light.png",
-      "bytes": 359,
-      "status": "ready"
+      "status": "ready",
+      "bytes": 701
     },
     {
       "id": "back_dark",
       "source": "design/source/icons/back_dark.svg",
       "export": "miniprogram/assets/icons/back_dark.png",
-      "bytes": 380,
-      "status": "ready"
+      "status": "ready",
+      "bytes": 702
+    },
+    {
+      "id": "capsule",
+      "source": "design/source/icons/capsule.svg",
+      "export": "miniprogram/assets/icons/capsule.png",
+      "status": "ready",
+      "bytes": 1700
+    },
+    {
+      "id": "book",
+      "source": "design/source/icons/book.svg",
+      "export": "miniprogram/assets/icons/book.png",
+      "status": "ready",
+      "bytes": 1241
     }
   ]
 }

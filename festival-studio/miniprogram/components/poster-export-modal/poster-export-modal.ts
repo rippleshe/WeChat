@@ -75,8 +75,8 @@ Component({
           ctx.scale(dpr, dpr);
           (this as unknown as Record<string, unknown>)._canvas = canvas;
 
-          // 1. Warm Xuan-paper outer scroll background
-          ctx.fillStyle = '#FAF3E6';
+          // 1. Warm Shironeri paper outer scroll background
+          ctx.fillStyle = '#FCFAF2';
           ctx.fillRect(0, 0, w, h);
 
           // 2. Load real courtyard skin + real lit lantern PNGs in parallel!
@@ -185,23 +185,23 @@ Component({
           ctx.lineWidth = 1.5;
           ctx.strokeRect(padX, padTop, sceneW, sceneH);
 
-          // 6. Refined Xuan-paper footer with seal stamp
+          // 6. Refined editorial Xuan-paper footer with Exueshihong seal stamp
           const footY = padTop + sceneH;
-          ctx.fillStyle = '#2B1E1A';
-          ctx.font = '600 15px serif';
+          ctx.fillStyle = '#373C38';
+          ctx.font = '500 15px serif';
           ctx.textAlign = 'left';
-          ctx.fillText('邀你来点亮一盏新春花灯', 22, footY + 34);
+          ctx.fillText(this.data.title || '岁时暖灯 · 纪念页', 22, footY + 34);
 
-          ctx.fillStyle = '#6B5248';
+          ctx.fillStyle = '#4D4030';
           ctx.font = '400 11px sans-serif';
-          ctx.fillText(`约定 ${this.data.unlockDateLabel} 一同拆灯签`, 22, footY + 56);
+          ctx.fillText(`约定 ${this.data.unlockDateLabel} 一同启封`, 22, footY + 56);
 
-          // Red seal stamp on bottom right
-          ctx.strokeStyle = '#C8362B';
+          // Exueshihong red seal stamp on bottom right
+          ctx.strokeStyle = '#AB372F';
           ctx.lineWidth = 1.5;
           ctx.strokeRect(w - 54, footY + 22, 32, 32);
-          ctx.fillStyle = '#C8362B';
-          ctx.font = '600 11px serif';
+          ctx.fillStyle = '#AB372F';
+          ctx.font = '500 11px serif';
           ctx.textAlign = 'center';
           ctx.fillText('丁未', w - 38, footY + 42);
 
@@ -216,6 +216,8 @@ Component({
       wx.canvasToTempFilePath({
         canvas,
         fileType: 'png',
+        destWidth: 1080,
+        destHeight: 1728,
         success: (res) => {
           wx.saveImageToPhotosAlbum({
             filePath: res.tempFilePath,

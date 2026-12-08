@@ -1,10 +1,24 @@
 import { getRepository } from '../../services/repository';
-import { CROSS_FESTIVAL_CATALOG } from '../../themes/lantern-2027';
-import type { PublicContributionView } from '../../types/domain';
+import { getTemplateMeta, getThemeById } from '../../themes/registry';
+import type { PublicContributionView, WorkSummary } from '../../types/domain';
 import { formatUnlockDateLabel } from '../../utils/date';
 import { triggerHaptic } from '../../utils/haptics';
 
-interface VoucherListItem {
+type KeepsakeTab = 'works' | 'letters' | 'vouchers';
+
+interface WorkRowView {
+  id: string;
+  title: string;
+  plaque: string;
+  templateCode: string;
+  templateName: string;
+  themeTitle: string;
+  countText: string;
+  statusText: string;
+  isUnlocked: boolean;
+}
+
+interface VoucherItemView {
   contributionId: string;
   senderDisplay: string;
   title: string;
@@ -14,56 +28,91 @@ interface VoucherListItem {
 
 Page({
   data: {
-    activeTab: 'letters' as 'letters' | 'vouchers' | 'festivals',
+    activeTab: 'works' as KeepsakeTab,
+    works: [] as WorkRowView[],
     sceneId: '',
     isUnlocked: false,
-    unlockDateLabel: '2027.02.05 20:00',
+    unlockDateLabel: '',
     letters: [] as PublicContributionView[],
-    vouchers: [] as VoucherListItem[],
-    festivals: CROSS_FESTIVAL_CATALOG,
+    vouchers: [] as VoucherItemView[],
     showReveal: false,
     activeRevealId: '',
   },
 
   onShow() {
-    void this.loadData();
+    this.loadData();
   },
 
   async loadData() {
     const repo = getRepository();
-    const sceneId = await repo.getMySceneId();
-    if (!sceneId) {
-      this.setData({ sceneId: '', letters: [], vouchers: [], isUnlocked: false });
+    const [rawWorks, myId] = await Promise.all([repo.listMyWorks(), repo.getMySceneId()]);
+    const works: WorkRowView[] = rawWorks.map((w: WorkSummary) => {
+      const tpl = getTemplateMeta(w.scene.templateType);
+      const theme = getThemeById(w.scene.themeId);
+      return {
+        id: w.scene.id,
+        title: w.scene.title,
+        plaque: w.scene.plaque,
+        templateCode: tpl.code,
+        templateName: tpl.name,
+        themeTitle: theme.title,
+        countText: `${w.contributionCount} ${tpl.itemNoun}`,
+        statusText: w.isUnlocked ? '已启封' : '封存中',
+        isUnlocked: w.isUnlocked,
+      };
+    });
+
+    if (!myId) {
+      this.setData({ works, sceneId: '', letters: [], vouchers: [] });
       return;
     }
 
-    const view = await repo.getSceneView(sceneId, 'owner');
-    const vouchers: VoucherListItem[] = [];
-    for (const c of view.contributions) {
-      if (!c.isLocked && c.voucher) {
-        vouchers.push({
+    try {
+      const view = await repo.getSceneView(myId, 'owner');
+      const vouchers: VoucherItemView[] = view.contributions
+        .filter((c) => Boolean(c.voucher))
+        .map((c) => ({
           contributionId: c.id,
           senderDisplay: c.senderDisplay,
-          title: c.voucher.title,
-          note: c.voucher.note,
-          status: c.voucher.status,
-        });
-      }
-    }
+          title: c.voucher!.title,
+          note: c.voucher!.note,
+          status: c.voucher!.status,
+        }));
 
-    this.setData({
-      sceneId,
-      isUnlocked: view.isUnlocked,
-      unlockDateLabel: formatUnlockDateLabel(view.scene.revealAt),
-      letters: view.contributions,
-      vouchers,
-    });
+      this.setData({
+        works,
+        sceneId: myId,
+        isUnlocked: view.isUnlocked,
+        unlockDateLabel: formatUnlockDateLabel(view.scene.revealAt),
+        letters: view.contributions,
+        vouchers,
+      });
+    } catch {
+      this.setData({ works, sceneId: '', letters: [], vouchers: [] });
+    }
   },
 
   onSwitchTab(e: WechatMiniprogram.TouchEvent) {
-    const tab = String(e.currentTarget.dataset.tab || 'letters') as 'letters' | 'vouchers' | 'festivals';
-    triggerHaptic('light');
+    const tab = (e.currentTarget.dataset.tab as KeepsakeTab) || 'works';
     this.setData({ activeTab: tab });
+  },
+
+  async onOpenWork(e: WechatMiniprogram.TouchEvent) {
+    const id = String(e.currentTarget.dataset.id || '');
+    if (!id) return;
+    triggerHaptic('light');
+    await getRepository().setMySceneId(id);
+    wx.navigateTo({ url: `/pages/space/space?sceneId=${id}` });
+  },
+
+  onCreateNew() {
+    triggerHaptic('light');
+    wx.navigateTo({ url: '/pages/setup/setup' });
+  },
+
+  onGoTheme() {
+    triggerHaptic('light');
+    wx.navigateTo({ url: '/pages/theme/theme' });
   },
 
   onTapLetter(e: WechatMiniprogram.TouchEvent) {
@@ -77,24 +126,25 @@ Page({
     this.setData({ showReveal: false });
   },
 
-  onTearVoucher(e: WechatMiniprogram.TouchEvent) {
+  async onTearVoucher(e: WechatMiniprogram.TouchEvent) {
     const id = String(e.currentTarget.dataset.id || '');
-    triggerHaptic('medium');
-    void this.redeemById(id);
-  },
-
-  onRedeemFromModal(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
-    void this.redeemById(e.detail.id);
-  },
-
-  async redeemById(contributionId: string) {
-    const res = await getRepository().redeemVoucher(this.data.sceneId, contributionId);
+    if (!id || !this.data.sceneId) return;
+    const res = await getRepository().redeemVoucher(this.data.sceneId, id);
     if (!res.ok) {
       wx.showToast({ title: res.error || '核销失败', icon: 'none' });
       return;
     }
+    triggerHaptic('medium');
     await this.loadData();
-    wx.showToast({ title: '已撕票兑现这份约定', icon: 'success' });
+    wx.showToast({ title: '已撕下票根兑现约定', icon: 'success' });
+  },
+
+  async onRedeemFromModal(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
+    const res = await getRepository().redeemVoucher(this.data.sceneId, e.detail.id);
+    if (res.ok) {
+      await this.loadData();
+      wx.showToast({ title: '已撕票兑现', icon: 'success' });
+    }
   },
 
   async onDeleteFromModal(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
@@ -107,27 +157,5 @@ Page({
   async onReportFromModal(e: WechatMiniprogram.CustomEvent<{ id: string }>) {
     await getRepository().reportContribution(this.data.sceneId, e.detail.id);
     wx.showToast({ title: '已记录举报', icon: 'none' });
-  },
-
-  onTapFestival(e: WechatMiniprogram.TouchEvent) {
-    const active = Boolean(e.currentTarget.dataset.active);
-    const title = String(e.currentTarget.dataset.title || '');
-    if (active) {
-      this.onGoSpace();
-    } else {
-      wx.showToast({ title: `「${title}」随节气档期开放`, icon: 'none' });
-    }
-  },
-
-  onGoSpace() {
-    if (this.data.sceneId) {
-      wx.navigateTo({ url: '/pages/space/space' });
-    } else {
-      wx.navigateTo({ url: '/pages/setup/setup' });
-    }
-  },
-
-  onCreateGroupSpace() {
-    wx.navigateTo({ url: '/pages/setup/setup?mode=group' });
   },
 });

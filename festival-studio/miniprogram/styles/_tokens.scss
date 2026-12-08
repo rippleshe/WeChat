@@ -1,42 +1,50 @@
-// 故宫纸艺 × 暮绯红金设计系统变量（严格对齐 Figma & DESIGN.md）
+// 东方传统矿物色 × 宣纸手账设计系统变量（实测自 zhongguose.com & nipponcolors.com）
 
-$color-sky-top: #240D12;
-$color-sky-mid: #45171F;
-$color-sky-warm: #6B2326;
+$color-sky-top: #1B312B;     // 苍绿深夜幕
+$color-sky-mid: #223E36;     // 苍绿 Canglv
+$color-sky-warm: #134857;    // 苍蓝 Canglan
 
-$color-crimson: #B42D26;
-$color-crimson-deep: #96221C;
-$color-gold: #D8A657;
-$color-gold-soft: #F9E5B8;
-$color-gold-wash: #FBF1DC;
+$color-crimson: #AB372F;     // 鹅血石红 Exueshihong (C19 M89 Y85 K9)
+$color-crimson-deep: #8F2B24;// 深鹅血石红
+$color-vermilion: #AB3B3A;   // 真朱 Shinsyu
+$color-suoh: #8E354A;        // 蘇芳 Suoh
 
-$color-paper: #F9F3E8;
-$color-surface: #FFFDF8;
-$color-subtle: #EFE5D4;
-$color-border: #E5D4B8;
-$color-divider: #F0E6D6;
+$color-gold: #DAA45A;        // 玳瑁黄 Daimaohuang（严格 ≤5% 点缀）
+$color-gold-deep: #D19826;   // 山吹茶 Yamabukicha
+$color-gold-soft: #F7E5C0;   // 浅古金
+$color-gold-wash: #F4ECDC;   // 浅楮皮纸底
 
-$color-pine: #2B5944;
-$color-ink-primary: #332520;
-$color-ink-secondary: #6E5950;
-$color-ink-muted: #968176;
+$color-paper: #FCFAF2;       // 白練 Shironeri（68% 主基底）
+$color-surface: #F8F4ED;     // 汉白玉 Hanbaiyu（纸卡内页）
+$color-kraft: #DAC9A6;       // 鳥の子 Torinoko（牛皮信封/胶囊外匣）
+$color-subtle: #EFE7D8;      // 柔雾宣纸底
+$color-border: #DDD2BE;      // 1px 宣纸折痕发丝线
+$color-divider: #E9DFCE;     // 弱分割线
 
-// 严格 5 级字体标尺（优先使用苹方/无衬线确保跨端细腻不发粗）
-$font-serif: "Songti SC", "PingFang SC", "Noto Serif SC", serif;
-$font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+$color-pine: #223E36;        // 苍绿 Canglv
+$color-ink-primary: #373C38; // 藍墨茶 Aisumicha（主墨，禁用纯黑）
+$color-ink-secondary: #4D4030;// 淡松烟 Dansongyan（诗句与次墨）
+$color-ink-muted: #8E7F72;   // 素褐灰（时间戳与编号）
 
-$text-t1: 48rpx; // 24px 场景大标
-$text-t2: 36rpx; // 18px 页面/弹层标
-$text-t3: 30rpx; // 15px 卡片/按钮/灯签标
-$text-t4: 28rpx; // 14px 信笺正文/设置项
-$text-t5: 24rpx; // 12px 辅助标注（全站最小底线）
+// 严格 5 档字阶（诗句用常规衬线绝不加粗；功能交互用细腻无衬线）
+$font-serif: "Songti SC", "Noto Serif SC", "PingFang SC", serif;
+$font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
 
-$radius-sm: 16rpx;
-$radius-md: 20rpx;
-$radius-lg: 24rpx;
-$radius-xl: 32rpx;
-$radius-sheet: 44rpx;
+$text-t1: 48rpx; // 24px 扉页主标（仅 400 字重）
+$text-t2: 34rpx; // 17px 页面/章节标（500）
+$text-t3: 28rpx; // 14px 按钮/正文/卡标（400/500）
+$text-t4: 24rpx; // 12px 表单项/次级信息（400）
+$text-t5: 22rpx; // 11px 编号 01/02 与日期微标
+
+// 手工裁纸微圆角体系（告别肥厚大圆角气泡）
+$radius-xs: 4rpx;
+$radius-sm: 6rpx;
+$radius-md: 8rpx;
+$radius-lg: 12rpx;
+$radius-xl: 16rpx;
+$radius-sheet: 24rpx;
 $radius-pill: 999rpx;
 
-$shadow-card: 0 12rpx 32rpx rgba(43, 30, 26, 0.08);
-$shadow-cta: 0 14rpx 28rpx rgba(155, 36, 30, 0.28);
+// 极轻 2mm 纸片投影（层级优先靠 1px 线与色调微差）
+$shadow-card: 0 4rpx 14rpx rgba(55, 60, 56, 0.05);
+$shadow-cta: 0 6rpx 16rpx rgba(171, 55, 47, 0.16);

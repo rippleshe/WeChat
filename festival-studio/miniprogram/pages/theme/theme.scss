@@ -1,0 +1,130 @@
+@use "../../styles/tokens" as *;
+
+.theme-page {
+  min-height: 100vh;
+  background-color: $color-paper;
+}
+
+.theme-body {
+  padding: 20rpx 40rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.intro-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding: 8rpx 0;
+}
+
+.intro-eyebrow {
+  font-size: 20rpx;
+  color: $color-crimson;
+  letter-spacing: 3rpx;
+}
+
+.intro-title {
+  font-family: $font-serif;
+  font-size: 38rpx;
+  font-weight: 400;
+  color: $color-ink-primary;
+  line-height: 1.5;
+  letter-spacing: 2rpx;
+}
+
+.theme-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.theme-card {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+
+  &:active {
+    transform: scale(0.99);
+    background-color: $color-subtle;
+  }
+
+  &.is-upcoming {
+    opacity: 0.68;
+  }
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.swatch-pair {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.swatch-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+}
+
+.season-tag {
+  flex: 1;
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  letter-spacing: 1rpx;
+}
+
+.status-tag {
+  font-size: 20rpx;
+  color: $color-ink-muted;
+
+  &.is-live {
+    color: $color-crimson;
+    font-weight: 500;
+  }
+}
+
+.t-title {
+  font-family: $font-serif;
+  font-size: 36rpx;
+  font-weight: 400;
+  color: $color-ink-primary;
+  letter-spacing: 3rpx;
+}
+
+.t-story {
+  font-size: $text-t4;
+  color: $color-ink-secondary;
+  line-height: 1.7;
+}
+
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14rpx;
+  margin-top: 4rpx;
+  border-top: 1px solid $color-divider;
+}
+
+.t-tpl {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+}
+
+.t-go {
+  font-size: $text-t4;
+  color: $color-crimson;
+  font-weight: 500;
+}

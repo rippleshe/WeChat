@@ -1,181 +1,257 @@
 @use "../../styles/tokens" as *;
 
 .home-page {
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
   background-color: $color-paper;
-  display: flex;
-  flex-direction: column;
 }
 
-.top-actions {
+.nav-brand {
   display: flex;
   align-items: center;
-  gap: 14rpx;
+  gap: 20rpx;
 }
 
-.top-pill {
-  padding: 10rpx 26rpx;
-  border-radius: $radius-pill;
-  background-color: rgba(255, 253, 248, 0.9);
-  backdrop-filter: blur(14px);
-  border: 1rpx solid rgba(188, 158, 118, 0.42);
+.brand-mark {
+  font-family: $font-serif;
+  font-size: $text-t3;
   color: $color-ink-primary;
+  letter-spacing: 3rpx;
+}
+
+.nav-sep {
   font-size: $text-t5;
-  font-weight: 500;
-  letter-spacing: 1rpx;
-  box-shadow: 0 4rpx 14rpx rgba(51, 37, 32, 0.08);
-  transition: transform 0.16s ease;
-
-  &:active {
-    transform: scale(0.96);
-  }
+  color: $color-border;
 }
 
-.hero-stage-wrap {
-  position: relative;
-  width: 100%;
-  flex: 1;
-  min-height: 0;
+.nav-link {
+  font-size: $text-t4;
+  color: $color-ink-secondary;
+  padding: 6rpx 4rpx;
 }
 
-.hero-overlay-head {
-  position: absolute;
-  left: 0;
-  right: 0;
-  z-index: 20;
+.editorial-body {
+  padding: 12rpx 40rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.masthead {
   display: flex;
   flex-direction: column;
   align-items: center;
-  pointer-events: none;
+  text-align: center;
+  gap: 10rpx;
+  padding-top: 8rpx;
 }
 
-.countdown-pill {
-  padding: 8rpx 28rpx;
-  border-radius: $radius-pill;
-  background-color: rgba(255, 253, 248, 0.9);
-  backdrop-filter: blur(14px);
-  border: 1rpx solid rgba(188, 158, 118, 0.45);
-  box-shadow: 0 6rpx 18rpx rgba(51, 37, 32, 0.08);
+.masthead-eyebrow {
+  font-size: 20rpx;
+  color: $color-ink-muted;
+  letter-spacing: 3.5rpx;
 }
 
-.countdown-text {
-  font-size: $text-t5;
+.masthead-title {
+  font-family: $font-serif;
+  font-size: $text-t1;
+  font-weight: 400;
   color: $color-ink-primary;
-  font-weight: 500;
+  letter-spacing: 10rpx;
+  padding-left: 10rpx;
+}
+
+.masthead-date {
+  font-size: $text-t5;
+  color: $color-crimson;
   letter-spacing: 1.5rpx;
 }
 
-.stage-float-bar {
-  position: absolute;
-  left: 32rpx;
-  right: 32rpx;
-  bottom: 48rpx;
-  z-index: 22;
+.pocket-tabs {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16rpx;
-}
-
-.demo-tip-card {
-  padding: 12rpx 28rpx;
-  border-radius: $radius-pill;
-  background-color: rgba(255, 253, 248, 0.95);
-  backdrop-filter: blur(14px);
-  border: 1rpx solid rgba(188, 158, 118, 0.42);
-  box-shadow: 0 8rpx 22rpx rgba(51, 37, 32, 0.1);
-  animation: tipPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.demo-tip-text {
-  font-size: $text-t5;
-  color: $color-ink-primary;
-  font-weight: 500;
-  letter-spacing: 0.5rpx;
-}
-
-.float-pill-row {
-  display: flex;
-  align-items: center;
   justify-content: center;
   gap: 18rpx;
 }
 
-.float-pill {
+.pocket-tab {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 10rpx;
-  height: 68rpx;
-  padding: 0 28rpx;
-  border-radius: $radius-pill;
-  background-color: rgba(255, 253, 248, 0.92);
-  backdrop-filter: blur(14px);
-  border: 1rpx solid rgba(188, 158, 118, 0.45);
-  box-shadow: 0 8rpx 22rpx rgba(51, 37, 32, 0.1);
-  transition: transform 0.16s ease, background-color 0.16s ease;
+  padding: 12rpx 24rpx;
+  border-radius: $radius-xs;
+  background-color: $color-paper;
+  border: 1px solid $color-border;
+  transition: background-color 0.14s ease;
+
+  &.is-active {
+    background-color: $color-gold-wash;
+    border-color: #CBB89D;
+  }
 
   &:active {
-    transform: scale(0.96);
-    background-color: #FFF7E9;
+    background-color: $color-subtle;
   }
 }
 
-.pill-dot {
-  width: 10rpx;
-  height: 10rpx;
-  border-radius: 50%;
-  background-color: $color-crimson;
-}
-
-.fortune-icon {
-  width: 34rpx;
-  height: 34rpx;
-}
-
-.pill-label {
-  font-size: $text-t5;
-  color: $color-ink-primary;
+.pt-num {
+  font-size: 20rpx;
+  color: $color-crimson;
   font-weight: 500;
   letter-spacing: 1rpx;
 }
 
-.pill-sub {
-  font-size: 22rpx;
-  color: $color-ink-muted;
-  padding-left: 4rpx;
-  border-left: 1rpx solid rgba(188, 158, 118, 0.45);
+.pt-txt {
+  font-size: $text-t5;
+  color: $color-ink-primary;
+  letter-spacing: 1rpx;
 }
 
-.home-dock {
+.artwork-mat {
+  padding: 16rpx;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+}
+
+.artwork-window {
   position: relative;
-  z-index: 25;
-  margin-top: -28rpx;
-  background-color: $color-paper;
-  border-top-left-radius: 36rpx;
-  border-top-right-radius: 36rpx;
-  border-top: 1rpx solid rgba(208, 184, 148, 0.55);
-  box-shadow: 0 -10rpx 28rpx rgba(51, 37, 32, 0.08);
-  padding: 28rpx 40rpx 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14rpx;
+  width: 100%;
+  height: 760rpx;
+  border-radius: $radius-xs;
+  overflow: hidden;
 }
 
-.main-cta {
+.artwork-whisper {
+  position: absolute;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 24rpx;
+  z-index: 25;
+  padding: 14rpx 24rpx;
+  border-radius: $radius-xs;
+  background-color: rgba(252, 250, 242, 0.94);
+  border: 1px solid $color-border;
+  text-align: center;
+}
+
+.whisper-txt {
+  font-size: $text-t5;
+  color: $color-ink-primary;
+}
+
+.hero-cta {
   width: 100%;
 }
 
-.recreate-link {
-  font-size: $text-t5;
-  color: $color-ink-muted;
-  font-weight: 400;
-  padding: 6rpx 16rpx 8rpx;
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-@keyframes tipPop {
-  from { opacity: 0; transform: translateY(10rpx) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+.sec-label {
+  font-size: $text-t4;
+  color: $color-ink-secondary;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+}
+
+.sec-more {
+  font-size: $text-t5;
+  color: $color-crimson;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.tpl-pocket {
+  padding: 24rpx 22rpx;
+  border-radius: $radius-sm;
+  border: 1px solid rgba(208, 194, 170, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  transition: transform 0.14s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.tpl-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tpl-code {
+  font-size: $text-t4;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+.tpl-icon {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.tpl-name {
+  font-family: $font-serif;
+  font-size: $text-t2;
+  font-weight: 400;
+  color: $color-ink-primary;
+  letter-spacing: 2rpx;
+  margin-top: 4rpx;
+}
+
+.tpl-desc {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  line-height: 1.55;
+}
+
+.recent-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.recent-list {
+  border-top: 1px solid $color-border;
+}
+
+.recent-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 22rpx 4rpx;
+  border-bottom: 1px dashed $color-border;
+}
+
+.recent-tag {
+  font-size: 20rpx;
+  color: $color-crimson;
+  background-color: $color-gold-wash;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  flex-shrink: 0;
+}
+
+.recent-title {
+  flex: 1;
+  font-family: $font-serif;
+  font-size: $text-t3;
+  color: $color-ink-primary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-count {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  flex-shrink: 0;
 }

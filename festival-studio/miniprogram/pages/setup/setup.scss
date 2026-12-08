@@ -2,64 +2,118 @@
 
 .setup-page {
   min-height: 100vh;
-  background: linear-gradient(180deg, $color-sky-top 0%, $color-sky-mid 42%, $color-paper 42%);
-  display: flex;
-  flex-direction: column;
+  background-color: $color-paper;
 }
 
-.preview-zone {
-  padding: 16rpx 0 28rpx;
+.setup-body {
+  padding: 16rpx 40rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+
+.tpl-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10rpx;
+}
+
+.tpl-tab {
+  padding: 14rpx 6rpx;
+  border-radius: $radius-xs;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14rpx;
+  gap: 4rpx;
+
+  &.is-active {
+    background-color: $color-gold-wash;
+    border-color: $color-crimson;
+  }
 }
 
-.preview-frame {
-  width: 340rpx;
-  height: 416rpx;
-  border-radius: $radius-xl;
-  overflow: hidden;
-  border: 3rpx solid rgba(245, 194, 91, 0.7);
-  box-shadow: 0 18rpx 40rpx rgba(18, 5, 8, 0.44);
+.tb-code {
+  font-size: 18rpx;
+  color: $color-crimson;
+  font-weight: 500;
 }
 
-.preview-caption {
+.tb-name {
   font-size: $text-t5;
-  color: $color-gold-soft;
+  color: $color-ink-primary;
 }
 
-.setup-drawer {
-  flex: 1;
-  background-color: $color-paper;
-  border-top-left-radius: $radius-sheet;
-  border-top-right-radius: $radius-sheet;
-  padding: 28rpx 36rpx 0;
+.preview-mat {
+  padding: 16rpx;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  display: flex;
+  justify-content: center;
+}
+
+.preview-stage {
+  width: 320rpx;
+  height: 440rpx;
+  border-radius: $radius-xs;
+  overflow: hidden;
+}
+
+.preview-paper-box {
+  width: 100%;
+  padding: 20rpx;
+  border-radius: $radius-xs;
+}
+
+.ppb-inner {
+  border: 1px solid rgba(218, 164, 90, 0.55);
+  padding: 44rpx 28rpx;
   display: flex;
   flex-direction: column;
-  gap: 24rpx;
+  align-items: center;
+  text-align: center;
+  gap: 12rpx;
+}
+
+.ppb-plaque {
+  font-size: $text-t5;
+  letter-spacing: 3rpx;
+  opacity: 0.78;
+}
+
+.ppb-title {
+  font-family: $font-serif;
+  font-size: 36rpx;
+  font-weight: 400;
+  letter-spacing: 4rpx;
+}
+
+.ppb-sub {
+  font-size: 20rpx;
+  opacity: 0.7;
 }
 
 .mode-switch {
   display: flex;
-  gap: 10rpx;
-  padding: 8rpx;
-  border-radius: $radius-md;
-  background-color: $color-subtle;
+  gap: 12rpx;
 }
 
 .mode-pill {
   flex: 1;
   text-align: center;
-  padding: 14rpx 10rpx;
-  border-radius: 14rpx;
-  font-size: $text-t5;
+  padding: 16rpx 10rpx;
+  border-radius: $radius-xs;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  font-size: $text-t4;
   color: $color-ink-secondary;
 
   &.is-active {
-    background-color: $color-surface;
-    color: $color-crimson;
-    font-weight: 600;
+    background-color: $color-ink-primary;
+    border-color: $color-ink-primary;
+    color: $color-paper;
   }
 }
 
@@ -70,7 +124,7 @@
 }
 
 .field-label {
-  font-size: $text-t5;
+  font-size: $text-t4;
   color: $color-ink-secondary;
   font-weight: 500;
 }
@@ -78,72 +132,82 @@
 .name-input {
   height: 84rpx;
   padding: 0 24rpx;
-  border-radius: $radius-md;
+  border-radius: $radius-xs;
   background-color: $color-surface;
-  border: 2rpx solid $color-border;
+  border: 1px solid $color-border;
   font-family: $font-serif;
   font-size: $text-t3;
   color: $color-ink-primary;
 }
 
-.skin-grid {
+.variant-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14rpx;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
 }
 
-.skin-card {
+.variant-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8rpx;
+  gap: 10rpx;
+  padding: 12rpx;
+  border-radius: $radius-sm;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+
+  &.is-active {
+    border-color: $color-crimson;
+    background-color: $color-gold-wash;
+  }
 }
 
-.skin-thumb {
+.var-thumb {
   width: 100%;
-  height: 164rpx;
-  border-radius: $radius-md;
-  border: 3rpx solid $color-border;
+  height: 180rpx;
+  border-radius: $radius-xs;
 }
 
-.skin-card.is-active .skin-thumb {
-  border-color: $color-crimson;
-  box-shadow: 0 6rpx 16rpx rgba(200, 54, 43, 0.25);
+.var-swatch {
+  width: 100%;
+  height: 112rpx;
+  border-radius: $radius-xs;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 12rpx;
 }
 
-.skin-name {
+.var-accent {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+}
+
+.var-name {
   font-size: $text-t5;
-  color: $color-ink-secondary;
-}
-
-.skin-card.is-active .skin-name {
-  color: $color-crimson;
-  font-weight: 600;
+  color: $color-ink-primary;
 }
 
 .plaque-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12rpx;
 }
 
 .plaque-chip {
   text-align: center;
-  padding: 14rpx 6rpx;
-  border-radius: $radius-sm;
+  padding: 14rpx 8rpx;
+  border-radius: $radius-xs;
   background-color: $color-surface;
-  border: 1.5rpx solid $color-border;
-  font-family: $font-sans;
+  border: 1px solid $color-border;
   font-size: $text-t5;
-  font-weight: 500;
   color: $color-ink-primary;
-  letter-spacing: 1rpx;
 
   &.is-active {
     background-color: $color-crimson;
     border-color: $color-crimson;
-    color: #FFFDF8;
-    font-weight: 500;
+    color: $color-paper;
   }
 }
 
@@ -151,59 +215,43 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 22rpx 24rpx;
-  border-radius: $radius-md;
+  padding: 24rpx;
+  border-radius: $radius-xs;
   background-color: $color-surface;
-  border: 2rpx solid $color-border;
+  border: 1px solid $color-border;
 }
 
 .time-label {
   font-size: $text-t4;
-  font-weight: 500;
   color: $color-ink-primary;
 }
 
 .time-value {
   font-size: $text-t5;
   color: $color-crimson;
-  font-weight: 500;
 }
 
 .seed-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20rpx;
-  padding: 8rpx 4rpx;
-}
-
-.seed-left {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4rpx;
+  padding: 12rpx 4rpx;
 }
 
 .seed-title {
   font-size: $text-t4;
   color: $color-ink-primary;
-  font-weight: 500;
-}
-
-.seed-sub {
-  font-size: $text-t5;
-  color: $color-ink-muted;
-  line-height: 1.45;
 }
 
 .action-bar {
   display: flex;
-  gap: 18rpx;
+  gap: 16rpx;
   padding-top: 8rpx;
 }
 
 .rand-btn {
-  width: 210rpx;
+  width: 188rpx;
+  flex-shrink: 0;
 }
 
 .confirm-btn {

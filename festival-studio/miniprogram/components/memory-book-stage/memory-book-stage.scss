@@ -1,0 +1,196 @@
+@use "../../styles/tokens" as *;
+
+.book-scroll {
+  width: 100%;
+  height: 100%;
+  background-color: $color-paper;
+}
+
+.book-wrap {
+  padding: 0 36rpx 64rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.book-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.book-vol {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  letter-spacing: 2rpx;
+}
+
+.book-total {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+}
+
+.book-hero {
+  display: flex;
+  gap: 28rpx;
+  padding: 8rpx 0;
+}
+
+.hero-left {
+  width: 184rpx;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  border-right: 1px solid $color-border;
+  padding-right: 20rpx;
+}
+
+.meta-k {
+  font-size: 18rpx;
+  color: $color-ink-muted;
+  letter-spacing: 2rpx;
+  margin-top: 8rpx;
+}
+
+.meta-v {
+  font-size: $text-t5;
+  color: $color-ink-primary;
+
+  &.is-red {
+    color: $color-crimson;
+    font-weight: 500;
+  }
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.book-title {
+  font-family: $font-serif;
+  font-size: 38rpx;
+  font-weight: 400;
+  color: $color-ink-primary;
+  letter-spacing: 2rpx;
+  line-height: 1.35;
+}
+
+.book-sub {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+}
+
+.book-empty {
+  padding: 64rpx 28rpx;
+  background-color: $color-surface;
+  border: 1px dashed $color-border;
+  border-radius: $radius-md;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.empty-h {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  color: $color-ink-primary;
+}
+
+.empty-p {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+}
+
+.specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.specimen-card {
+  border-radius: $radius-sm;
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  transition: transform 0.14s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &.tone-0 {
+    background-color: #F3EBDC; // 暖楮纸
+  }
+
+  &.tone-1 {
+    background-color: #E7EEEA; // 淡苍绿纸
+  }
+
+  &.tone-2 {
+    background-color: #F4E7E4; // 淡朱砂纸
+  }
+}
+
+.spec-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spec-no {
+  font-size: $text-t5;
+  color: $color-ink-muted;
+  letter-spacing: 1rpx;
+}
+
+.spec-tag {
+  font-size: 20rpx;
+  color: $color-crimson;
+
+  &.is-open {
+    color: $color-pine;
+  }
+}
+
+.spec-visual {
+  height: 156rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spec-img {
+  width: 96rpx;
+  height: 148rpx;
+}
+
+.spec-foot {
+  border-top: 1px solid rgba(55, 60, 56, 0.1);
+  padding-top: 12rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.spec-author {
+  font-family: $font-serif;
+  font-size: $text-t3;
+  color: $color-ink-primary;
+}
+
+.spec-excerpt {
+  font-size: $text-t5;
+  color: $color-ink-secondary;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

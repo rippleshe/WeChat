@@ -40,42 +40,25 @@ export const BLESSING_PROMPTS: string[] = [
   '山海虽远，祝你永远自由热烈',
 ];
 
+/** 严守 3x 清晰度红线：当前仅上架 2 套真 HD 独立原画（>=941px），待补充另两套 9:16 真原画后再上架 */
 export const COURTYARD_SKINS: CourtyardSkin[] = [
   {
     id: 'scene_plum_courtyard',
     label: '朱檐雪梅院',
-    subtitle: '红梅覆雪，故宫朱檐月门暖光',
+    subtitle: '红梅覆雪 · 月洞门暖光',
     image: '/assets/scenes/scene_plum_courtyard.jpg',
-    accentHex: '#C8362B',
-    skyTopHex: '#240D12',
-    warmOverlayRgb: '245, 194, 91',
+    accentHex: '#AB372F',
+    skyTopHex: '#1F2C33',
+    warmOverlayRgb: '218, 164, 90',
   },
   {
     id: 'scene_warm_corridor',
     label: '宫墙暖灯廊',
-    subtitle: '朱墙琥珀灯影，雪夜长廊长安',
+    subtitle: '朱墙雪廊 · 岁岁长安',
     image: '/assets/scenes/scene_warm_corridor.jpg',
-    accentHex: '#D64830',
-    skyTopHex: '#2D110F',
-    warmOverlayRgb: '253, 212, 134',
-  },
-  {
-    id: 'scene_moon_river',
-    label: '月夜放河灯',
-    subtitle: '荷灯映月桥，上元烟火流光',
-    image: '/assets/scenes/scene_moon_river.jpg',
-    accentHex: '#B83D52',
-    skyTopHex: '#1A1328',
-    warmOverlayRgb: '245, 180, 108',
-  },
-  {
-    id: 'scene_reunion_eaves',
-    label: '青瓦团圆窗',
-    subtitle: '雪松暖窗影，守岁灯火可亲',
-    image: '/assets/scenes/scene_reunion_eaves.jpg',
-    accentHex: '#C8362B',
-    skyTopHex: '#13221E',
-    warmOverlayRgb: '246, 200, 110',
+    accentHex: '#AB3B3A',
+    skyTopHex: '#242933',
+    warmOverlayRgb: '218, 164, 90',
   },
 ];
 

@@ -1,109 +1,146 @@
 <view class="space-page">
-  <nav-bar theme="night" fixed="{{true}}" placeholder="{{false}}">
+  <nav-bar theme="{{templateType === 'ornament_stage' ? 'night' : 'paper'}}" showBack="{{true}}" fixed="{{true}}" placeholder="{{false}}">
     <view slot="left" class="top-pills">
-      <button class="pill-btn" bindtap="onGoKeepsakes">小收藏</button>
-      <button wx:if="{{viewerRole === 'owner'}}" class="pill-btn" bindtap="onGoSettings">设置</button>
+      <view class="pill-btn" bindtap="onGoKeepsakes">我的</view>
+      <view wx:if="{{viewerRole === 'owner'}}" class="pill-btn" bindtap="onGoSettings">设置</view>
     </view>
   </nav-bar>
 
-  <!-- 链接被撤销或小院不存在的友好空态 -->
+  <!-- 链接被撤销或作品不存在的友好空态 -->
   <view wx:if="{{inviteRevoked || !scene}}" class="empty-guard">
-    <text class="empty-title">{{inviteRevoked ? '这方小院已轻轻掩上门' : '这方小院尚未布置'}}</text>
+    <text class="empty-title">{{inviteRevoked ? '这份作品已轻轻掩上门' : '还没有布置作品'}}</text>
     <text class="empty-sub">
-      {{inviteRevoked ? '院主已重置分享链接，不妨去布置一扇属于自己的月洞门吧。' : '挑一套喜欢的纸艺庭院与门楣横批，邀好友来点亮灯火。'}}
+      {{inviteRevoked ? '主人已重置分享链接，不妨去布置一份属于自己的岁时作品吧。' : '挑一种心意容器，邀在乎的人共同留下一份温度。'}}
     </text>
-    <button class="btn-festive-primary empty-btn" bindtap="onGoSetup">布置我的新春灯院</button>
+    <button class="btn-festive-primary empty-btn" bindtap="onGoSetup">布置新作品</button>
   </view>
 
-  <!-- 共享灯院主舞台 -->
+  <!-- 四大模板动态互动舞台 -->
   <block wx:else>
     <view class="stage-wrap">
-      <!-- 无限多进院落原生左右滑动舞台（自动按需渲染邻近 3 进，百人挂灯依然 60fps） -->
-      <swiper
-        class="stage-swiper"
-        current="{{currentPage}}"
-        duration="{{320}}"
-        easing-function="easeOutCubic"
-        bindchange="onSwiperChange"
-      >
-        <swiper-item wx:for="{{pageIndices}}" wx:key="*this" class="stage-swiper-item">
-          <courtyard-stage
-            wx:if="{{item >= currentPage - 1 && item <= currentPage + 1}}"
-            skinImage="{{skinImage}}"
-            plaque="{{scene.plaque}}"
-            warmOpacity="{{atmosphere.warmOpacity}}"
-            contributions="{{contributions}}"
-            pageIndex="{{item}}"
-            showEmptyHooks="{{true}}"
-            showSenderTag="{{true}}"
-            selectedId="{{activeRevealId}}"
-            justLitSlot="{{item === currentPage ? justLitSlot : -1}}"
-            enableFireworks="{{prefs.enableFireworks}}"
-            reduceMotion="{{prefs.reduceMotion}}"
-            bind:selectlantern="onSelectLantern"
-            bind:selectempty="onSelectEmptySlot"
-          />
-        </swiper-item>
-      </swiper>
+      <!-- 01 · 节日装饰舞台（无限多进滑动月洞门） -->
+      <block wx:if="{{templateType === 'ornament_stage'}}">
+        <swiper
+          class="stage-swiper"
+          current="{{currentPage}}"
+          duration="{{320}}"
+          easing-function="easeOutCubic"
+          bindchange="onSwiperChange"
+        >
+          <swiper-item wx:for="{{pageIndices}}" wx:key="*this" class="stage-swiper-item">
+            <courtyard-stage
+              wx:if="{{item >= currentPage - 1 && item <= currentPage + 1}}"
+              skinImage="{{skinImage}}"
+              plaque="{{scene.plaque}}"
+              warmOpacity="{{atmosphere.warmOpacity}}"
+              contributions="{{contributions}}"
+              pageIndex="{{item}}"
+              showEmptyHooks="{{true}}"
+              showSenderTag="{{true}}"
+              selectedId="{{activeRevealId}}"
+              justLitSlot="{{item === currentPage ? justLitSlot : -1}}"
+              enableFireworks="{{prefs.enableFireworks}}"
+              reduceMotion="{{prefs.reduceMotion}}"
+              bind:selectlantern="onSelectLantern"
+              bind:selectempty="onSelectEmptySlot"
+            />
+          </swiper-item>
+        </swiper>
 
-      <!-- 多进院落左右轻触箭头提示（仅 >1 进时轻盈浮现，随时可滑可点） -->
-      <button
-        wx:if="{{totalPages > 1 && currentPage > 0}}"
-        class="swipe-arrow is-left"
-        bindtap="onPrevPage"
-      >‹</button>
-      <button
-        wx:if="{{totalPages > 1 && currentPage < totalPages - 1}}"
-        class="swipe-arrow is-right"
-        bindtap="onNextPage"
-      >›</button>
+        <view wx:if="{{totalPages > 1 && currentPage > 0}}" class="swipe-arrow is-left" bindtap="onPrevPage">‹</view>
+        <view wx:if="{{totalPages > 1 && currentPage < totalPages - 1}}" class="swipe-arrow is-right" bindtap="onNextPage">›</view>
 
-      <!-- 顶部单行极简院名与灯数胶囊（不遮挡月洞门与云纹） -->
-      <view class="space-header" style="top: {{headTopPx}}px;">
-        <view class="title-line">
-          <text class="space-title">{{scene.title}}</text>
-          <text wx:if="{{scene.mode === 'group'}}" class="group-tag">共创</text>
-          <text class="count-dot">· {{atmosphere.count}} 盏</text>
-          <text wx:if="{{totalPages > 1}}" class="page-tag">{{currentPage + 1}}/{{totalPages}}进</text>
-        </view>
-      </view>
-    </view>
-
-    <!-- 底部宣纸操作坞：极致纯净，只在多幕时显示翻幕条 -->
-    <view class="space-dock safe-bottom">
-      <view wx:if="{{totalPages > 1}}" class="pager-strip">
-        <button class="pager-btn" bindtap="onPrevPage">‹</button>
-        <text class="pager-label">第 {{currentPage + 1}} / {{totalPages}} 进</text>
-        <button class="pager-btn" bindtap="onNextPage">›</button>
-      </view>
-
-      <!-- 院主视角操作坞 -->
-      <block wx:if="{{viewerRole === 'owner'}}">
-        <view class="dock-row">
-          <button class="btn-paper-outline icon-dock-btn" bindtap="onOpenFortune">
-            <image class="dock-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
-            <text class="dock-label">求签</text>
-          </button>
-
-          <button class="btn-festive-primary dock-main" open-type="share">邀请好友来点灯</button>
-
-          <button class="btn-paper-outline icon-dock-btn" bindtap="onOpenPoster">
-            <image class="dock-icon" src="/assets/icons/poster.png" mode="aspectFit" />
-            <text class="dock-label">海报</text>
-          </button>
-        </view>
-
-        <view class="owner-foot">
-          <button class="subtle-link" bindtap="onOpenComposer">自己也挂一盏</button>
+        <view class="space-header" style="top: {{headTopPx}}px;">
+          <view class="title-line">
+            <text class="space-title">{{scene.title}}</text>
+            <text class="count-dot">· {{atmosphere.count}} 盏</text>
+            <text wx:if="{{totalPages > 1}}" class="page-tag">{{currentPage + 1}}/{{totalPages}}进</text>
+          </view>
         </view>
       </block>
 
-      <!-- 好友视角极简操作坞：一进门零干扰，聚焦点灯高光 -->
+      <!-- 02 · 时光胶囊舞台 -->
+      <capsule-stage
+        wx:elif="{{templateType === 'time_capsule'}}"
+        title="{{scene.title}}"
+        plaque="{{scene.plaque}}"
+        surfaceHex="{{variant.surfaceHex}}"
+        accentHex="{{variant.accentHex}}"
+        inkHex="{{variant.inkHex}}"
+        unlockDateLabel="{{unlockDateLabel}}"
+        isUnlocked="{{isUnlocked}}"
+        contributions="{{contributions}}"
+        topOffsetPx="{{headTopPx + 12}}"
+        bind:selectitem="onSelectLantern"
+        bind:requestadd="onOpenComposer"
+      />
+
+      <!-- 03 · 祝福信笺舞台 -->
+      <letter-card-stage
+        wx:elif="{{templateType === 'greeting_card'}}"
+        title="{{scene.title}}"
+        plaque="{{scene.plaque}}"
+        surfaceHex="{{variant.surfaceHex}}"
+        accentHex="{{variant.accentHex}}"
+        inkHex="{{variant.inkHex}}"
+        unlockDateLabel="{{unlockDateLabel}}"
+        isUnlocked="{{isUnlocked}}"
+        contributions="{{contributions}}"
+        topOffsetPx="{{headTopPx + 12}}"
+        bind:selectitem="onSelectLantern"
+        bind:requestadd="onOpenComposer"
+      />
+
+      <!-- 04 · 共同纪念册舞台 -->
+      <memory-book-stage
+        wx:else
+        title="{{scene.title}}"
+        plaque="{{scene.plaque}}"
+        surfaceHex="{{variant.surfaceHex}}"
+        accentHex="{{variant.accentHex}}"
+        inkHex="{{variant.inkHex}}"
+        unlockDateLabel="{{unlockDateLabel}}"
+        isUnlocked="{{isUnlocked}}"
+        contributions="{{contributions}}"
+        topOffsetPx="{{headTopPx + 12}}"
+        bind:selectitem="onSelectLantern"
+        bind:requestadd="onOpenComposer"
+      />
+    </view>
+
+    <!-- 底部 1px 宣纸操作坞（院主/访客双视角严格分离） -->
+    <view class="space-dock safe-bottom">
+      <block wx:if="{{viewerRole === 'owner'}}">
+        <view class="dock-row">
+          <view class="btn-paper-outline icon-dock-btn" bindtap="onOpenFortune">
+            <image class="dock-icon" src="/assets/icons/fortune.png" mode="aspectFit" />
+            <text class="dock-label">求签</text>
+          </view>
+
+          <button
+            class="{{templateType === 'time_capsule' || templateType === 'co_memory_book' ? 'btn-pine-primary' : 'btn-festive-primary'}} dock-main"
+            open-type="share"
+          >{{ownerShareCta}}</button>
+
+          <view class="btn-paper-outline icon-dock-btn" bindtap="onOpenPoster">
+            <image class="dock-icon" src="/assets/icons/poster.png" mode="aspectFit" />
+            <text class="dock-label">海报</text>
+          </view>
+        </view>
+
+        <view class="owner-foot">
+          <text class="subtle-link" bindtap="onOpenComposer">{{ownerSelfCta}}</text>
+        </view>
+      </block>
+
       <block wx:else>
-        <button class="btn-festive-primary visitor-cta" bindtap="onOpenComposer">为 TA 点亮一盏花灯</button>
+        <button
+          class="{{templateType === 'time_capsule' || templateType === 'co_memory_book' ? 'btn-pine-primary' : 'btn-festive-primary'}} visitor-cta"
+          bindtap="onOpenComposer"
+        >{{visitorCta}}</button>
         <view wx:if="{{visitorJustLit}}" class="visitor-return-card">
-          <text class="return-text">心意已挂上枝头</text>
-          <button class="return-btn" bindtap="onGoSetup">布置我的小院</button>
+          <text class="return-text">心意已温柔封存</text>
+          <text class="return-btn" bindtap="onGoSetup">布置我的作品 ›</text>
         </view>
       </block>
     </view>
@@ -111,7 +148,10 @@
 
   <lantern-picker-sheet
     visible="{{showComposer}}"
-    ownerTitle="{{scene ? scene.title : '小院'}}"
+    ownerTitle="{{scene ? scene.title : '作品'}}"
+    actionTitle="{{composerActionTitle}}"
+    submitText="{{composerSubmitText}}"
+    customPrompts="{{themePrompts}}"
     allowAnonymous="{{scene ? scene.allowAnonymous : true}}"
     customDrawingPath="{{pendingDrawingPath}}"
     bind:close="onCloseComposer"

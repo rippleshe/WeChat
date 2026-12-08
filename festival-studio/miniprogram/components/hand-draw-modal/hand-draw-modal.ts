@@ -224,8 +224,8 @@ Component({
       wx.canvasToTempFilePath({
         canvas,
         fileType: 'png',
-        destWidth: 320,
-        destHeight: 260,
+        destWidth: 640,
+        destHeight: 520,
         success: (res) => {
           this.triggerEvent('complete', { tempFilePath: res.tempFilePath });
         },
