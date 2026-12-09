@@ -25,13 +25,18 @@
   text-align: center;
   padding: 18rpx 8rpx;
   border-radius: $radius-pill;
+  font-family: $font-serif;
   font-size: 28rpx;
+  font-variant-numeric: tabular-nums;
   color: $color-ink-secondary;
+  transition: background-color 0.16s ease, color 0.16s ease;
 
   &.is-active {
     background-color: $color-surface;
+    border: 1.5rpx solid rgba(216, 166, 87, 0.42);
     color: $color-crimson;
     font-weight: 600;
+    box-shadow: 0 4rpx 12rpx rgba(51, 37, 32, 0.08);
   }
 }
 
@@ -43,8 +48,8 @@
 
 .empty-card {
   background-color: $color-surface;
-  border: 2rpx solid $color-border;
-  border-radius: $radius-xl;
+  border: 1.5rpx solid $color-border;
+  border-radius: 32rpx;
   padding: 48rpx 36rpx;
   display: flex;
   flex-direction: column;
@@ -78,8 +83,8 @@
 
 .letter-item {
   background-color: $color-surface;
-  border: 2rpx solid $color-border;
-  border-radius: $radius-xl;
+  border: 1.5rpx solid $color-border;
+  border-radius: 28rpx;
   padding: 26rpx;
   display: flex;
   flex-direction: column;
@@ -96,7 +101,7 @@
 .mini-lantern-box {
   width: 84rpx;
   height: 108rpx;
-  border-radius: $radius-md;
+  border-radius: 18rpx;
   background: linear-gradient(180deg, #FDF4E2 0%, #F7E5C4 100%);
   border: 1rpx solid rgba(208, 174, 122, 0.45);
   display: flex;
@@ -249,8 +254,8 @@
 
 .fest-card {
   background-color: $color-surface;
-  border: 2rpx solid $color-border;
-  border-radius: $radius-xl;
+  border: 1.5rpx solid $color-border;
+  border-radius: 28rpx;
   padding: 26rpx 22rpx;
   display: flex;
   flex-direction: column;
@@ -340,8 +345,8 @@
 
 .archive-card {
   background-color: $color-surface;
-  border: 2rpx solid $color-border;
-  border-radius: $radius-xl;
+  border: 1.5rpx solid $color-border;
+  border-radius: 28rpx;
   padding: 26rpx;
   display: flex;
   align-items: center;

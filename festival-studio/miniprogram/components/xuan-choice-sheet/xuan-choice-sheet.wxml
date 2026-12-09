@@ -1,0 +1,77 @@
+<view wx:if="{{visible}}" class="xuan-mask" bindtap="onClose">
+  <view class="xuan-sheet safe-bottom" catchtap="noop">
+    <view class="xuan-handle"></view>
+
+    <view class="xuan-header">
+      <text class="xuan-title">{{title}}</text>
+      <button class="xuan-close" bindtap="onClose">{{cancelText}}</button>
+    </view>
+
+    <!-- 模式一：宣纸选项列表（替代白绿原生 picker） -->
+    <scroll-view wx:if="{{mode === 'select'}}" class="xuan-list-scroll" scroll-y>
+      <view class="xuan-option-list">
+        <view
+          wx:for="{{options}}"
+          wx:key="value"
+          class="xuan-option-card {{(pendingValue || selectedValue) === item.value ? 'is-selected' : ''}}"
+          data-index="{{index}}"
+          bindtap="onTapOption"
+        >
+          <image wx:if="{{item.thumb}}" class="xuan-option-thumb" src="{{item.thumb}}" mode="aspectFill" />
+          <view class="xuan-option-copy">
+            <text class="xuan-option-label">{{item.label}}</text>
+            <text wx:if="{{item.subtitle}}" class="xuan-option-sub">{{item.subtitle}}</text>
+          </view>
+          <view wx:if="{{(pendingValue || selectedValue) === item.value}}" class="xuan-check-seal">选</view>
+          <text wx:elif="{{item.badge}}" class="xuan-option-badge">{{item.badge}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 模式二：宣纸题名输入层 -->
+    <block wx:elif="{{mode === 'input'}}">
+      <view class="xuan-input-box">
+        <input
+          class="xuan-input"
+          value="{{draftInput}}"
+          maxlength="{{maxLength}}"
+          placeholder="{{placeholder}}"
+          placeholder-class="xuan-placeholder"
+          focus="{{visible}}"
+          confirm-type="done"
+          bindinput="onInput"
+          bindconfirm="onConfirmAction"
+        />
+        <button wx:if="{{draftInput}}" class="xuan-clear" bindtap="onClearInput">清空</button>
+      </view>
+
+      <view wx:if="{{presets.length > 0}}" class="xuan-presets">
+        <view
+          wx:for="{{presets}}"
+          wx:key="*this"
+          class="xuan-preset-chip {{draftInput === item ? 'is-active' : ''}}"
+          data-val="{{item}}"
+          bindtap="onPickPreset"
+        >{{item}}</view>
+      </view>
+
+      <view class="xuan-actions">
+        <button class="btn-festive-primary xuan-confirm-btn" bindtap="onConfirmAction">{{confirmText}}</button>
+      </view>
+    </block>
+
+    <!-- 模式三：宣纸雅致二次确认 -->
+    <block wx:else>
+      <view class="xuan-confirm-box">
+        <text class="xuan-confirm-msg">{{message}}</text>
+      </view>
+      <view class="xuan-actions is-row">
+        <button class="btn-paper-outline xuan-cancel-pill" bindtap="onClose">{{cancelText}}</button>
+        <button
+          class="btn-festive-primary xuan-confirm-flex {{danger ? 'is-danger-btn' : ''}}"
+          bindtap="onConfirmAction"
+        >{{confirmText}}</button>
+      </view>
+    </block>
+  </view>
+</view>

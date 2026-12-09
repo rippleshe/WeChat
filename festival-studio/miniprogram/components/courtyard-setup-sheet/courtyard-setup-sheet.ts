@@ -15,7 +15,18 @@ const SHORT_UNLOCK_LABELS = [
   '随时可拆',
 ];
 
+const TITLE_PRESETS = [
+  '我的新春灯院',
+  '山海皆安小院',
+  '岁岁长乐亭',
+  '万家灯火处',
+];
+
 Component({
+  options: {
+    styleIsolation: 'apply-shared',
+  },
+
   properties: {
     visible: { type: Boolean, value: false },
     initialMode: { type: String, value: 'personal' },
@@ -35,6 +46,14 @@ Component({
     plaques: PLAQUE_PRESETS,
     unlockPresetIndex: 0,
     unlockLabels: UNLOCK_TIME_PRESETS.map((u) => u.label),
+    unlockOptions: UNLOCK_TIME_PRESETS.map((u, idx) => ({
+      value: String(idx),
+      label: SHORT_UNLOCK_LABELS[idx] || u.label,
+      subtitle: u.label,
+    })),
+    titlePresets: TITLE_PRESETS,
+    showNameSheet: false,
+    showUnlockSheet: false,
     shortUnlockLabel: SHORT_UNLOCK_LABELS[0],
     submitting: false,
   },
@@ -104,26 +123,38 @@ Component({
     },
 
     onEditTitle() {
-      wx.showModal({
-        title: '给小院起个名字',
-        editable: true,
-        placeholderText: '例如：我的新春灯院',
-        content: this.data.title,
-        confirmText: '定下',
-        confirmColor: '#B42D26',
-        success: (res) => {
-          if (res.confirm && res.content && res.content.trim()) {
-            this.setData({ title: res.content.trim().slice(0, 14) });
-          }
-        },
-      });
+      triggerHaptic('light');
+      this.setData({ showNameSheet: true });
     },
 
-    onPickUnlockTime(e: WechatMiniprogram.PickerChange) {
-      const idx = Number(e.detail.value) || 0;
+    onCloseNameSheet() {
+      this.setData({ showNameSheet: false });
+    },
+
+    onConfirmTitleSheet(e: WechatMiniprogram.CustomEvent<{ value?: string }>) {
+      const next = String(e.detail?.value || '').trim();
+      if (next) {
+        this.setData({ title: next.slice(0, 14), showNameSheet: false });
+      } else {
+        this.setData({ showNameSheet: false });
+      }
+    },
+
+    onOpenUnlockSheet() {
+      triggerHaptic('light');
+      this.setData({ showUnlockSheet: true });
+    },
+
+    onCloseUnlockSheet() {
+      this.setData({ showUnlockSheet: false });
+    },
+
+    onSelectUnlockSheet(e: WechatMiniprogram.CustomEvent<{ value?: string }>) {
+      const idx = Number(e.detail?.value) || 0;
       this.setData({
         unlockPresetIndex: idx,
         shortUnlockLabel: SHORT_UNLOCK_LABELS[idx] || SHORT_UNLOCK_LABELS[0],
+        showUnlockSheet: false,
       });
     },
 

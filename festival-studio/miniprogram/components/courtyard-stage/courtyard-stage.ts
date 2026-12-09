@@ -9,6 +9,10 @@ interface RenderedSlot extends SceneSlot {
 }
 
 Component({
+  options: {
+    styleIsolation: 'apply-shared',
+  },
+
   properties: {
     skinImage: { type: String, value: '/assets/scenes/scene_plum_courtyard.jpg' },
     plaque: { type: String, value: '灯火可亲' },

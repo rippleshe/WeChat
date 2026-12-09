@@ -13,30 +13,24 @@
 
         <view class="row-divider"></view>
 
-        <picker mode="selector" range="{{plaques}}" value="{{plaqueIndex}}" bindchange="onChangePlaque">
-          <view class="setting-row">
-            <text class="row-label">门楣横批</text>
-            <text class="row-value is-accent">{{scene.plaque}} ›</text>
-          </view>
-        </picker>
+        <view class="setting-row" bindtap="onOpenPlaqueSheet">
+          <text class="row-label">门楣横批</text>
+          <text class="row-value is-accent">{{scene.plaque}} ›</text>
+        </view>
 
         <view class="row-divider"></view>
 
-        <picker mode="selector" range="{{skinLabels}}" value="{{skinIndex}}" bindchange="onChangeSkin">
-          <view class="setting-row">
-            <text class="row-label">庭院画卷</text>
-            <text class="row-value">{{skinLabels[skinIndex]}} ›</text>
-          </view>
-        </picker>
+        <view class="setting-row" bindtap="onOpenSkinSheet">
+          <text class="row-label">庭院画卷</text>
+          <text class="row-value">{{skinLabels[skinIndex]}} ›</text>
+        </view>
 
         <view class="row-divider"></view>
 
-        <picker mode="selector" range="{{unlockLabels}}" value="{{unlockIndex}}" bindchange="onChangeUnlockTime">
-          <view class="setting-row">
-            <text class="row-label">拆灯签时刻</text>
-            <text class="row-value is-accent">{{unlockDateLabel}} ›</text>
-          </view>
-        </picker>
+        <view class="setting-row" bindtap="onOpenUnlockSheet">
+          <text class="row-label">拆灯签时刻</text>
+          <text class="row-value is-accent">{{unlockDateLabel}} ›</text>
+        </view>
       </view>
     </view>
 
@@ -46,7 +40,7 @@
       <view class="group-card">
         <view class="setting-row">
           <text class="row-label">允许好友匿名点灯</text>
-          <switch checked="{{scene.allowAnonymous}}" color="#C8362B" bindchange="onToggleAllowAnon" />
+          <switch class="setting-switch" checked="{{scene.allowAnonymous}}" color="#B42D26" bindchange="onToggleAllowAnon" />
         </view>
 
         <view class="row-divider"></view>
@@ -64,21 +58,21 @@
       <view class="group-card">
         <view class="setting-row">
           <text class="row-label">夜空烟花与飘金雪</text>
-          <switch checked="{{prefs.enableFireworks}}" color="#C8362B" bindchange="onToggleFireworks" />
+          <switch class="setting-switch" checked="{{prefs.enableFireworks}}" color="#B42D26" bindchange="onToggleFireworks" />
         </view>
 
         <view class="row-divider"></view>
 
         <view class="setting-row">
           <text class="row-label">减弱动效</text>
-          <switch checked="{{prefs.reduceMotion}}" color="#C8362B" bindchange="onToggleReduceMotion" />
+          <switch class="setting-switch" checked="{{prefs.reduceMotion}}" color="#B42D26" bindchange="onToggleReduceMotion" />
         </view>
 
         <view class="row-divider"></view>
 
         <view class="setting-row">
           <text class="row-label">触觉微震反馈</text>
-          <switch checked="{{prefs.enableHaptics}}" color="#C8362B" bindchange="onToggleHaptics" />
+          <switch class="setting-switch" checked="{{prefs.enableHaptics}}" color="#B42D26" bindchange="onToggleHaptics" />
         </view>
       </view>
     </view>
@@ -96,7 +90,7 @@
 
         <view class="setting-row">
           <text class="row-label">模拟已到拆签时刻</text>
-          <switch checked="{{prefs.mockForceUnlocked}}" color="#295641" bindchange="onToggleMockUnlock" />
+          <switch class="setting-switch" checked="{{prefs.mockForceUnlocked}}" color="#2B5944" bindchange="onToggleMockUnlock" />
         </view>
 
         <view class="row-divider"></view>
@@ -114,4 +108,22 @@
       <text class="about-line">一院暖灯 · 零广告纯心意</text>
     </view>
   </view>
+
+  <!-- 宣纸雅选 / 改名 / 确认弹层（彻底替代白绿系统 Picker 与灰白原生弹窗） -->
+  <xuan-choice-sheet
+    visible="{{choiceSheet.visible}}"
+    mode="{{choiceSheet.mode}}"
+    title="{{choiceSheet.title}}"
+    options="{{choiceSheet.options}}"
+    selectedValue="{{choiceSheet.selectedValue}}"
+    inputValue="{{choiceSheet.inputValue}}"
+    placeholder="{{choiceSheet.placeholder}}"
+    presets="{{choiceSheet.presets}}"
+    message="{{choiceSheet.message}}"
+    confirmText="{{choiceSheet.confirmText}}"
+    danger="{{choiceSheet.danger}}"
+    bind:close="onCloseChoiceSheet"
+    bind:select="onSelectChoiceSheet"
+    bind:confirm="onConfirmChoiceSheet"
+  />
 </view>

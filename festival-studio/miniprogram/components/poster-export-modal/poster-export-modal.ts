@@ -2,6 +2,28 @@ import { COURTYARD_SLOTS } from '../../themes/lantern-2027';
 import type { PublicContributionView } from '../../types/domain';
 import { triggerHaptic } from '../../utils/haptics';
 
+function traceRoundRect(
+  ctx: {
+    beginPath(): void;
+    moveTo(x: number, y: number): void;
+    arcTo(x1: number, y1: number, x2: number, y2: number, r: number): void;
+    closePath(): void;
+  },
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
 async function resolveImageSrc(src: string): Promise<string> {
   if (!src) return '';
   if (src.startsWith('cloud://') && typeof wx !== 'undefined' && wx.cloud) {
@@ -31,6 +53,10 @@ async function loadCanvasImage(canvas: WechatMiniprogram.Canvas, src: string): P
 }
 
 Component({
+  options: {
+    styleIsolation: 'apply-shared',
+  },
+
   properties: {
     visible: { type: Boolean, value: false },
     title: { type: String, value: '我的新春灯院' },
@@ -140,13 +166,7 @@ Component({
           const r = 14;
 
           ctx.save();
-          ctx.beginPath();
-          ctx.moveTo(gateX + r, gateY);
-          ctx.arcTo(gateX + gateW, gateY, gateX + gateW, gateY + gateH, r);
-          ctx.arcTo(gateX + gateW, gateY + gateH, gateX, gateY + gateH, r);
-          ctx.arcTo(gateX, gateY + gateH, gateX, gateY, r);
-          ctx.arcTo(gateX, gateY, gateX + gateW, gateY, r);
-          ctx.closePath();
+          traceRoundRect(ctx, gateX, gateY, gateW, gateH, r);
           ctx.clip();
 
           if (bgImg) {
@@ -201,13 +221,7 @@ Component({
           ctx.restore();
 
           // Gilt border around courtyard window
-          ctx.beginPath();
-          ctx.moveTo(gateX + r, gateY);
-          ctx.arcTo(gateX + gateW, gateY, gateX + gateW, gateY + gateH, r);
-          ctx.arcTo(gateX + gateW, gateY + gateH, gateX, gateY + gateH, r);
-          ctx.arcTo(gateX, gateY + gateH, gateX, gateY, r);
-          ctx.arcTo(gateX, gateY, gateX + gateW, gateY, r);
-          ctx.closePath();
+          traceRoundRect(ctx, gateX, gateY, gateW, gateH, r);
           ctx.strokeStyle = '#C99038';
           ctx.lineWidth = 1.6;
           ctx.stroke();
@@ -248,10 +262,11 @@ Component({
           const sx = w - 60;
           const sy = footY + 14;
           ctx.fillStyle = '#B42D26';
-          ctx.fillRect(sx, sy, 38, 38);
+          traceRoundRect(ctx, sx, sy, 38, 38, 5);
+          ctx.fill();
           ctx.strokeStyle = '#F7EFDF';
           ctx.lineWidth = 1.1;
-          ctx.strokeRect(sx + 3, sy + 3, 32, 32);
+          ctx.strokeRect(sx + 3.5, sy + 3.5, 31, 31);
           ctx.fillStyle = '#FFF7DF';
           ctx.font = '600 10px "Noto Serif SC", "STZhongsong", "STSong", "FangSong", "PingFang SC", "Microsoft YaHei", sans-serif';
           ctx.textAlign = 'center';

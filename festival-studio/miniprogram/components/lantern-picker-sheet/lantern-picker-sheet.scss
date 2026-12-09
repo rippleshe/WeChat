@@ -1,4 +1,5 @@
 @use "../../styles/tokens" as *;
+@use "../../styles/controls" as *;
 
 .sheet-mask {
   position: fixed;
@@ -16,12 +17,13 @@
   width: 100%;
   max-height: 88vh;
   background-color: $color-paper;
-  border-top-left-radius: $radius-sheet;
-  border-top-right-radius: $radius-sheet;
-  border-top: 2rpx solid rgba(212, 162, 89, 0.55);
-  padding: 20rpx 36rpx 0;
+  border-top-left-radius: 48rpx;
+  border-top-right-radius: 48rpx;
+  border-top: 2rpx solid rgba(212, 162, 89, 0.56);
+  padding: 20rpx 36rpx calc(44rpx + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
+  box-shadow: 0 -14rpx 40rpx rgba(28, 8, 10, 0.24);
   animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -67,18 +69,26 @@
   text-align: center;
   padding: 18rpx 8rpx;
   border-radius: $radius-pill;
+  font-family: $font-serif;
   font-size: 28rpx;
   color: $color-ink-secondary;
+  transition: background-color 0.16s ease, color 0.16s ease;
 
   &.is-active {
     background-color: $color-surface;
+    border: 1.5rpx solid rgba(216, 166, 87, 0.42);
     color: $color-crimson;
     font-weight: 600;
+    box-shadow: 0 4rpx 12rpx rgba(51, 37, 32, 0.08);
   }
 }
 
 .sheet-scroll {
   max-height: 54vh;
+
+  &.is-step2 {
+    max-height: 60vh;
+  }
 }
 
 .lantern-grid {
@@ -89,8 +99,8 @@
 
 .lantern-card {
   background-color: $color-surface;
-  border: 2rpx solid $color-border;
-  border-radius: $radius-lg;
+  border: 1.5rpx solid $color-border;
+  border-radius: 28rpx;
   padding: 14rpx 10rpx 16rpx;
   display: flex;
   flex-direction: column;
@@ -115,6 +125,7 @@
 }
 
 .lantern-name {
+  font-family: $font-serif;
   font-size: 26rpx;
   color: $color-ink-secondary;
 }
@@ -127,17 +138,22 @@
 .diy-card {
   display: flex;
   align-items: center;
-  gap: 24rpx;
-  padding: 24rpx;
-  border-radius: $radius-xl;
-  background-color: $color-sky-mid;
-  border: 2rpx solid rgba(245, 194, 91, 0.65);
+  gap: 28rpx;
+  padding: 26rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #FFFDF8 0%, #F7ECDA 100%);
+  border: 1.5rpx solid #DFC7A2;
+  box-shadow: 0 8rpx 24rpx rgba(51, 37, 32, 0.06), inset 0 0 0 4rpx rgba(255, 253, 248, 0.72);
 }
 
 .diy-preview {
   position: relative;
-  width: 124rpx;
-  height: 150rpx;
+  width: 154rpx;
+  height: 194rpx;
+  padding: 14rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(180deg, #FDF4E2 0%, #F7E5C4 100%);
+  border: 1.5rpx solid rgba(212, 162, 89, 0.48);
   flex-shrink: 0;
 }
 
@@ -156,6 +172,7 @@
 
 .diy-info {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 10rpx;
@@ -164,32 +181,44 @@
 .diy-title {
   font-family: $font-serif;
   font-size: 32rpx;
-  font-weight: 600;
-  color: $color-gold-soft;
+  font-weight: 700;
+  color: $color-ink-primary;
 }
 
 .diy-desc {
-  font-size: 26rpx;
-  color: rgba(255, 251, 243, 0.84);
-  line-height: 1.5;
+  font-family: $font-serif;
+  font-size: 25rpx;
+  color: $color-ink-secondary;
+  line-height: 1.55;
 }
 
+.diy-btn-row {
+  padding-top: 6rpx;
+}
+
+button.diy-btn,
 .diy-btn {
-  align-self: flex-start;
-  padding: 16rpx 32rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 68rpx;
+  padding: 0 30rpx;
   border-radius: $radius-pill;
-  background-color: $color-gold;
-  color: $color-ink-primary;
-  font-size: 28rpx;
+  background-color: $color-gold-wash;
+  border: 1.5rpx solid rgba(180, 45, 38, 0.42);
+  color: $color-crimson;
+  font-family: $font-serif;
+  font-size: 26rpx;
   font-weight: 600;
+  letter-spacing: 1rpx;
 }
 
 .letter-box {
   background-color: $color-surface;
-  border: 2rpx solid $color-border;
-  border-radius: $radius-lg;
-  padding: 28rpx;
-  margin-bottom: 20rpx;
+  border: 1.5rpx solid $color-border;
+  border-radius: 28rpx;
+  padding: 26rpx;
+  margin-bottom: 18rpx;
 }
 
 .letter-textarea {
@@ -408,7 +437,7 @@ button.back-step-btn,
 }
 
 .sheet-footer {
-  padding-top: 16rpx;
+  padding-top: 24rpx;
 }
 
 .submit-btn {

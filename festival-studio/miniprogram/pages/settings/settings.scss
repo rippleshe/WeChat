@@ -15,32 +15,37 @@
 .group {
   display: flex;
   flex-direction: column;
-  gap: 14rpx;
+  gap: 12rpx;
 }
 
 .group-title {
-  padding-left: 8rpx;
-  font-size: 26rpx;
+  padding-left: 10rpx;
+  font-family: $font-serif;
+  font-size: 25rpx;
   color: $color-ink-muted;
   font-weight: 500;
-  letter-spacing: 1rpx;
+  letter-spacing: 1.5rpx;
 }
 
 .group-card {
   background-color: $color-surface;
-  border: 2rpx solid $color-border;
-  border-radius: $radius-xl;
-  padding: 6rpx 28rpx;
+  border: 1.5rpx solid $color-border;
+  border-radius: 32rpx;
+  padding: 4rpx 30rpx;
   box-shadow: $shadow-card;
 }
 
 .setting-row {
-  min-height: 108rpx;
-  padding: 22rpx 0;
+  min-height: 106rpx;
+  padding: 20rpx 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20rpx;
+
+  &:active {
+    opacity: 0.72;
+  }
 }
 
 .row-left {
@@ -51,6 +56,7 @@
 }
 
 .row-label {
+  font-family: $font-serif;
   font-size: 30rpx;
   font-weight: 500;
   color: $color-ink-primary;
@@ -61,25 +67,33 @@
 }
 
 .row-sub {
+  font-family: $font-serif;
   font-size: 26rpx;
   color: $color-ink-muted;
   line-height: 1.5;
 }
 
 .row-value {
+  font-family: $font-serif;
   font-size: 28rpx;
+  font-variant-numeric: tabular-nums;
   color: $color-ink-secondary;
   flex-shrink: 0;
 
   &.is-accent {
     color: $color-crimson;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   &.is-danger {
     color: $color-crimson;
     font-weight: 600;
   }
+}
+
+.setting-switch {
+  transform: scale(0.84);
+  transform-origin: right center;
 }
 
 .row-divider {
@@ -101,7 +115,7 @@
   width: 76rpx;
   height: 76rpx;
   border-radius: 18rpx;
-  border: 2rpx solid $color-gold;
+  border: 1.5rpx solid $color-gold;
   box-shadow: $shadow-card;
 }
 

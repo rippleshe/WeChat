@@ -12,6 +12,10 @@ interface DrawStroke {
 const MAX_POINTS_PER_STROKE = 260;
 
 Component({
+  options: {
+    styleIsolation: 'apply-shared',
+  },
+
   properties: {
     visible: { type: Boolean, value: false },
     resetSeq: { type: Number, value: 0 },

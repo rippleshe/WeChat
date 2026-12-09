@@ -41,16 +41,19 @@
           </view>
         </view>
 
-        <view wx:else class="diy-card">
+        <view wx:else class="diy-card" bindtap="onRequestHandDraw">
           <view class="diy-preview">
             <image class="diy-base" src="/assets/lanterns/lantern_diy.png" mode="aspectFit" />
             <image wx:if="{{customDrawingPath}}" class="diy-stroke" src="{{customDrawingPath}}" mode="aspectFit" />
           </view>
           <view class="diy-info">
             <text class="diy-title">素宣绘灯</text>
-            <button class="diy-btn" bindtap="onRequestHandDraw">
-              {{customDrawingPath ? '重新绘制' : '打开画板'}}
-            </button>
+            <text class="diy-desc">提笔勾一盏手写花灯，落款挂入夜院</text>
+            <view class="diy-btn-row">
+              <button class="diy-btn" catchtap="onRequestHandDraw">
+                {{customDrawingPath ? '重新绘制' : '打开素宣画板'}}
+              </button>
+            </view>
           </view>
         </view>
       </scroll-view>
@@ -62,60 +65,62 @@
 
     <!-- 第二步：写祝福、署名、选约定卡 -->
     <block wx:else>
-      <view class="prompt-chips">
-        <view
-          wx:for="{{blessingPromptChips}}"
-          wx:key="short"
-          class="prompt-chip"
-          data-text="{{item.text}}"
-          bindtap="onPickPrompt"
-        >{{item.short}}</view>
-      </view>
-
-      <view class="letter-box">
-        <textarea
-          class="letter-textarea"
-          maxlength="120"
-          value="{{message}}"
-          placeholder="写下想对 TA 说的话…"
-          placeholder-class="letter-placeholder"
-          bindinput="onMessageInput"
-        />
-        <view class="letter-meta">
-          <view class="sender-row">
-            <text class="meta-label">落款</text>
-            <input
-              wx:if="{{!isAnonymous}}"
-              class="sender-input"
-              maxlength="12"
-              value="{{senderName}}"
-              placeholder="怎么称呼"
-              bindinput="onSenderInput"
-            />
-            <text wx:else class="anon-hint">神秘点灯人</text>
-          </view>
-          <button
-            wx:if="{{allowAnonymous}}"
-            class="anon-pill {{isAnonymous ? 'is-on' : ''}}"
-            bindtap="onToggleAnonymousTap"
-          >匿名送灯</button>
+      <scroll-view class="sheet-scroll is-step2" scroll-y>
+        <view class="prompt-chips">
+          <view
+            wx:for="{{blessingPromptChips}}"
+            wx:key="short"
+            class="prompt-chip"
+            data-text="{{item.text}}"
+            bindtap="onPickPrompt"
+          >{{item.short}}</view>
         </view>
-      </view>
 
-      <view class="voucher-presets">
-        <view
-          class="voucher-chip {{!selectedVoucherId ? 'is-active' : ''}}"
-          data-id=""
-          bindtap="onPickVoucher"
-        >不附约定卡</view>
-        <view
-          wx:for="{{voucherPresets}}"
-          wx:key="id"
-          class="voucher-chip {{selectedVoucherId === item.id ? 'is-active' : ''}}"
-          data-id="{{item.id}}"
-          bindtap="onPickVoucher"
-        >{{item.shortTitle || item.title}}</view>
-      </view>
+        <view class="letter-box">
+          <textarea
+            class="letter-textarea"
+            maxlength="120"
+            value="{{message}}"
+            placeholder="写下想对 TA 说的话…"
+            placeholder-class="letter-placeholder"
+            bindinput="onMessageInput"
+          />
+          <view class="letter-meta">
+            <view class="sender-row">
+              <text class="meta-label">落款</text>
+              <input
+                wx:if="{{!isAnonymous}}"
+                class="sender-input"
+                maxlength="12"
+                value="{{senderName}}"
+                placeholder="怎么称呼"
+                bindinput="onSenderInput"
+              />
+              <text wx:else class="anon-hint">神秘点灯人</text>
+            </view>
+            <button
+              wx:if="{{allowAnonymous}}"
+              class="anon-pill {{isAnonymous ? 'is-on' : ''}}"
+              bindtap="onToggleAnonymousTap"
+            >匿名送灯</button>
+          </view>
+        </view>
+
+        <view class="voucher-presets">
+          <view
+            class="voucher-chip {{!selectedVoucherId ? 'is-active' : ''}}"
+            data-id=""
+            bindtap="onPickVoucher"
+          >不附约定卡</view>
+          <view
+            wx:for="{{voucherPresets}}"
+            wx:key="id"
+            class="voucher-chip {{selectedVoucherId === item.id ? 'is-active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onPickVoucher"
+          >{{item.shortTitle || item.title}}</view>
+        </view>
+      </scroll-view>
 
       <view class="step-actions">
         <button class="btn-paper-outline back-step-btn" bindtap="onPrevStep">重选花灯</button>

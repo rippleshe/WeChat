@@ -1,4 +1,5 @@
 @use "../../styles/tokens" as *;
+@use "../../styles/controls" as *;
 
 .draw-mask {
   position: fixed;
@@ -14,9 +15,10 @@
 .draw-card {
   width: 100%;
   background-color: $color-paper;
-  border-radius: $radius-xl;
-  border: 2rpx solid $color-border;
+  border-radius: 40rpx;
+  border: 2rpx solid #D8A762;
   padding: 32rpx;
+  box-shadow: 0 24rpx 56rpx rgba(28, 7, 9, 0.28);
   display: flex;
   flex-direction: column;
   gap: 24rpx;
@@ -44,6 +46,7 @@
 }
 
 .draw-close {
+  font-family: $font-serif;
   font-size: 28rpx;
   color: $color-ink-muted;
   padding: 12rpx 16rpx;
@@ -53,9 +56,9 @@
   position: relative;
   width: 100%;
   height: 500rpx;
-  border-radius: $radius-lg;
+  border-radius: 28rpx;
   background: radial-gradient(circle at 50% 48%, #3B1218 0%, #240D12 100%);
-  border: 3rpx solid $color-gold;
+  border: 2.5rpx solid $color-gold;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -91,7 +94,7 @@
 .guide-text {
   font-family: $font-serif;
   font-size: 26rpx;
-  color: rgba(150, 129, 118, 0.56);
+  color: rgba(249, 229, 184, 0.68);
   letter-spacing: 2rpx;
 }
 
@@ -109,13 +112,15 @@
 }
 
 .ink-dot {
-  width: 54rpx;
-  height: 54rpx;
+  width: 52rpx;
+  height: 52rpx;
   border-radius: 50%;
-  border: 3rpx solid transparent;
+  border: 3rpx solid rgba(255, 253, 248, 0.85);
+  box-shadow: 0 2rpx 8rpx rgba(51, 37, 32, 0.14);
 
   &.is-active {
-    border-color: $color-gold;
+    border-color: $color-paper;
+    box-shadow: 0 0 0 3.5rpx $color-crimson;
   }
 }
 
@@ -127,17 +132,19 @@
 
 .width-pill,
 .op-btn {
-  padding: 12rpx 20rpx;
-  border-radius: $radius-sm;
+  padding: 12rpx 22rpx;
+  border-radius: $radius-pill;
   background-color: $color-surface;
-  border: 2rpx solid $color-border;
-  font-size: 26rpx;
+  border: 1.5rpx solid $color-border;
+  font-family: $font-serif;
+  font-size: 25rpx;
   color: $color-ink-secondary;
 
   &.is-active {
     background-color: $color-crimson;
-    border-color: $color-gold;
-    color: $color-gold-soft;
+    border-color: $color-crimson;
+    color: #FFFDF8;
+    font-weight: 600;
   }
 }
 

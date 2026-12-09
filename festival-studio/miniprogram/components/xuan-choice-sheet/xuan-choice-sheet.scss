@@ -1,0 +1,248 @@
+@use "../../styles/tokens" as *;
+@use "../../styles/controls" as *;
+
+.xuan-mask {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(24, 10, 12, 0.52);
+  backdrop-filter: blur(6px);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  animation: xuanFadeIn 0.2s ease;
+}
+
+.xuan-sheet {
+  width: 100%;
+  max-height: 78vh;
+  background-color: $color-paper;
+  border-top-left-radius: 48rpx;
+  border-top-right-radius: 48rpx;
+  border-top: 2rpx solid rgba(212, 162, 89, 0.56);
+  padding: 20rpx 36rpx calc(44rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+  box-shadow: 0 -14rpx 40rpx rgba(28, 8, 10, 0.24);
+  animation: xuanSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.xuan-handle {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background-color: rgba(150, 129, 118, 0.34);
+  align-self: center;
+}
+
+.xuan-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.xuan-title {
+  font-family: $font-serif;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: $color-ink-primary;
+}
+
+.xuan-close {
+  font-family: $font-serif;
+  font-size: 28rpx;
+  color: $color-ink-muted;
+  padding: 10rpx 14rpx;
+}
+
+.xuan-list-scroll {
+  max-height: 52vh;
+}
+
+.xuan-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  padding-bottom: 6rpx;
+}
+
+.xuan-option-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  min-height: 98rpx;
+  padding: 16rpx 24rpx;
+  border-radius: 28rpx;
+  background-color: $color-surface;
+  border: 1.5rpx solid $color-border;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+
+  &:active {
+    background-color: $color-subtle;
+  }
+
+  &.is-selected {
+    background-color: $color-gold-wash;
+    border-color: $color-crimson;
+  }
+}
+
+.xuan-option-thumb {
+  width: 96rpx;
+  height: 70rpx;
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(212, 162, 89, 0.45);
+  flex-shrink: 0;
+}
+
+.xuan-option-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.xuan-option-label {
+  font-family: $font-serif;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: $color-ink-primary;
+}
+
+.xuan-option-card.is-selected .xuan-option-label {
+  color: $color-crimson;
+  font-weight: 700;
+}
+
+.xuan-option-sub {
+  font-family: $font-serif;
+  font-size: 24rpx;
+  color: $color-ink-muted;
+}
+
+.xuan-option-badge {
+  font-family: $font-serif;
+  font-size: 24rpx;
+  color: $color-ink-muted;
+  flex-shrink: 0;
+}
+
+.xuan-check-seal {
+  width: 46rpx;
+  height: 46rpx;
+  border-radius: 999rpx;
+  background-color: $color-crimson;
+  color: $color-gold-soft;
+  font-family: $font-serif;
+  font-size: 22rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.xuan-input-box {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  height: 98rpx;
+  padding: 0 26rpx;
+  border-radius: 28rpx;
+  background-color: $color-surface;
+  border: 1.5rpx solid $color-border;
+}
+
+.xuan-input {
+  flex: 1;
+  min-width: 0;
+  font-family: $font-serif;
+  font-size: 30rpx;
+  color: $color-ink-primary;
+}
+
+.xuan-placeholder {
+  color: $color-ink-muted;
+}
+
+.xuan-clear {
+  font-family: $font-serif;
+  font-size: 24rpx;
+  color: $color-ink-muted;
+  padding: 10rpx 14rpx;
+  flex-shrink: 0;
+}
+
+.xuan-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.xuan-preset-chip {
+  padding: 12rpx 22rpx;
+  border-radius: $radius-pill;
+  background-color: $color-surface;
+  border: 1.5rpx solid $color-border;
+  font-family: $font-serif;
+  font-size: 25rpx;
+  color: $color-ink-secondary;
+
+  &.is-active {
+    background-color: $color-gold-wash;
+    border-color: $color-crimson;
+    color: $color-crimson;
+    font-weight: 600;
+  }
+}
+
+.xuan-confirm-box {
+  padding: 26rpx 24rpx;
+  border-radius: 28rpx;
+  background-color: $color-surface;
+  border: 1.5rpx solid $color-border;
+}
+
+.xuan-confirm-msg {
+  font-family: $font-serif;
+  font-size: 29rpx;
+  line-height: 1.7;
+  color: $color-ink-primary;
+}
+
+.xuan-actions {
+  padding-top: 6rpx;
+
+  &.is-row {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+  }
+}
+
+.xuan-confirm-btn {
+  width: 100%;
+}
+
+button.xuan-cancel-pill,
+.xuan-cancel-pill {
+  width: 210rpx;
+  flex-shrink: 0;
+}
+
+.xuan-confirm-flex {
+  flex: 1;
+}
+
+@keyframes xuanFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes xuanSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}

@@ -22,6 +22,7 @@
   backdrop-filter: blur(14px);
   border: 1.5rpx solid rgba(180, 45, 38, 0.22);
   color: $color-ink-primary;
+  font-family: $font-serif;
   font-size: 26rpx;
   font-weight: 600;
   letter-spacing: 0.5rpx;
@@ -244,6 +245,7 @@ button.swipe-arrow,
 }
 
 .sub-link {
+  font-family: $font-serif;
   font-size: 26rpx;
   font-weight: 600;
   color: $color-crimson;

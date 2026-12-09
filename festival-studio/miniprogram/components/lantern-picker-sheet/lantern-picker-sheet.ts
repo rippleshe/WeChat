@@ -8,6 +8,10 @@ import { triggerHaptic } from '../../utils/haptics';
 import type { LanternAsset, LanternCategory, VoucherPreset } from '../../types/domain';
 
 Component({
+  options: {
+    styleIsolation: 'apply-shared',
+  },
+
   properties: {
     visible: { type: Boolean, value: false },
     ownerTitle: { type: String, value: '小院' },

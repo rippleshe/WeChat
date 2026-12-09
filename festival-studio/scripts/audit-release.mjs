@@ -136,6 +136,29 @@ if (cloudEnvId) {
   console.log('NOTICE: CLOUD_ENV_ID is currently empty (LocalMockRepository preview mode). Must fill CLOUD_ENV_ID and deploy lanternGateway before submitting v1 to WeChat.');
 }
 
+// 7. Custom component styleIsolation & zero native <picker> UI regressions
+const beforeComponents = failures;
+const componentDirs = fs.readdirSync(path.join(MP, 'components'), { withFileTypes: true }).filter((d) => d.isDirectory());
+for (const d of componentDirs) {
+  const tsPath = path.join(MP, 'components', d.name, `${d.name}.ts`);
+  if (fs.existsSync(tsPath)) {
+    const tsSrc = fs.readFileSync(tsPath, 'utf8');
+    if (!/styleIsolation\s*:\s*['"]apply-shared['"]/.test(tsSrc)) {
+      fail(`Component ${d.name} missing styleIsolation: 'apply-shared' (causes isolated components to lose shared CTA styles).`);
+    }
+  }
+}
+const wxmlFiles = walkFiles(MP, ['.wxml']);
+for (const wf of wxmlFiles) {
+  const src = fs.readFileSync(wf, 'utf8');
+  if (/<picker\b/.test(src)) {
+    fail(`Native <picker> found in ${path.relative(ROOT, wf)}; use <xuan-choice-sheet> instead.`);
+  }
+}
+if (failures === beforeComponents) {
+  pass(`All ${componentDirs.length} components enable apply-shared & zero native <picker> tags remain.`);
+}
+
 if (failures > 0) {
   console.error(`\nRelease preflight audit FAILED with ${failures} issue(s).`);
   process.exit(1);

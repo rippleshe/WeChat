@@ -20,6 +20,6 @@
       class="btn-festive-primary save-poster-btn"
       disabled="{{rendering}}"
       bindtap="onSaveAlbum"
-    >保存到相册 · 发朋友圈邀好友点灯</button>
+    >保存高清年画到本地</button>
   </view>
 </view>

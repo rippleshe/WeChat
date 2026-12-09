@@ -52,18 +52,10 @@
         <text class="meta-arrow">›</text>
       </view>
 
-      <picker
-        class="meta-picker"
-        mode="selector"
-        range="{{unlockLabels}}"
-        value="{{unlockPresetIndex}}"
-        bindchange="onPickUnlockTime"
-      >
-        <view class="meta-pill">
-          <text class="meta-val is-accent">{{shortUnlockLabel}}</text>
-          <text class="meta-arrow">›</text>
-        </view>
-      </picker>
+      <view class="meta-pill" bindtap="onOpenUnlockSheet">
+        <text class="meta-val is-accent">{{shortUnlockLabel}}</text>
+        <text class="meta-arrow">›</text>
+      </view>
     </view>
 
     <!-- 底部宽大单一主行动钮 -->
@@ -71,4 +63,26 @@
       <button class="btn-festive-primary confirm-btn" bindtap="onConfirmCreate">{{editingSceneId ? '保存布置' : '点亮我的小院'}}</button>
     </view>
   </view>
+
+  <xuan-choice-sheet
+    visible="{{showNameSheet}}"
+    mode="input"
+    title="给小院起个名字"
+    inputValue="{{title}}"
+    placeholder="例如：我的新春灯院"
+    presets="{{titlePresets}}"
+    confirmText="定下院名"
+    bind:close="onCloseNameSheet"
+    bind:confirm="onConfirmTitleSheet"
+  />
+
+  <xuan-choice-sheet
+    visible="{{showUnlockSheet}}"
+    mode="select"
+    title="择定拆灯签时刻"
+    options="{{unlockOptions}}"
+    selectedValue="{{'' + unlockPresetIndex}}"
+    bind:close="onCloseUnlockSheet"
+    bind:select="onSelectUnlockSheet"
+  />
 </view>

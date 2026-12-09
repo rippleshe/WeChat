@@ -2,6 +2,10 @@ import type { PublicContributionView } from '../../types/domain';
 import { triggerHaptic } from '../../utils/haptics';
 
 Component({
+  options: {
+    styleIsolation: 'apply-shared',
+  },
+
   properties: {
     visible: { type: Boolean, value: false },
     items: { type: Array, value: [] },

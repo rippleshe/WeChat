@@ -1,0 +1,81 @@
+@use "./tokens" as *;
+
+// 统一组件/页面共享基础控件与字体继承（消除自定义组件 styleIsolation 与微信默认 button UA 覆盖）
+button {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: $font-serif;
+  font-weight: 500;
+  line-height: inherit;
+  border-radius: 0;
+  color: inherit;
+
+  &::after {
+    border: none;
+  }
+}
+
+button:not([size='mini']) {
+  width: auto;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+button.btn-festive-primary,
+button.btn-festive-primary:not([size='mini']),
+.btn-festive-primary {
+  width: 100%;
+  height: 100rpx;
+  padding: 0 32rpx;
+  border-radius: $radius-pill;
+  background: linear-gradient(180deg, #C2352C 0%, #9E241E 100%);
+  border: 1.5rpx solid rgba(255, 240, 214, 0.28);
+  color: #FFFDF8;
+  font-family: $font-serif;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 3rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12rpx 28rpx rgba(142, 28, 22, 0.22), inset 0 1rpx 0 rgba(255, 255, 255, 0.22);
+  transition: opacity 0.16s ease;
+
+  &:active {
+    opacity: 0.88;
+  }
+
+  &[disabled] {
+    opacity: 0.48;
+  }
+}
+
+button.btn-paper-outline,
+button.btn-paper-outline:not([size='mini']),
+.btn-paper-outline {
+  height: 100rpx;
+  padding: 0 30rpx;
+  border-radius: $radius-pill;
+  background-color: $color-surface;
+  border: 1.5rpx solid rgba(196, 170, 134, 0.62);
+  color: $color-ink-primary;
+  font-family: $font-serif;
+  font-size: 30rpx;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 14rpx rgba(51, 37, 32, 0.05);
+  transition: background-color 0.16s ease, opacity 0.16s ease;
+
+  &:active {
+    background-color: $color-subtle;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: calc(44rpx + env(safe-area-inset-bottom));
+}

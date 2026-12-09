@@ -3,6 +3,7 @@ import type { IAppOption } from '../../app';
 Component({
   options: {
     multipleSlots: true,
+    styleIsolation: 'apply-shared',
   },
 
   properties: {

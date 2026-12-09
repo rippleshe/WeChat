@@ -1,4 +1,5 @@
 @use "../../styles/tokens" as *;
+@use "../../styles/controls" as *;
 
 .modal-mask {
   position: fixed;
@@ -16,9 +17,9 @@
 .letter-card {
   width: 100%;
   background-color: $color-surface;
-  border-radius: $radius-xl;
-  border: 2.5rpx solid #D8A762;
-  padding: 36rpx 32rpx 28rpx;
+  border-radius: 40rpx;
+  border: 2rpx solid #D8A762;
+  padding: 36rpx 32rpx 30rpx;
   box-shadow: 0 24rpx 56rpx rgba(28, 7, 9, 0.28);
   display: flex;
   flex-direction: column;
@@ -36,7 +37,7 @@
   position: relative;
   width: 108rpx;
   height: 136rpx;
-  border-radius: $radius-md;
+  border-radius: 22rpx;
   background: linear-gradient(180deg, #FDF2DC 0%, #F7E2BC 100%);
   border: 1.5rpx solid rgba(212, 162, 89, 0.55);
   display: flex;
@@ -117,7 +118,7 @@
 
 .locked-panel {
   padding: 28rpx 24rpx;
-  border-radius: $radius-lg;
+  border-radius: 28rpx;
   background-color: $color-paper;
   border: 2rpx dashed $color-border;
   display: flex;
@@ -164,9 +165,9 @@
 
 .quote-paper {
   padding: 32rpx;
-  border-radius: $radius-lg;
+  border-radius: 28rpx;
   background-color: $color-paper;
-  border: 2rpx solid $color-divider;
+  border: 1.5rpx solid $color-divider;
 }
 
 .quote-text {
@@ -210,7 +211,8 @@
   padding: 16rpx 28rpx;
   border-radius: $radius-pill;
   background-color: $color-paper;
-  border: 2rpx solid $color-border;
+  border: 1.5rpx solid $color-border;
+  font-family: $font-serif;
   font-size: 26rpx;
   color: $color-ink-primary;
 
@@ -220,7 +222,9 @@
 }
 
 .book-counter {
+  font-family: $font-serif;
   font-size: 26rpx;
+  font-variant-numeric: tabular-nums;
   color: $color-ink-secondary;
   font-weight: 500;
 }
@@ -259,6 +263,7 @@
   border-radius: $radius-pill;
   background-color: $color-pine;
   color: $color-surface;
+  font-family: $font-serif;
   font-size: 28rpx;
   font-weight: 600;
   flex-shrink: 0;
@@ -269,6 +274,7 @@
   border-radius: $radius-pill;
   border: 2rpx solid $color-pine;
   color: $color-pine;
+  font-family: $font-serif;
   font-size: 26rpx;
   font-weight: 600;
   flex-shrink: 0;
@@ -291,6 +297,7 @@
 }
 
 .gov-link {
+  font-family: $font-serif;
   font-size: 26rpx;
   color: $color-ink-muted;
   padding: 12rpx 18rpx;

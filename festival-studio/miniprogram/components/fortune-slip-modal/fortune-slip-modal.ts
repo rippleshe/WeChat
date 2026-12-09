@@ -3,6 +3,10 @@ import type { FortuneSlip } from '../../types/domain';
 import { triggerHaptic } from '../../utils/haptics';
 
 Component({
+  options: {
+    styleIsolation: 'apply-shared',
+  },
+
   properties: {
     visible: { type: Boolean, value: false },
   },

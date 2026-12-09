@@ -759,10 +759,10 @@ button {
   width: 100%;
   max-height: 84%;
   background: var(--paper);
-  border-top-left-radius: 28px;
-  border-top-right-radius: 28px;
-  border-top: 1.5px solid rgba(216, 166, 87, 0.55);
-  padding: 10px 18px 28px;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  border-top: 1.5px solid rgba(216, 166, 87, 0.56);
+  padding: 10px 18px 24px;
   box-shadow: 0 -12px 34px rgba(24, 8, 10, 0.28);
   display: flex;
   flex-direction: column;
@@ -804,8 +804,8 @@ button {
 }
 
 .skin-card {
-  padding: 6px 6px 10px;
-  border-radius: 20px;
+  padding: 5px 5px 8px;
+  border-radius: 14px;
   background: var(--surface);
   border: 1.5px solid var(--border);
   display: flex;
@@ -825,7 +825,7 @@ button {
   width: 100%;
   height: 78px;
   object-fit: cover;
-  border-radius: 15px;
+  border-radius: 9px;
 }
 
 .skin-card span {
@@ -920,9 +920,10 @@ button {
 
 .seg-tab.is-active {
   background: var(--surface);
+  border: 1px solid rgba(216, 166, 87, 0.42);
   color: var(--crimson);
   font-weight: 600;
-  box-shadow: 0 1px 4px rgba(51, 37, 32, 0.06);
+  box-shadow: 0 2px 6px rgba(51, 37, 32, 0.08);
 }
 
 .lantern-grid {
@@ -933,7 +934,7 @@ button {
 
 .lantern-pick-card {
   padding: 8px 6px 10px;
-  border-radius: 20px;
+  border-radius: 14px;
   background: var(--surface);
   border: 1.5px solid var(--border);
   display: flex;
@@ -975,16 +976,21 @@ button {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px;
-  border-radius: 22px;
-  background: var(--sky-mid);
-  border: 1.5px solid rgba(216, 166, 87, 0.7);
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FFFDF8 0%, #F7ECDA 100%);
+  border: 1.5px solid #DFC7A2;
+  box-shadow: 0 4px 12px rgba(51, 37, 32, 0.06), inset 0 0 0 2px rgba(255, 253, 248, 0.72);
 }
 
 .diy-preview-box {
   position: relative;
-  width: 68px;
+  width: 78px;
   height: 98px;
+  padding: 7px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #FDF4E2 0%, #F7E5C4 100%);
+  border: 1px solid rgba(212, 162, 89, 0.48);
   flex-shrink: 0;
 }
 
@@ -1012,22 +1018,24 @@ button {
 
 .diy-copy-title {
   font-size: 16px;
-  font-weight: 600;
-  color: var(--gold-soft);
+  font-weight: 700;
+  color: var(--ink-1);
 }
 
 .diy-copy-sub {
-  font-size: 13px;
-  color: rgba(255, 251, 243, 0.84);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.5;
 }
 
 .btn-gold {
   align-self: flex-start;
   height: 34px;
-  padding: 0 14px;
-  border-radius: 9px;
-  background: var(--gold);
-  color: var(--ink-1);
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--gold-wash);
+  border: 1.2px solid rgba(180, 45, 38, 0.42);
+  color: var(--crimson);
   font-size: 13px;
   font-weight: 600;
 }
@@ -1537,8 +1545,8 @@ button {
 .keepsake-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 15px;
+  border-radius: 14px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1554,7 +1562,7 @@ button {
 .mini-lamp-box {
   width: 44px;
   height: 56px;
-  border-radius: 16px;
+  border-radius: 9px;
   background: linear-gradient(180deg, #FDF4E2 0%, #F7E5C4 100%);
   display: flex;
   align-items: center;
@@ -1567,7 +1575,7 @@ button {
 .archive-card {
   background: var(--surface);
   border: 1.5px solid var(--border);
-  border-radius: 22px;
+  border-radius: 14px;
   padding: 15px;
   display: flex;
   align-items: center;
@@ -1595,8 +1603,103 @@ button {
 .setting-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 22px;
+  border-radius: 16px;
   padding: 0 16px;
+}
+
+.xuan-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.xuan-option-list::-webkit-scrollbar {
+  display: none;
+}
+
+.xuan-option-card {
+  min-height: 48px;
+  padding: 8px 13px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+
+.xuan-option-card.is-selected {
+  background: var(--gold-wash);
+  border: 1.5px solid var(--crimson);
+}
+
+.xuan-option-thumb {
+  width: 48px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.xuan-option-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.xuan-option-label {
+  font-size: 14.5px;
+  color: var(--ink-1);
+}
+
+.xuan-option-card.is-selected .xuan-option-label {
+  color: var(--crimson);
+  font-weight: 700;
+}
+
+.xuan-option-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.xuan-check-seal {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: var(--gold-soft);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.xuan-input-box {
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+}
+
+.xuan-input-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  color: var(--ink-1);
 }
 
 .setting-row {

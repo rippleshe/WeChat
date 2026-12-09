@@ -27,6 +27,7 @@ const ui = {
   selectedDemoTip: '',
   setupOpen: false,
   setupDraft: { skinId: COURTYARD_SKINS[0].id, plaque: '灯火可亲', title: '我的新春灯院', unlockIdx: 0 },
+  choiceSheet: null, // { mode: 'select'|'input', title, options, selectedValue, inputValue, presets, onSelect, onConfirm }
   composerOpen: false,
   composerStep: 1, // 1 = 选灯/手绘, 2 = 写祝福/约定卡
   composerSlot: -1,
@@ -507,26 +508,56 @@ function renderSettingsPage(view) {
     </div>
   `;
 
-  $('setEditTitle').onclick = () => showWxModal({
-    title: '修改小院名称', editable: true, value: s.title, confirmText: '保存',
-    onConfirm: (val) => { if (val) { repo.updateSceneSettings(s.id, { title: val }); showToast('已更新院名'); render(); } },
-  });
+  $('setEditTitle').onclick = () => {
+    ui.choiceSheet = {
+      mode: 'input',
+      title: '修改院落名称',
+      inputValue: s.title,
+      presets: ['我的新春灯院', '山海皆安小院', '岁岁长乐亭', '万家灯火处'],
+      onConfirm: (val) => {
+        if (val) { repo.updateSceneSettings(s.id, { title: val.slice(0, 14) }); showToast('已更新院名'); }
+      },
+    };
+    render();
+  };
   $('setCycleSkin').onclick = () => {
-    const idx = (COURTYARD_SKINS.findIndex((x) => x.id === s.skinId) + 1) % COURTYARD_SKINS.length;
-    repo.updateSceneSettings(s.id, { skinId: COURTYARD_SKINS[idx].id });
-    showToast(`已换为「${COURTYARD_SKINS[idx].label}」`);
+    ui.choiceSheet = {
+      mode: 'select',
+      title: '更换庭院画卷',
+      options: COURTYARD_SKINS.map((sk) => ({ value: sk.id, label: sk.label, subtitle: sk.subtitle, thumb: sk.image })),
+      selectedValue: s.skinId,
+      onSelect: (val) => {
+        repo.updateSceneSettings(s.id, { skinId: val });
+        showToast(`已换为「${getSkinById(val).label}」`);
+      },
+    };
     render();
   };
   $('setCyclePlaque').onclick = () => {
-    const idx = (PLAQUE_PRESETS.indexOf(s.plaque) + 1) % PLAQUE_PRESETS.length;
-    repo.updateSceneSettings(s.id, { plaque: PLAQUE_PRESETS[idx] });
-    showToast(`横批换为「${PLAQUE_PRESETS[idx]}」`);
+    ui.choiceSheet = {
+      mode: 'select',
+      title: '拣选门楣横批',
+      options: PLAQUE_PRESETS.map((p, idx) => ({ value: p, label: p, badge: idx === 0 ? '默认匾额' : '' })),
+      selectedValue: s.plaque,
+      onSelect: (val) => {
+        repo.updateSceneSettings(s.id, { plaque: val });
+        showToast(`门楣横批已换新`);
+      },
+    };
     render();
   };
   $('setCycleUnlock').onclick = () => {
-    const idx = (UNLOCK_TIME_PRESETS.findIndex((u) => u.timestamp === s.revealAt) + 1) % UNLOCK_TIME_PRESETS.length;
-    repo.updateSceneSettings(s.id, { revealAt: UNLOCK_TIME_PRESETS[idx].timestamp });
-    showToast(`拆信时刻：${UNLOCK_TIME_PRESETS[idx].label}`);
+    ui.choiceSheet = {
+      mode: 'select',
+      title: '择定拆灯签时刻',
+      options: UNLOCK_TIME_PRESETS.map((u, idx) => ({ value: String(idx), label: u.label, badge: idx === 0 ? '推荐' : '' })),
+      selectedValue: String(Math.max(0, UNLOCK_TIME_PRESETS.findIndex((u) => u.timestamp === s.revealAt))),
+      onSelect: (val) => {
+        const preset = UNLOCK_TIME_PRESETS[Number(val) || 0] || UNLOCK_TIME_PRESETS[0];
+        repo.updateSceneSettings(s.id, { revealAt: preset.timestamp });
+        showToast('拆签时刻已更新');
+      },
+    };
     render();
   };
   $('setToggleGroup').onclick = () => {
@@ -552,7 +583,68 @@ function renderSheetsAndModals(view) {
   const modalHost = $('modalHost');
 
   // ---------- HALF SHEETS ----------
-  if (ui.setupOpen) {
+  if (ui.choiceSheet) {
+    const cs = ui.choiceSheet;
+    sheetHost.classList.add('is-open');
+    sheetHost.innerHTML = `
+      <div class="sheet-mask" id="xuanMask" style="z-index:75;">
+        <div class="sheet-panel">
+          <div class="sheet-handle"></div>
+          <div class="sheet-head">
+            <span class="sheet-title">${escapeHtml(cs.title)}</span>
+            <button class="sheet-close" id="btnCloseXuan">取消</button>
+          </div>
+          ${cs.mode === 'input' ? `
+            <div class="xuan-input-box">
+              <input id="xuanInput" maxlength="14" value="${escapeHtml(cs.inputValue || '')}" placeholder="给小院起个雅致名字…" />
+            </div>
+            <div class="prompt-row">
+              ${(cs.presets || []).map((p) => `<button class="prompt-chip" data-xpreset="${escapeHtml(p)}">${escapeHtml(p)}</button>`).join('')}
+            </div>
+            <button class="btn-primary" id="btnConfirmXuan">定下院名</button>
+          ` : `
+            <div class="xuan-option-list">
+              ${(cs.options || []).map((opt) => `
+                <button class="xuan-option-card ${cs.selectedValue === opt.value ? 'is-selected' : ''}" data-xopt="${escapeHtml(opt.value)}">
+                  ${opt.thumb ? `<img class="xuan-option-thumb" src="${opt.thumb}" alt="" />` : ''}
+                  <span class="xuan-option-copy">
+                    <span class="xuan-option-label">${escapeHtml(opt.label)}</span>
+                    ${opt.subtitle ? `<span class="xuan-option-sub">${escapeHtml(opt.subtitle)}</span>` : ''}
+                  </span>
+                  ${cs.selectedValue === opt.value ? `<span class="xuan-check-seal">选</span>` : (opt.badge ? `<span class="xuan-option-sub">${escapeHtml(opt.badge)}</span>` : '')}
+                </button>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+    $('xuanMask').onclick = (e) => { if (e.target.id === 'xuanMask') { ui.choiceSheet = null; render(); } };
+    $('btnCloseXuan').onclick = () => { ui.choiceSheet = null; render(); };
+    if (cs.mode === 'input') {
+      sheetHost.querySelectorAll('[data-xpreset]').forEach((el) => {
+        el.onclick = () => { const inp = $('xuanInput'); if (inp) inp.value = el.dataset.xpreset; };
+      });
+      $('btnConfirmXuan').onclick = () => {
+        const val = ($('xuanInput')?.value || '').trim();
+        if (!val) { showToast('请先写个院名'); return; }
+        const cb = cs.onConfirm;
+        ui.choiceSheet = null;
+        if (cb) cb(val);
+        render();
+      };
+    } else {
+      sheetHost.querySelectorAll('[data-xopt]').forEach((el) => {
+        el.onclick = () => {
+          const val = el.dataset.xopt;
+          const cb = cs.onSelect;
+          ui.choiceSheet = null;
+          if (cb) cb(val);
+          render();
+        };
+      });
+    }
+  } else if (ui.setupOpen) {
     sheetHost.classList.add('is-open');
     const editingExisting = Boolean(view);
     const unlockPreset = UNLOCK_TIME_PRESETS[ui.setupDraft.unlockIdx] || UNLOCK_TIME_PRESETS[0];
@@ -599,12 +691,24 @@ function renderSheetsAndModals(view) {
     sheetHost.querySelectorAll('[data-pick-plaque]').forEach((el) => {
       el.onclick = () => { ui.setupDraft.plaque = el.dataset.pickPlaque; render(); };
     });
-    $('btnDraftTitle').onclick = () => showWxModal({
-      title: '给小院起个名字', editable: true, value: ui.setupDraft.title, confirmText: '定下',
-      onConfirm: (v) => { if (v) { ui.setupDraft.title = v; render(); } },
-    });
+    $('btnDraftTitle').onclick = () => {
+      ui.choiceSheet = {
+        mode: 'input',
+        title: '给小院起个名字',
+        inputValue: ui.setupDraft.title,
+        presets: ['我的新春灯院', '山海皆安小院', '岁岁长乐亭', '万家灯火处'],
+        onConfirm: (v) => { if (v) ui.setupDraft.title = v.slice(0, 14); },
+      };
+      render();
+    };
     $('btnDraftUnlock').onclick = () => {
-      ui.setupDraft.unlockIdx = (ui.setupDraft.unlockIdx + 1) % UNLOCK_TIME_PRESETS.length;
+      ui.choiceSheet = {
+        mode: 'select',
+        title: '择定拆灯签时刻',
+        options: UNLOCK_TIME_PRESETS.map((u, idx) => ({ value: String(idx), label: u.label, badge: idx === 0 ? '推荐' : '' })),
+        selectedValue: String(ui.setupDraft.unlockIdx),
+        onSelect: (val) => { ui.setupDraft.unlockIdx = Number(val) || 0; },
+      };
       render();
     };
     $('btnConfirmSetup').onclick = () => {
@@ -661,7 +765,8 @@ function renderSheetsAndModals(view) {
                 </div>
                 <div class="diy-copy-col">
                   <div class="diy-copy-title">素宣绘灯</div>
-                  <button class="btn-gold" id="btnOpenDrawCanvas">${d.diyDataUrl ? '重新绘制' : '打开画板'}</button>
+                  <div class="diy-copy-sub">提笔勾一盏手写花灯，落款挂入夜院</div>
+                  <button class="btn-gold" id="btnOpenDrawCanvas">${d.diyDataUrl ? '重新绘制' : '打开素宣画板'}</button>
                 </div>
               </div>
             ` : `

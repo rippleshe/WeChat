@@ -1,4 +1,5 @@
 @use "../../styles/tokens" as *;
+@use "../../styles/controls" as *;
 
 .fortune-mask {
   position: fixed;
@@ -15,9 +16,9 @@
 .fortune-card {
   width: 100%;
   background-color: $color-paper;
-  border-radius: $radius-xl;
-  border: 2.5rpx solid #D8A762;
-  padding: 32rpx;
+  border-radius: 40rpx;
+  border: 2rpx solid #D8A762;
+  padding: 34rpx 32rpx 32rpx;
   box-shadow: 0 24rpx 56rpx rgba(28, 7, 9, 0.28);
   display: flex;
   flex-direction: column;
@@ -32,6 +33,7 @@
 }
 
 .top-eyebrow {
+  font-family: $font-serif;
   font-size: 28rpx;
   color: $color-crimson;
   font-weight: 600;
@@ -39,6 +41,7 @@
 }
 
 .close-btn {
+  font-family: $font-serif;
   font-size: 28rpx;
   color: $color-ink-muted;
   padding: 12rpx 16rpx;
@@ -76,7 +79,7 @@
 
 .slip-paper {
   position: relative;
-  border-radius: $radius-lg;
+  border-radius: 28rpx;
   min-height: 580rpx;
   display: flex;
   align-items: center;
@@ -142,6 +145,7 @@
 }
 
 .slip-good {
+  font-family: $font-serif;
   font-size: 25rpx;
   max-width: 408rpx;
   color: $color-ink-secondary;
