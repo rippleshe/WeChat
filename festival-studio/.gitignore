@@ -1,5 +1,6 @@
 .upstream-skills/
 node_modules/
+**/__pycache__/
 .tmp-test/
 project.private.config.json
 .env
